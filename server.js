@@ -3,7 +3,8 @@ const http=require('node:http'), fs=require('node:fs'), path=require('node:path'
 const {randomBytes,randomInt}=require('node:crypto');
 const {DatabaseSync}=require('node:sqlite');
 const QR=require('./QR'), {start,act}=require('./public/game');
-const dir=path.join(__dirname,'data');
+const cloud=Boolean(process.env.RAILWAY_ENVIRONMENT_ID);
+const dir=process.env.RAILWAY_VOLUME_MOUNT_PATH||path.join(__dirname,'data');
 fs.mkdirSync(dir,{recursive:true});
 const newRoom=process.argv.includes('--new');
 const file=path.join(dir,'room.txt');
@@ -73,8 +74,15 @@ const server=http.createServer(async(req,res)=>{
  }catch(e){return send(400,{error:e.message?.startsWith('進度')?e.message:'動作未完成，請重新整理。'});}
 });
 const port=Number(process.env.PORT||3000);
-const host=process.argv.includes('--lan')?'0.0.0.0':'127.0.0.1';
+const host=cloud||process.argv.includes('--lan')?'0.0.0.0':'127.0.0.1';
 server.listen(port,host,()=>{
+ if(cloud){
+  if(!process.env.RAILWAY_VOLUME_MOUNT_PATH)console.warn('尚未掛載 Volume，重新部署後可能遺失進度。');
+  const domain=process.env.RAILWAY_PUBLIC_DOMAIN;
+  const url=(domain?'https://'+domain:'')+'/?room='+room;
+  console.log('學生  '+url+'\n投影  '+url+'&board=1');
+  return;
+ }
  const show=ip=>{const url='http://'+ip+':'+port+'/?room='+room;console.log('學生  '+url+'\n投影  '+url+'&board=1');};
  show('127.0.0.1');
  if(host==='0.0.0.0')try{Object.values(require('node:os').networkInterfaces()).flat().filter(x=>!x.internal&&x.family==='IPv4').forEach(x=>show(x.address));}catch{console.log('請執行 ipconfig，將 127.0.0.1 替換成你電腦的 Wi-Fi IPv4 位址。')}

@@ -44,7 +44,7 @@ for(let f of ['server.js','QR','public'])fs.cpSync(path.join(__dirname,f),path.j
 const port=18000+Math.floor(Math.random()*5000),base='http://127.0.0.1:'+port;
 let child;
 async function launch(){
- child=spawn(process.execPath,['server.js'],{cwd:tmp,env:{...process.env,PORT:String(port)},stdio:['ignore','pipe','inherit']});
+ child=spawn(process.execPath,['server.js'],{cwd:tmp,env:{...process.env,PORT:String(port),RAILWAY_VOLUME_MOUNT_PATH:path.join(tmp,'data')},stdio:['ignore','pipe','inherit']});
  await new Promise((resolve,reject)=>{child.stdout.once('data',resolve);child.once('exit',()=>reject(Error('測試主機未能啟動')));});
 }
 async function stop(){if(child&&child.exitCode===null)await new Promise(done=>{child.once('exit',done);child.kill();})}
