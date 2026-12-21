@@ -53,10 +53,11 @@ async function api(action){
  }if(d.token){write(d.token);try{localStorage.removeItem(id+'-entry')}catch{}}p=d.p;return d;
 }
 function welcome(){stopField();
- root.innerHTML='<div class="welcome"><div><div class="kicker">冬 至 篇　／　入 夜 前 ， 來 辦 桌</div><h1>一桌雲林</h1><p>灶腳等著開火。今天，換你沿著田埂<br>把山上、田裡和海邊的滋味帶回來。</p>'+
- (!solo&&!room?'<a href="?solo">進入個人試玩</a><p>班級模式請掃描投影入席碼</p>':
- btn(read()?'接續我的旅程　›':'挑選旅人　›',read()?'resume':'join'))+
- '<small>'+(solo?'單人試玩　進度留在此瀏覽器':'匿名入席　主機保存進度與投票')+'</small></div></div>';
+ root.innerHTML='<div class="welcome"><div class="lintel"><div class="kicker">入夜前，來辦桌</div><h1>一桌雲林<small>冬至</small></h1></div>'+
+ '<div class="companions" aria-hidden="true">'+avatar(0,0)+avatar(1,2)+'</div><div class="invitation">'+
+ (!solo&&!room?'<a href="?solo">進入個人試玩　›</a><small>班級入席請掃描投影上的 QR Code</small>':
+ btn(read()?'接續我的旅程　›':'挑選旅人　›',read()?'resume':'join')+
+ '<small>'+(solo?'個人試玩　・　進度保存在此瀏覽器':'班級入席　・　進度與投票由主機保存')+'</small>')+'</div></div>';
 }
 const has=i=>p.visitedOrder.includes(i);
 const heroHelp=()=>modal('冬至前的任務','<p>點小路或用方向鍵走動，點發亮的物件工作。每鄉四個任務都能重玩。點木牌跟著路走，或走到路盡頭就會換區。村務可收信、接委託及投票。到現場完成事件，就能拿走一種食材。</p><p>走完前兩站，灶腳會根據這兩地寄一封信，答對就能看聯名配方。每拿到一樣都可以回灶腳。試味免費，正式出餐扣庫存，換做法會有新發現。圖鑑中的問號提供線索。</p><p>收集途中會收到兩封職業委託。每完成一封，圖鑑就多透露一點配方。四個職業各有人完成委託，班級看板會公布隱藏套餐。</p><p>簡報第 12 頁參加預算投票。單人版只記錄自己的選擇。</p>'+btn('繼續探索','close','primary')+(solo?btn('重置個人試玩','reset','link'):'')+'<small>原創遊戲插畫，沒有依行政區比例繪製。任務為課堂情境，非技術操作指引。</small>','玩法說明');

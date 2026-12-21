@@ -48,7 +48,7 @@ players.state 的 schemaVersion 3 保留 bag 數字索引，visitedOrder 記首�
 
 以 VS Code 開啟此 YL2 資料夾，建議 Node.js 24.x，無須安裝套件。先執行 node test.js，再執行 node server.js。用終端機顯示的兩條網址分別開啟學生版與投影看板。按 Ctrl+C 停止，在可信任且裝置可互通的區網執行 node server.js --lan。以筆電區網 IP 的投影網址開啟看板，手機掃碼。同一場次若要續用，請保持網址和瀏覽器不變。換班時先停機，執行 node server.js --lan --new，會切換新的房間，重新產生 QR Code。學生看見的是自己的角色，全班共享投票與圖鑑統計。
 
-主機保存 data/class.sqlite、data/room.txt。請勿分享 data 資料夾。匿名座位、每席一票，適用於課堂展示，沒有正式身分驗證。第三方 QR 產生程式與授權保留在 QR 目錄。地圖與料理插圖為原創生成圖，人物使用立繪，石虎以 SVG 繪製。配方為課堂創作，尚未試煮。詳細查核資料收在 Guide.html。
+主機保存 data/class.sqlite、data/room.txt。請勿分享 data 資料夾。匿名座位、每席一票，適用於課堂展示，沒有正式身分驗證。第三方 QR 產生程式與授權保留在 QR 目錄。地圖與料理插圖為原創生成圖，人物使用立繪，石虎使用原創生成的四職業正背面立繪。配方為課堂創作，尚未試煮。詳細查核資料收在 Guide.html。
 
 第六階段實測條件、已修正問題、課前演練與未驗項目見 [TEST_REPORT.md](TEST_REPORT.md)。verify-class.cjs 會在可信任區網開啟暫存服務。測試不需要使用正式 data。
 

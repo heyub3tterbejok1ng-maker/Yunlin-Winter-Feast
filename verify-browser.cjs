@@ -13,6 +13,7 @@ try{
 await Promise.all([[360,800],[390,844],[1440,900]].map(async ([width,height])=>{
 const mobile=width<500,page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,reducedMotion:width===1440?'no-preference':'reduce'});
 page.setDefaultTimeout(8500);
+page.on('response',r=>{if(r.status()>=400)console.log(width,r.status(),new URL(r.url()).pathname,r.request().postDataJSON()?.action?.type)});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
 async function verifySong(page){
  const wrong=await page.evaluate(async()=>{
