@@ -1,41 +1,55 @@
 'use strict';
 const $=s=>document.querySelector(s),uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
 const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const PLACE=['古坑','元長','四湖','口湖','灶腳'];
+let kitchenDoor=0;
 let cleanup=()=>{},where=[930,766],working=false;
 function stopField(){root.classList.remove('onjob');cleanup();cleanup=()=>{};document.body.classList.remove('explore')}
 function screen(html){stopField();document.body.classList.add('explore');root.innerHTML=html}
 function avatar(role,look){
+ if(look===2)return leopard(role);
  return '<i class="person" style="background-position:'+role*100/3+'% '+look*50+'%"></i>'
 }
 function choose(existing){
- const initialSeat=existing&&p.appearance==null;let look=p?.appearance??0;
- screen('<div class="choose"><section><small>一 桌 雲 林　 /　冬 至</small><h1>今天，換你上山</h1><p>'+(existing?'換一身裝扮，工作與收藏會保留。':'先挑外觀，出發才揭曉你的工作。')+'</p><div class="faces">'+['女性','男性','中性'].map((v,i)=>'<button>'+avatar(existing?p.role:0,i)+v+'</button>').join('')+'</div><button id="random">隨機</button> <button class="sun" id="depart">沿山路出發　→</button></section></div>');
+ let look=p?.appearance??0;
+ screen('<div class="choose"><section><small>一 桌 雲 林　 /　冬 至</small><h1>今天，換你上山</h1><p>'+(existing?'換一身裝扮，工作與收藏會保留。':'先挑外觀，出發才揭曉你的工作。')+'</p><div class="faces">'+['女性','男性','石虎'].map((v,i)=>'<button>'+avatar(existing?p.role:0,i)+v+'</button>').join('')+'</div><button id="random">隨機</button> <button class="sun" id="depart">沿山路出發　→</button></section></div>');
  const all=[...document.querySelectorAll('.faces button')];
  function mark(i){look=i;all.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
  all.forEach((b,i)=>b.onclick=()=>mark(i));mark(look);
  $('#random').onclick=()=>mark(Math.floor(Math.random()*3));
  $('#depart').onclick=async e=>{
   e.currentTarget.disabled=true;
-  try{if(!existing&&!p)await api({type:'join'});await api({type:'look',look});if(initialSeat&&p.at!==0)mapView();else await travel(existing?p.at:0)}
+  try{if(!existing&&!p)await api({type:'join'});await api({type:'look',look});await travel(existing?p.at:0)}
   catch(err){notify(err.message);if($('#depart'))$('#depart').disabled=false}
  };
 }
-async function travel(i){
+async function travel(i,from){
  if(working)return;
  working=true;
- try{await api({type:'move',id:i});if(i===4)studio();else field()}
+ try{await api({type:'move',id:i});if(i===4){if(from!=null)kitchenDoor=from;studio()}else field(from)}
  catch(err){notify(err.message)}finally{working=false}
 }
-function field(){
+function field(from){
  const region=p.at,nav=districts[region],nodes=nav.sites;
  const station=i=>region?(i>=2&&i<=5?WORKS[region*4+i-2]:null):WORKS[({2:1,3:0,5:3,6:2})[i]];
  const intro=['東邊有紅果，曬場有竹篩。點光點走近。','阿梅　「雨來了！你幫我收花生，我去顧乾燥棚。」','瑞伯　「水往低處走，先去聽聽水門的聲音。」','海嫂　「堤尾那排橘色的，是今天要曬的烏魚子。」'][region];
  screen('<div id="valley"><div id="land" class="zone'+region+'"><div class="weather"></div><div class="smoke"></div><div class="laundry"></div><div class="lantern"></div><div class="wind"></div><div class="gleam"></div><div class="tree"></div><div class="turnedTray"></div><div class="worker">'+avatar([1,1,2,3][region],[2,0,1,2][region])+'</div><div id="actor">'+avatar(p.role,p.appearance)+'</div><div class="leaves"></div>'+nodes.map(([name,x,y],i)=>{const n=station(i)?.name??name;return '<button class="spot" style="left:'+x+'px;top:'+y+'px" aria-label="'+n+'"><i></i><span>'+n+'</span></button>'}).join('')+'</div></div>'+
- '<div class="sky"><button id="atlas">‹　雲林</button><strong>'+PLACE[region]+' <small>'+['山坡曬場','雨前院埕','風過蒜田','夕照魚塭'][region]+'</small></strong><button id="look">'+avatar(p.role,p.appearance)+STOPS[p.role].role+'</button></div>'+
+ '<div class="sky"><button id="village">村務</button><strong>'+PLACE[region]+' <small>'+['山坡曬場','雨前院埕','風過蒜田','夕照魚塭'][region]+'</small></strong><button id="look">'+avatar(p.role,p.appearance)+STOPS[p.role].role+(p.appearance===2?'石虎':'')+'</button></div>'+
  '<button id="ledger" aria-label="查看地方工作"></button><div id="words"></div><div class="dock"><button id="bag">行囊　'+Object.values(p.inventory).reduce((a,b)=>a+b,0)+'</button><button id="home" class="sun">回灶腳</button><button id="album">圖鑑</button></div><div id="zoom"><button aria-label="放大">＋</button><button aria-label="縮小">−</button></div>');
  const view=$('#valley'),land=$('#land'),actor=$('#actor'),words=$('#words'),spots=[...land.querySelectorAll('.spot')];
  let [x,y]=region?[900,nodes[0][4]]:where,cam=x,camY=y,zoom=1,scale,ox,oy,frame,last=0,target=null,press,pan=false,job=null,keys=new Set(),timer,face=1,queue=[];
+ const entry=nav.roads.find(r=>r.to===from);
+ if(entry){x=cam=entry.x+(entry.x>750?-214:214);y=camY=entry.y}
+ if(region)spots[0].hidden=true;
+ const signs=nav.roads.map(r=>{
+  const b=document.createElement('button');
+  b.className='road';b.dataset.road=r.to;b.setAttribute('aria-label','前往'+PLACE[r.to]);
+  b.textContent=r.x>750?PLACE[r.to]+' ›':'‹ '+PLACE[r.to];
+  b.onclick=()=>{words.replaceChildren();goTo(r.x,r.y)};
+  view.append(b);return b
+ });
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ function localTalk(msg){modal(nodes[1][0],'<p>'+msg+'</p>'+noteLink(region)+btn('繼續散步','close','link'),PLACE[region]+' ・ 村裡的話')}
  function say(msg){clearTimeout(timer);words.innerHTML='<button>'+msg+'　×</button>';words.onclick=()=>words.replaceChildren();timer=setTimeout(()=>words.replaceChildren(),5000)}
  say(intro);
  function update(){
@@ -48,6 +62,13 @@ function field(){
   actor.style.setProperty('--face',face);
   land.querySelector('.leaves').style.opacity=y>780?'.44':'1';
   land.classList.toggle('byWater',y>773&&Math.abs(x-1040)<130);
+  signs.forEach((b,i)=>{
+   const r=nav.roads[i],wide=w>840;
+   const sx=ox+r.x*scale,sy=oy+r.y*scale;
+   b.style.left=clamp(sx,41,w-41)+'px';
+   b.style.top=(wide?clamp(sy-52,98,h-99):i===0?h*.706:Math.max(85,h*.105))+'px';
+   b.classList.toggle('distant',sx<0||sx>w||!wide)
+  });
   spots.forEach((b,i)=>{
    const [,u,v,tx,ty]=nodes[i],active=!!station(i);
    const edge=active&&(ox+u*scale<34||ox+u*scale>w-34);
@@ -65,7 +86,7 @@ function field(){
   const dt=Math.min(.05,(t-last)/1000);last=t;
   const axis=(a,b)=>Number(keys.has(a)||keys.has(b));
   let vx=axis('d','arrowright')-axis('a','arrowleft'),vy=axis('s','arrowdown')-axis('w','arrowup');
-  if(!dialog.open&&!job){
+  if(!dialog.open&&!job&&!working){
    if(vx||vy){target=null;queue=[];pan=false}
    if(target){vx=target.x-x;vy=target.y-y}
    const d=Math.hypot(vx,vy),step=dt*320;
@@ -81,6 +102,12 @@ function field(){
     actor.classList.toggle('north',vy<-Math.abs(vx)*.55);
    }
    actor.classList.toggle('moving',!!d);
+   const exit=nav.roads.find(r=>Math.abs(x-r.x)<22&&Math.abs(y-r.y)<52);
+   if(exit){
+    keys.clear();target=null;queue=[];actor.classList.remove('moving');
+    x=exit.x+(exit.x>750?-65:65);y=exit.y;
+    travel(exit.to,region)
+   }
   }
   if(!pan){
    const speed=lowMotion.matches?1:Math.min(1,dt*8);
@@ -89,7 +116,7 @@ function field(){
   update();frame=requestAnimationFrame(tick)
  }
  function goTo(xx,yy,n){
-  if(job||dialog.open)return;
+  if(job||dialog.open||working)return;
   const path=nav.route([x,y],[xx,yy]);
   if(!path.length)return;
   pan=false;queue=path.map(([x,y],i)=>({x,y,n:i===path.length-1?n:null}));
@@ -108,15 +135,16 @@ function field(){
   }press=null
  };
  function key(e){
-  if(dialog.open||job||e.target.matches('input,select'))return;
+  if(e.repeat&&!keys.has(e.key.toLowerCase()))return;
+  if(dialog.open||working||job||e.target.matches('input,select'))return;
   const k=e.key.toLowerCase();
   if(k==='q'||k==='r'){
    const dir=k==='q'?-1:1;
-   const next=nodes.filter(v=>(v[3]-x)*dir>60).sort((a,b)=>dir*(a[3]-b[3]))[0];
+   const next=nodes.filter((v,i)=>!spots[i].hidden&&(v[3]-x)*dir>60).sort((a,b)=>dir*(a[3]-b[3]))[0];
    if(next)goTo(next[3],next[4])
   }
   if(k==='e'&&!e.repeat){
-   const nearest=nodes.map((v,i)=>[Math.hypot(v[3]-x,v[4]-y),i]).sort((a,b)=>a[0]-b[0])[0];
+   const nearest=nodes.map((v,i)=>[spots[i].hidden?Infinity:Math.hypot(v[3]-x,v[4]-y),i]).sort((a,b)=>a[0]-b[0])[0];
    if(nearest[0]<150)spots[nearest[1]].click()
   }
   if(['w','a','s','d','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){e.preventDefault();keys.add(k)}
@@ -125,9 +153,9 @@ function field(){
  window.addEventListener('keydown',key);window.addEventListener('keyup',up);window.addEventListener('blur',blur);
  cleanup=()=>{if(!region)where=[x,y];clearTimeout(timer);cancelAnimationFrame(frame);window.removeEventListener('keydown',key);window.removeEventListener('keyup',up);window.removeEventListener('blur',blur)};
  $('#zoom').onclick=e=>zoom=clamp(zoom+(e.target.textContent==='＋'?.15:-.15),1,1.75);
- $('#atlas').onclick=mapView;$('#look').onclick=()=>choose(true);const home=$('#home');
- home.onclick=e=>{if(e.pointerType!=='touch')travel(4)};
- home.onpointerup=e=>{if(e.pointerType==='touch'&&document.elementFromPoint(e.clientX,e.clientY)===home){travel(4)}};$('#bag').onclick=bag;$('#album').onclick=collection;
+ $('#village').onclick=village;$('#look').onclick=()=>choose(true);const home=$('#home');
+ home.onclick=e=>{if(e.pointerType!=='touch')travel(4,region)};
+ home.onpointerup=e=>{if(e.pointerType==='touch'&&document.elementFromPoint(e.clientX,e.clientY)===home){travel(4,region)}};$('#bag').onclick=bag;$('#album').onclick=collection;
  function stream(){
   if(!window.AudioContext)return;
   const ac=new AudioContext(),sound=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),wave=sound.getChannelData(0);
@@ -137,16 +165,17 @@ function field(){
   src.onended=()=>ac.close();src.start()
  }
  $('#ledger').onclick=()=>{
-  modal(PLACE[region]+'的工作','<p>點一項工作，人物會沿路走過去。每次完成都可再次收成。</p>'+WORKS.filter(w=>w.area===region).map(w=>'<p><button data-stop="'+nodes.findIndex((_,i)=>station(i)===w)+'">'+w.name+' ・ '+(p.stageStats[w.stage]||0)+' 次</button> '+w.tip+'</p>'+sources(w.refs)).join('')+'<button data-do="market">地方市集</button>','田野手記 ・ 小組創作');
+  modal(PLACE[region]+'的工作',noteLink(region)+'<button id="visitLocal">去找'+nodes[1][0]+'聊聊</button><p>點一項工作，人物會沿路走過去。每次完成都可再次收成。</p>'+WORKS.filter(w=>w.area===region).map(w=>'<p><button data-stop="'+nodes.findIndex((_,i)=>station(i)===w)+'">'+w.name+' ・ '+(p.stageStats[w.stage]||0)+' 次</button> '+w.tip+'</p>'+sources(w.refs)).join('')+'<button data-do="market">地方市集</button>','田野手記 ・ 小組創作');
+  dialog.querySelector('#visitLocal').onclick=()=>{dialog.close();spots[1].click()};
   dialog.querySelectorAll('[data-stop]').forEach(el=>el.onclick=()=>{dialog.close();spots[+el.dataset.stop].click()})
  };
  function marks(){$('#ledger').textContent='手記 '+WORKS.filter(w=>w.area===region&&p.stageStats[w.stage]).length+'/4';land.classList.toggle("finished",!region&&!!p.stageStats.dry);spots.forEach((b,i)=>b.classList.toggle('turned',!!p.stageStats[station(i)?.stage]))}
  marks();update();frame=requestAnimationFrame(tick);
  async function interact(n){
-  if(n===0)return mapView();
+  if(n===0)return village();
   if(region&&n===1){
    const unfinished=WORKS.find(w=>w.area===region&&!p.stageStats[w.stage]);
-   return say(nodes[1][0]+'　「'+(unfinished?'下一趟來試試'+unfinished.name+'。'+unfinished.tip+'。':'這裡的活兒都做過了。歡迎再來，或到市集換'+LABEL[4+region*2]+'！')+'」')
+   return localTalk(nodes[1][0]+'　「'+(unfinished?'下一趟來試試'+unfinished.name+'。'+unfinished.tip+'。':'這裡的活兒都做過了。歡迎再來，或到市集換'+LABEL[4+region*2]+'！')+'」')
   }
   if(region&&n===6)return market();
   if(station(n)&&!['pick','dry'].includes(station(n).kind)){
@@ -163,11 +192,11 @@ function field(){
 
   if(n===7)return say('山徑旁的木牌　「往東走，沿紅磚灶腳下坡，就是咖啡園。」');
   if(n===8){stream();return say('溪畔　水聲沿著石縫流下山坡。')}
-  if(n===4)return travel(4);
+  if(n===4)return travel(4,region);
   if(n===1){
-   if(!p.stageStats.pick)return say('阿春　「往右邊樹下去。挑紅透的摘，青果留給下一趟。」');
-   if(!p.stageStats.dry)return say('阿春　「來搭把手！竹篩邊還有濕角，先翻亮起來的那排。」');
-   return say(p.tickets?'阿春　「翻翻行囊，拿券去換柳丁。試試咖啡配氣泡水！」':'阿春　「風起了，灶腳已經生火。再翻一趟也來得及。」')
+   if(!p.stageStats.pick)return localTalk('阿春　「往右邊樹下去。挑紅透的摘，青果留給下一趟。」');
+   if(!p.stageStats.dry)return localTalk('阿春　「來搭把手！竹篩邊還有濕角，先翻亮起來的那排。」');
+   return localTalk(p.tickets?'阿春　「翻翻行囊，拿券去換柳丁。試試咖啡配氣泡水！」':'阿春　「風起了，灶腳已經生火。再翻一趟也來得及。」')
   }
   job={n};actor.classList.remove('north');face=n===2?-1:1;keys.clear();actor.classList.remove('moving');words.replaceChildren();
   try{
@@ -345,8 +374,8 @@ function prepareGestures(){
  cup.onpointerup=cup.onpointercancel=e=>{cup.style.rotate='';if(e.type==='pointerup'&&shake?.[2]>55)$('#taste').click();shake=null};
 }
 function studio(d={type:6,base:'氣泡水',tech:'攪拌',sweet:1,ice:1,main:'',items:[]}){
- screen('<div class="kitchen3"><div class="sky"><button id="back">‹ 古坑</button><strong>灶腳</strong><button id="town">雲林地圖</button></div><section class="counter"><div class="sample"><canvas id="cup"></canvas><div><h2 id="dishName"></h2><span id="note"></span></div></div><div class="bench"><div class="tools"><button id="stock">行囊</button><button id="exchange">地方市集</button><button id="recipe">圖鑑</button></div><div id="ingredients"></div><div id="parts"></div><div id="recipeOpts"></div><div class="tools"><input id="custom" placeholder="替作品取名" maxlength="24"><button id="taste">試味</button><button id="serve" class="sun">正式出餐</button></div><small id="advice"></small></div></section></div>');
- prepareGestures();$('#back').onclick=()=>travel(0);$('#town').onclick=mapView;$('#stock').onclick=()=>bag(draw);$('#exchange').onclick=()=>market(draw);$('#recipe').onclick=collection;
+ screen('<div class="kitchen3"><div class="sky"><button id="back">‹ '+PLACE[kitchenDoor]+'</button><strong>灶腳</strong><button id="town">村務</button></div><section class="counter"><div class="sample"><canvas id="cup"></canvas><div><h2 id="dishName"></h2><span id="note"></span></div></div><div class="bench"><div class="tools"><button id="stock">行囊</button><button id="exchange">地方市集</button><button id="recipe">圖鑑</button></div><div id="ingredients"></div><div id="parts"></div><div id="recipeOpts"></div><div class="tools"><input id="custom" placeholder="替作品取名" maxlength="24"><button id="taste">試味</button><button id="serve" class="sun">正式出餐</button></div><small id="advice"></small></div></section></div>');
+ prepareGestures();$('#back').onclick=()=>travel(kitchenDoor);$('#town').onclick=village;$('#stock').onclick=()=>bag(draw);$('#exchange').onclick=()=>market(draw);$('#recipe').onclick=collection;
  function draw(){
   const drink=d.type>=5;
   $('#ingredients').innerHTML=GOODS.map((k,i)=>p.everFound[k]?'<button data-add="'+k+'">'+produce(i)+LABEL[i]+' × '+p.inventory[k]+'</button>':'').join('')||'先回古坑摘三顆紅果。';
@@ -389,4 +418,26 @@ function studio(d={type:6,base:'氣泡水',tech:'攪拌',sweet:1,ice:1,main:'',i
   }catch(e){notify(e.message);draw()}finally{working=false;if($('.bench'))$('.bench').inert=false}
  };
  draw()
+}
+
+function leopard(role){
+ const [coat,shade,trim]=[['#546e48','#314638','#dc5c37'],['#c26235','#783d30','#ffdc78'],['#577f8c','#294954','#e9e2ce'],['#334e69','#1c3144','#ef9d42']][role];
+ const badge=[
+ '<path fill="#689447" d="M0 0q-8-12-14-7Q-11 1 0 0Q5-10 11-6Q9 1 0 0"/><g fill="#db4931"><circle cx="-4" cy="3" r="5"/><circle cx="4" cy="5" r="5"/></g>',
+ '<path fill="#f6c273" d="M-2-7C8-15 13-2 7 1S7 11-2 10S-10 2-6-1Z"/><path d="M-5-1l10 5m-8 0 5 3M0-7l7 4" stroke="#aa6431" stroke-width="1.3"/>',
+ '<path fill="#fff4de" d="M0-11Q1-4 7-2C18 10-16 12-9 0Q-1-4 0-11Z"/><path d="M0-4Q-7 5 0 8Q7 6 0-4" fill="#d5c2b7" stroke-width="1"/>',
+ '<path fill="#ff9f38" d="M-2-8Q-15-7-9 5L-5 10Q0 8-2-8M1-8Q14-7 9 5L5 10Q0 8 1-8"/><path d="M-6-4l1 7M5-4v7" stroke="#ffe29a"/>'
+ ][role];
+ const hat=role===3?'<path d="M-29-19Q-25-55 0-53Q24-55 29-19Z" fill="#314763"/><path d="M-30-22Q0-33 30-22L32-14Q0-24-32-14Z" fill="#537f94"/>':
+ '<path fill="#d09b4b" d="M-44-17Q-19-23-12-40Q-9-46 10-44Q19-42 24-27L44-17Q0-8-44-17Z"/><path d="M-23-29Q0-21 23-29L25-23Q0-15-26-23Z" fill="'+coat+'"/><path fill="#ffe09a" d="M-45-18Q0-29 45-18Q49-10 0-15Q-49-10-45-18Z"/>';
+ const side='<path fill="#45332a" d="M15-13Q41-51 39-15L36 4Z"/><path fill="#fff1ce" d="M24-14Q36-28 35-16L32-10Z"/>';
+ const eye='<path fill="#fff1cb" stroke="none" d="M6-12Q12-24 29-16L24-10Z"/><path d="M6-10L11-20M25-7L33-10M27-2L34 0" stroke-width="4"/><ellipse cx="16" cy="1" rx="6" ry="7" fill="#322722"/><circle cx="18" cy="-2" r="2.4" fill="white" stroke="none"/><ellipse cx="23" cy="10" rx="6" ry="3" fill="#e27d50" stroke="none"/><path d="M20 9l22-5M19 13l20 3" stroke-width="1.4"/>';
+ const both=s=>s+'<g transform="scale(-1 1)">'+s+'</g>';
+ return '<i class="person leopard" role="img" aria-label="'+STOPS[role].role+'石虎"><svg viewBox="-60 -58 120 136" fill="#dc974c" stroke="#372823" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'+
+ '<g class="tail"><path d="M12 53Q49 73 50 35" fill="none" stroke-width="16"/><path d="M12 53Q49 73 50 35" fill="none" stroke="#d7954a" stroke-width="11"/><path d="M28 53l-3 9m16-9 5 6m-1-15 9 2" stroke-width="6"/></g>'+
+ both('<g class="paw"><path fill="'+shade+'" d="M3 52H18L20 72Q10 77 3 72Z"/><path fill="#f8d395" d="M4 69Q22 61 22 73Q10 78 4 73Z"/></g><path fill="'+coat+'" d="M18 26Q37 31 30 50L15 47Z"/><circle cx="25" cy="48" r="7" fill="#ffe2a4"/>')+
+ '<path fill="'+coat+'" d="M-16 20L16 20Q24 30 21 58Q0 64-21 58Q-24 32-16 20Z"/><path fill="'+shade+'" d="M-12 26L-10 36H10L12 26L17 27L18 58Q0 64-18 58L-17 27Z"/><path fill="'+trim+'" d="M-20 22L1 36L21 23Z"/><g transform="translate(0 46) scale(.85)">'+badge+'</g>'+
+ both(side)+'<path d="M-34-9Q-27-32 0-30Q32-30 35-7L38 10Q26 28 0 28Q-28 28-38 10Z"/>'+
+ '<g class="muzzle"><path fill="#ffedc8" stroke="none" d="M-33 13Q-23 18-10 8Q0 2 10 8Q22 17 33 13Q3 40-33 13"/>'+both(eye)+'<path d="M-4 8H4L0 12Z" fill="#8f5040"/><path d="M0 12Q-3 18-7 14M0 12Q3 18 7 14" fill="none"/></g>'+
+ '<g class="nape">'+both('<path d="M10-5l3 10m11-12 3 5M18 12l1 2M5 16v2" stroke-width="6"/>')+'</g><path d="M0-19v9" stroke-width="4"/>'+hat+'<g transform="translate(0 -29) scale(.62)">'+badge+'</g></svg></i>'
 }

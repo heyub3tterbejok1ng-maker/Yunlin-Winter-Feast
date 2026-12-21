@@ -30,6 +30,7 @@ const entry=pathToFileURL(path.resolve(__dirname,'public/index.html')).href;
  await page.evaluate(()=>{Math.random=()=>.1});
  await click('[data-do=join]');await click('#depart');await page.waitForSelector('#actor');
  assert.deepEqual(await page.evaluate(()=>[p.role,p.appearance,p.works]),[0,0,0]);
+ await page.evaluate(()=>document.fonts.ready);await pause(250);
  const old=await pos();
  await page.touchscreen.tap(284,622);await pause(600);const moved=await pos();
  assert(moved[0]>old[0]+40);assert.equal(await page.locator('.work').count(),0);
@@ -68,8 +69,8 @@ const entry=pathToFileURL(path.resolve(__dirname,'public/index.html')).href;
  console.log('PASS free movement, gestures, trial, two drinks, outfit');
  await page.emulateMedia({reducedMotion:'reduce'});
  for(let n=0;n<5;n++){
-  await click('#atlas');await pause(100);assert.deepEqual(await page.evaluate(()=>frameList()),['loop']);
-  await click('[aria-label="前往古坑"]');await page.waitForSelector('#actor');await pause(120);assert.deepEqual(await page.evaluate(()=>frameList()),['tick'])
+  await click('[data-road="1"]');await page.waitForSelector('.zone1');assert.equal(await page.locator('#actor .leopard').count(),1);
+  await click('[aria-label="前往古坑"]');await page.waitForSelector('.zone0');await pause(120);assert.deepEqual(await page.evaluate(()=>frameList()),['tick'])
  }
  await click('#home');await pause(150);assert.deepEqual(await page.evaluate(()=>frameList()),[]);
  await page.reload();await click('[data-do=resume]');await click('#recipe');

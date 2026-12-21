@@ -14,13 +14,36 @@ await Promise.all([[360,800],[390,844],[1440,900]].map(async ([width,height])=>{
 const mobile=width<500,page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,reducedMotion:width===1440?'no-preference':'reduce'});
 page.setDefaultTimeout(8500);
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
-const shot=s=>page.screenshot({path:width+s+'.png'}),click=(sel,i=0)=>page.locator(sel).nth(i)[mobile?'tap':'click']();
+async function verifySong(page){
+ const wrong=await page.evaluate(async()=>{
+  await document.fonts.ready;
+  if(![...document.fonts].some(f=>f.family.includes('Noto Serif TC Variable')&&f.status==='loaded'))return ['font missing'];
+  return [...document.querySelectorAll('body,body *')].filter(e=>e.getClientRects().length&&!getComputedStyle(e).fontFamily.includes('Noto Serif TC Variable')).map(e=>e.tagName)
+ });
+ assert.deepEqual(wrong,[])
+}
+const shot=async s=>{await verifySong(page);await page.screenshot({path:width+s+'.png'})},click=(sel,i=0)=>page.locator(sel).nth(i)[mobile?'tap':'click']();
 try{
 await page.goto(width===360?pathToFileURL(path.resolve(__dirname,'../Yunlin3.html')).href:url+'/?room='+fs.readFileSync('room.txt','utf8'));
-await click('[data-do=join]');await click('#depart');await page.waitForSelector('#actor');
+await shot('welcome');await click('[data-do=join]');await shot('choose');await click('#depart');await page.waitForSelector('#actor');
 const list=await page.evaluate(()=>WORKS);
 for(const [j,w] of list.entries()){
- if(j&&j%4===0){await click('#atlas');await click('[aria-label="前往'+['古坑','元長','四湖','口湖'][w.area]+'"]');await page.waitForSelector('.zone'+w.area);await page.waitForTimeout(240);await shot('area'+w.area)}
+ if(j&&j%4===0){await click('[aria-label="前往'+['古坑','元長','四湖','口湖'][w.area]+'"]');await page.waitForSelector('.zone'+w.area,{timeout:18000});await page.waitForTimeout(240);await shot('area'+w.area)}
+ if(j%4===0){
+  await click('#ledger');if(width===390)await click('#visitLocal');
+  await click('.noteLink');await click('[data-do="note:'+j+'"]');
+  for(let n=j;n<j+4;n++){
+   const ans=await page.evaluate(i=>FIELD_NOTES[i].answer,n);
+   const pick=k=>click('[data-do="respond:'+n+':'+k+'"]');
+   if(n===4)await shot('question');
+   if(n===j){await pick((ans+1)%3);await click('[data-do="note:'+n+'"]')}
+   await pick(ans);await page.waitForSelector('.noteWhy a');
+   assert(await page.evaluate(()=>document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1));
+   if(n===7)await shot('explain');
+   if(n<j+3)await click('[data-do="note:'+(n+1)+'"]');
+  }
+  await click('[data-do=close]');
+ }
  if(width===360&&j%4===2){await click('#ledger');await click('[data-stop]',2)}else await click('[aria-label="'+w.name+'"]');await page.waitForSelector('.work');
  const {targets}=await page.evaluate(()=>p.round);
  if([2,4,5,6,8,9,12,14].includes(j))await shot('game'+j);
@@ -39,7 +62,7 @@ for(const item of ['orange','pineapple','yam','burdock','melon','dragon','clam',
 }
 await click('[data-do=close]');await click('[data-add=milkfish]');await click('[data-add=coffee]');await page.selectOption('[data-option=vessel]','高腳杯');await page.fill('#custom','雨後');await shot('twelve');await click('#serve');await page.waitForSelector('#result');await shot('private');
 await click('[data-do=close]');await click('#recipe');await click('[data-do=book]');await click('[data-do="dish:18"]');await click('[data-do="use:18"]');await click('#serve');await page.waitForSelector('#result');
-await click('[data-do=close]');await click('#recipe');await click('[data-do=book]');await click('[data-do="dish:22"]');await click('[data-do="use:22"]');await page.waitForTimeout(320);await shot('soup');await click('#serve');await page.waitForSelector('#result');await shot('soupCard');await click('[data-do=close]');await click('#recipe');await click('[data-card]');await page.waitForSelector('#result');await page.pdf({path:'card-'+width+'.pdf'});await page.reload();await click('[data-do=resume]');await page.waitForSelector('#recipe');assert.deepEqual(await page.evaluate(()=>[p.creations.length,p.book.length,p.works,Object.keys(p.inventory).length]),[3,2,16,12]);assert.deepEqual(errors,[]);console.log('PASS',width)
+await click('[data-do=close]');await click('#recipe');await click('[data-do=book]');await click('[data-do="dish:22"]');await click('[data-do="use:22"]');await page.waitForTimeout(320);await shot('soup');await click('#serve');await page.waitForSelector('#result');await shot('soupCard');await click('[data-do=close]');await click('#recipe');await click('[data-card]');await page.waitForSelector('#result');await page.pdf({path:'card-'+width+'.pdf'});await page.reload();await click('[data-do=resume]');await page.waitForSelector('#recipe');assert.deepEqual(await page.evaluate(()=>[p.creations.length,p.book.length,p.works,Object.keys(p.inventory).length]),[3,2,16,12]);assert.equal(await page.evaluate(()=>p.noteMask),65535);assert.deepEqual(errors,[]);console.log('PASS',width)
 }catch(e){await shot('fail');console.log('FAIL',width,errors,String(e).slice(0,490));process.exitCode=1}
 }));
 const board=await browser.newPage();

@@ -236,3 +236,23 @@ console.log('四區路網與 16 關重玩、離開、錯答、回執、精選分
  assert.deepEqual(state.book,DISH.map((d,i)=>i));
  console.log('新座位只靠工作與市集兌換即可出完 36 道精選料理。')
 }
+
+{
+ const {FIELD_NOTES}=require('./public/game');
+ assert.equal(FIELD_NOTES.length,16);
+ const state=upgrade(start(0));
+ for(const [id,item] of FIELD_NOTES.entries()){
+  const area=Math.floor(id/4);
+  act(state,{type:'move',id:area});
+  assert.throws(()=>act(state,{type:'note',id:(id+4)%16,value:0}));
+  assert.throws(()=>act(state,{type:'note',id,value:-1}));
+  const mask=state.noteMask||0;
+  assert.equal(act(state,{type:'note',id,value:(item.answer+1)%3}).ok,false);
+  assert.equal(state.noteMask||0,mask);
+  for(let i=0;i<2;i++)assert(act(state,{type:'note',id,value:item.answer}).ok);
+  assert.equal(state.noteMask,mask|(1<<id));
+ }
+ assert.equal(state.noteMask,65535);assert.equal(state.jobs,0);
+ assert.equal(state.tickets,0);assert.deepEqual(state.inventory,{});
+ console.log('16 題跨區限制、答錯、重答與進度獨立通過。')
+}

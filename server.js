@@ -51,7 +51,11 @@ function enroll(nonce){
 }
 const assets={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/game.js':'game.js','/sources.js':'sources.js','/map.webp':'map.webp','/plates.webp':'plates.webp','/walk.js':'walk.js'};
 for(const f of ['paths.js','work.js','work.css','peanut.webp','garlic.webp','fish.webp','market.webp','rear.webp','grove.webp','produce.webp','field.js','field.css','hill.webp','fruit.webp','stove.webp','cast.webp'])assets['/'+f]=f;
-const mime={html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp'};
+assets['/song.css']='song.css';
+for(const f of fs.readdirSync(path.join(__dirname,'public/fonts'))){
+ if(/^noto-serif-tc-[a-z0-9-]+\.woff2$/.test(f))assets['/fonts/'+f]='fonts/'+f;
+}
+const mime={woff2:'font/woff2',html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp'};
 const cache=new Map();
 function qr(text){
  const code=new QR(-1,1);code.addData(text);code.make();
@@ -61,7 +65,7 @@ function qr(text){
 }
 const server=http.createServer(async(req,res)=>{
  function send(status,data,type='application/json'){
-  res.writeHead(status,{'Content-Type':type,'Cache-Control':type==='image/webp'?'public,max-age=86400':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});
+  res.writeHead(status,{'Content-Type':type,'Cache-Control':(type==='image/webp'||type==='font/woff2')?'public,max-age=86400':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});
   res.end(type==='application/json'?JSON.stringify(data):data);
  }
  try{

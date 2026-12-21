@@ -4,7 +4,7 @@ const room=params.get('room')||'',solo=location.protocol==='file:'||params.has('
 const id='YL-map-2-'+(solo?'solo':room),query='?room='+encodeURIComponent(room);
 const dialog=document.createElement('dialog'),toast=document.createElement('div');
 toast.id='toast';toast.role='status';document.body.append(dialog,toast);
-let p=null,mem=null,walk,busy=false,walking=false,toastId,seq=[];
+let p=null,mem=null,busy=false,toastId,seq=[];
 function read(){try{return localStorage.getItem(id)||mem}catch{return mem}}
 function write(x){mem=x;try{if(x)localStorage.setItem(id,x);else localStorage.removeItem(id)}catch{}}
 function notify(s){clearTimeout(toastId);if(dialog.open){let e=dialog.querySelector('#err');if(e)e.textContent=s;return}toast.textContent=s;toastId=setTimeout(()=>toast.textContent='',3200)}
@@ -59,40 +59,25 @@ function welcome(){stopField();
  '<small>'+(solo?'單人試玩　進度留在此瀏覽器':'匿名入席　主機保存進度與投票')+'</small></div></div>';
 }
 const has=i=>p.visitedOrder.includes(i);
-const heroHelp=()=>modal('冬至前的任務','<p>點地名進村，點小路或用方向鍵走動，點發亮的物件工作。每鄉四個任務都能重玩。按左上角雲林回大地圖，人物會沿小路走過去。到現場完成事件，就能拿走一種食材。</p><p>走完前兩站，灶腳會根據這兩地寄一封信，答對就能看聯名配方。每拿到一樣都可以回灶腳。試味免費，正式出餐扣庫存，換做法會有新發現。圖鑑中的問號提供線索。</p><p>收集途中會收到兩封職業委託。每完成一封，圖鑑就多透露一點配方。四個職業各有人完成委託，班級看板會公布隱藏套餐。</p><p>簡報第 12 頁參加預算投票。單人版只記錄自己的選擇。</p>'+btn('回到地圖','close','primary')+(solo?btn('重置個人試玩','reset','link'):'')+'<small>原創遊戲插畫，沒有依行政區比例繪製。任務為課堂情境，非技術操作指引。</small>','玩法說明');
-function mapView(){stopField();
- root.innerHTML='<header><span class="serif brand">一桌雲林</span><span><b>'+STOPS[p.role].role+'</b>　<small>印記 '+p.jobs+'/2</small></span>'+btn('玩法','help')+'</header>'+
- '<div class="scene"><div id="world" aria-label="雲林探索地圖"><canvas aria-hidden="true"></canvas>'+
- PINS.map(([x,y],i)=>btn('<i>'+(i===4?'灶':has(i)?'✓':'!')+'</i>'+PLACE[i],'go:'+i,'pin '+(i===4?'home':has(i)?'done':'')+(p.at===i?' here':''),'style="left:'+x/9+'%;top:'+y/6+'%" aria-label="前往'+PLACE[i]+'"')).join('')+
- '</div><aside class="side"><div><div class="line"><b>食材籃　'+p.bag.length+'/4</b><small class="muted">'+(solo?'個人試玩':'班級連線')+'</small></div><div class="bag">'+STOPS.map((s,i)=>btn(art(i)+'<br>'+s.food,'go:'+i,has(i)?'':'empty')).join('')+'</div></div>'+
- '<nav>'+btn('回灶腳','go:4','primary')+btn('地方市集','market')+btn('圖鑑 '+p.book.length+'/'+DISH.length,'book')+btn('私房菜 '+p.creations.length,'private')+btn(taskDue(p)?'新委託！':'工作簿','jobs',taskDue(p)?'accent':'')+btn(p.vote===null?'預算投票':'我的一票','vote')+'</nav>'+(pairFor(p)?btn(p.pair?'查看聯名配方':'灶腳來信　'+p.bag.slice(0,2).map(n=>PLACE[n]).join(' × '),'pair',p.pair?'':'accent'):'')+'<div class="tip"><b id="where">'+(p.at===4?'村裡的灶腳':PLACE[p.at]+'・'+STOPS[p.at].scene)+'</b><p id="goal">'+goal()+'</p></div></aside></div><footer>遊戲地景示意，非等比例地圖。'+
- (solo?btn('重新開始','reset','link'):'<a target="_blank" rel="noopener" href="'+query+'&board=1">班級看板 ↗</a>')+'</footer>';
- const world=document.getElementById('world');walk=engine(world.querySelector('canvas'),p.at,p.role);
- world.onclick=e=>{if(e.target.closest('button')||walking||busy)return;
- const r=world.getBoundingClientRect(),v=[(e.clientX-r.left)/r.width*900,(e.clientY-r.top)/r.height*600];
- const ds=PINS.map((a,i)=>Math.min(distance2D(v,a),distance2D(v,ROUTES[i].at(-1))));
- const k=ds.indexOf(Math.min(...ds));if(ds[k]<80)go(k);
- };
+const heroHelp=()=>modal('冬至前的任務','<p>點小路或用方向鍵走動，點發亮的物件工作。每鄉四個任務都能重玩。點木牌跟著路走，或走到路盡頭就會換區。村務可收信、接委託及投票。到現場完成事件，就能拿走一種食材。</p><p>走完前兩站，灶腳會根據這兩地寄一封信，答對就能看聯名配方。每拿到一樣都可以回灶腳。試味免費，正式出餐扣庫存，換做法會有新發現。圖鑑中的問號提供線索。</p><p>收集途中會收到兩封職業委託。每完成一封，圖鑑就多透露一點配方。四個職業各有人完成委託，班級看板會公布隱藏套餐。</p><p>簡報第 12 頁參加預算投票。單人版只記錄自己的選擇。</p>'+btn('繼續探索','close','primary')+(solo?btn('重置個人試玩','reset','link'):'')+'<small>原創遊戲插畫，沒有依行政區比例繪製。任務為課堂情境，非技術操作指引。</small>','玩法說明');
+function village(){
+ modal('村務與來信','<p>'+goal()+'</p><div class="options">'+
+ btn(taskDue(p)?'新委託！':'工作簿　'+p.jobs+'/2','jobs')+
+ (pairFor(p)?btn(p.pair?'查看聯名配方':'灶腳來信','pair'):'')+
+ btn(p.vote===null?'預算投票':'我的一票','vote')+btn('地方市集','market')+btn('料理圖鑑','book')+btn('私房菜','private')+btn('玩法','help')+'</div>'+
+ (solo?btn('重新開始','reset','link'):'<a target="_blank" rel="noopener" href="'+query+'&board=1">班級看板 ↗</a>'),STOPS[p.role].role+' ・ '+PLACE[p.at])
 }
 function goal(){
  if(taskDue(p))return '有一封寄給'+STOPS[p.role].role+'的委託。打開工作簿，換取配方線索。';
- if(!p.bag.length)return '點地圖上的地名，走去取食材。想先試主菜，可以從元長開始。';
+ if(!p.bag.length)return '點路牌換區，到農家幫忙。想先試主菜，可以從元長開始。';
  if(pairFor(p)&&!p.pair)return '看看灶腳來信，兩個地方的故事能換一份聯名配方。';
  if(!p.book.length&&!p.creations.length)return '已收進'+p.bag.map(k=>STOPS[k].food).join('、')+'。可以回灶腳試做，也可以繼續探索。';
- return p.book.length===DISH.length?'圖鑑全開！選一張你喜歡的食譜帶回家。':p.bag.length<4?'還缺'+STOPS.filter((_,i)=>!has(i)).map(s=>s.food).join('、')+'，沿著地圖繼續找。':'四味到齊！試試不放咖啡，選「熱飯」做出三鄉金香炒飯。';
+ return p.book.length===DISH.length?'圖鑑全開！選一張你喜歡的食譜帶回家。':p.bag.length<4?'還缺'+STOPS.filter((_,i)=>!has(i)).map(s=>s.food).join('、')+'，沿著路牌繼續找。':'四味到齊！試試不放咖啡，選「熱飯」做出三鄉金香炒飯。';
 }
 function go(i){
- if(!root.querySelector('#world')){dialog.close();travel(i);return}
- if(walking||busy||!p)return;dialog.close();walking=true;
- document.querySelector('#where').textContent='前往'+PLACE[i]+'…';
- document.querySelector('[data-do="go:'+i+'"]').classList.add('active');
- const scene=document.getElementById('world');
- if((i===1||i===2)&&!has(i))scene.classList.add('rain');
- walk(i,async()=>{
-  try{await api({type:'move',id:i});if(i===4)studio();else field()}
-  catch(e){if(p)mapView();notify('移動未儲存，請確認連線或重新整理。')}
-  finally{walking=false}
- });
+ dialog.close();
+ if(p.at<4&&i<4&&p.at!==i)document.querySelector('[data-road="'+i+'"]').click();
+ else travel(i)
 }
 function crossing(retry=''){
  const [q,k]=pairFor(p),title=p.bag.slice(0,2).map(i=>PLACE[i]).join(' × ');
@@ -110,7 +95,7 @@ function jobs(retry=''){
 }
 async function job(i,k){
  let d=await api({type:'job',id:i,value:k});if(!d.ok)return jobs('再想一想。'+d.msg);
- mapView();modal('第 '+p.jobs+' 枚印記','<p>'+d.msg+'</p><div class="callout">圖鑑新線索　'+(p.jobs===1?'現在能看到每道菜的做法類別。':'現在能查到每道菜需要哪些食材。')+'</div>'+btn('繼續探索','close','primary')+btn('查看圖鑑','book','link'),'委託完成');
+ modal('第 '+p.jobs+' 枚印記','<p>'+d.msg+'</p><div class="callout">圖鑑新線索　'+(p.jobs===1?'現在能看到每道菜的做法類別。':'現在能查到每道菜需要哪些食材。')+'</div>'+btn('繼續探索','close','primary')+btn('查看圖鑑','book','link'),'委託完成');
 }
 function gallery(){
  modal('風土料理圖鑑','<p class="muted">點問號看提示。完成職業委託，會多看見做法與食材。</p><div class="shelf">'+DISH.map((d,i)=>{
@@ -132,7 +117,7 @@ function dish(i){
  modal(ok?d.name:'第 '+(i+1)+' 道的線索',html+btn('回料理圖鑑','book','link'),ok?'我的收藏':'尚未解鎖');
 }
 function poll(){
- modal('全班只有一筆預算',p.vote===null?'<p>從'+STOPS[p.role].role+'的角度，你想先支持哪件事？每個座位一票，送出後不能修改。</p><div class="options">'+VOTES.map((s,i)=>btn(s,'confirm:'+i)).join('')+'</div>':'<p>你選了「'+VOTES[p.vote]+'」。想想這能幫到誰，又有哪些難題還在？</p>'+btn('回地圖','close','primary'),'簡報第 12 頁　／　'+(solo?'模擬投票':'班級投票'));
+ modal('全班只有一筆預算',p.vote===null?'<p>從'+STOPS[p.role].role+'的角度，你想先支持哪件事？每個座位一票，送出後不能修改。</p><div class="options">'+VOTES.map((s,i)=>btn(s,'confirm:'+i)).join('')+'</div>':'<p>你選了「'+VOTES[p.vote]+'」。想想這能幫到誰，又有哪些難題還在？</p>'+btn('繼續探索','close','primary'),'簡報第 12 頁　／　'+(solo?'模擬投票':'班級投票'));
 }
 async function board(){
  try{
@@ -153,7 +138,7 @@ async function board(){
  setTimeout(board,4000);
 }
 document.addEventListener('click',async e=>{
- const el=e.target.closest('button[data-do]');if(!el||busy||walking||el.disabled)return;
+ const el=e.target.closest('button[data-do]');if(!el||busy||el.disabled)return;
  const [op,A,B]=el.dataset.do.split(':'),a=Number(A),b=Number(B);
  if(op==='go'){go(a);return}
  busy=true;
@@ -169,7 +154,14 @@ document.addEventListener('click',async e=>{
  case 'clear':if(solo){dialog.close();write(null);p=null;where=[930,766];welcome()}break;
 
  case 'pair':crossing();break;
- case 'pairAns':{const d=await api({type:'pair',value:a});mapView();crossing(d.ok?'':'再想想。'+d.msg);break}
+ case 'pairAns':{const d=await api({type:'pair',value:a});crossing(d.ok?'':'再想想。'+d.msg);break}
+ case 'notes':noteList(a);break;
+ case 'note':notePage(a);break;
+ case 'respond':{
+  const result=await api({type:'note',id:a,value:b});
+  if(dialog.open)notePage(a,result);
+  break
+ }
  case 'jobs':jobs();break;
  case 'job':await job(a,b);break;
  case 'book':gallery();break;
@@ -181,10 +173,37 @@ document.addEventListener('click',async e=>{
  }
  case 'vote':poll();break;
  case 'confirm':modal('確定支持「'+VOTES[a]+'」？',btn('確定投票','cast:'+a,'primary')+btn('我再想想','vote','link'));break;
- case 'cast':await api({type:'vote',value:a});mapView();poll();break;
+ case 'cast':await api({type:'vote',value:a});poll();break;
  case 'print':window.print();break;
  }
  }catch(err){notify(err instanceof TypeError?'操作未成功，請確認連線並重新整理。':err.message)}
  finally{busy=false}
 });
 if(!solo&&params.has('board'))board();else welcome();
+
+function noteDone(i){return Boolean(p.noteMask&(1<<i))}
+function noteLink(area){
+ const count=[0,1,2,3].filter(i=>noteDone(area*4+i)).length;
+ return btn('風土問答　'+count+' / 4　›','notes:'+area,'noteLink')
+}
+function noteList(area){
+ const body=FIELD_NOTES.slice(area*4,area*4+4).map((v,j)=>{
+  const i=area*4+j;
+  return btn('<small>'+(noteDone(i)?'✓ 已答對':j===3?'趣味題':'知識題')+'</small>'+v.title,'note:'+i,'noteRow')
+ }).join('');
+ modal(PLACE[area]+'風土問答','<div class="noteList">'+body+'</div><p>三題知識，一題趣味。隨時可離開，答對會蓋章，可再挑戰。</p>','田野手記　／　'+['山間咖啡','沙地花生','海風蒜田','冬日烏魚子'][area])
+}
+function notePage(i,result){
+ const area=Math.floor(i/4),v=FIELD_NOTES[i],j=i%4;
+ const label=PLACE[area]+'　／　'+(j===3?'趣味':'知識')+'　0'+(j+1)+' · 04';
+ const steps='<div class="noteSteps">'+[0,1,2,3].map(k=>'<i class="'+(noteDone(area*4+k)?'done':k===j?'here':'')+'"></i>').join('')+'</div>';
+ let body;
+ if(!result){
+  body='<div class="noteList">'+v.options.map((o,k)=>btn('<small>'+'甲乙丙'[k]+'</small>'+o,'respond:'+i+':'+k,'noteRow')).join('')+'</div>'
+ }else{
+  body='<section class="noteWhy"><strong>'+(result.ok?'答對了　':'再看一眼　')+v.options[v.answer]+'</strong><p>'+v.why+'</p><small>期中報告《'+['咖啡','花生','蒜頭','烏魚子'][area]+'》第 '+v.page+' 頁</small>'+
+   v.refs.map(n=>{const [name,url]=fieldReferences[n];return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+' ↗</a>'}).join('')+'</section>';
+  body+=!result.ok?btn('再試一次','note:'+i,'primary'):j<3?btn('下一題','note:'+(i+1),'primary'):btn('看本地紀錄','notes:'+area,'primary')
+ }
+ modal(v.title,steps+body+(result?.ok&&j===3?'':btn('題目一覽','notes:'+area,'link')),label)
+}

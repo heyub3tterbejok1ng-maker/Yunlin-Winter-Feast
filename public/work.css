@@ -82,3 +82,29 @@
 #summary :is(h2,h3,p){margin:8px 0}
 #report #summary progress{margin:0 0 5px}
 }
+
+/* Warm paper, pine ink and vermilion seals. Native Traditional Chinese type offline. */
+:root{--song:"Noto Serif TC Variable","Songti TC","Noto Serif TC","PMingLiU",serif;--pine:#17483e;--seal:#963e25}
+h1,h2,h3,.serif,.sky strong,.noteLink,.noteRow,.noteWhy strong,dialog .options button{font-family:var(--song);font-weight:800;letter-spacing:.035em}
+dialog article{background:#fff9e9;color:#253e34}
+dialog h2{line-height:1.48;text-wrap:pretty}
+dialog p,dialog details,dialog blockquote{line-height:1.78;letter-spacing:.022em}
+dialog .kicker{color:var(--seal);line-height:1.5;padding-right:32px}
+dialog .options button,.noteRow{line-height:1.55;white-space:normal}
+dialog .noteLink{display:block;width:100%;background:var(--pine);color:#fff5d9;border:1px solid #ac894c;margin:12px 0;font-size:18px}
+dialog:has(.noteSteps,.noteList){border:1px solid #d4b780}
+dialog:has(.noteSteps,.noteList) h2{font-size:clamp(21px,5.4vw,26px);color:var(--pine)}
+.noteSteps,.noteList{display:grid;gap:10px;margin:16px 0}
+.noteSteps{grid-template-columns:repeat(4,1fr);gap:5px}
+.noteSteps i{height:4px;background:#e4d7bd;border-radius:2px}
+.noteSteps .done{background:var(--pine)}
+.noteSteps .here{background:#bf5d36}
+dialog .noteRow{display:flex;gap:12px;align-items:center;text-align:left;justify-content:flex-start;background:#fffcf4;color:var(--pine);border:1px solid #d5c6a8;padding:12px 14px;font-size:17px;min-height:54px}
+.noteRow small{flex:none;color:var(--seal);font-size:14px}
+dialog .noteRow:is(:hover,:focus-visible){background:#f6e7c7;border-color:#a27244}
+.noteWhy{background:#f5ecd7;border-left:3px solid #ac593b;padding:14px;margin:14px 0;line-height:1.7}
+.noteWhy strong{color:var(--seal);font-size:19px}
+.noteWhy p{margin:8px 0}
+.noteWhy a{display:block;color:var(--pine);text-decoration:underline;text-underline-offset:4px;padding:9px 0;font-size:15px}
+
+html,body,button,input,textarea,select,option,optgroup,dialog,code,pre,kbd,output,input::placeholder,textarea::placeholder,::file-selector-button{font-family:var(--song)}

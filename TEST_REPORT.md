@@ -76,3 +76,9 @@ node verify-seats.cjs
 $env:YL_ROUNDS=5
 node verify-seats.cjs
 ~~~
+
+## 風土問答
+
+各區「手記」或當地人物可開啟三題知識與一題趣味。「去找」可帶路。答對紀錄使用個人存檔 noteMask 的 16 個位元，與原職業委託、食材和班級統計分開。教師本見 [網頁](FieldNotes.html) 與 [PDF](FieldNotes.pdf)。原始報告不隨附。
+
+Node test.js 已驗證跨區限制、答錯和重答。Chrome verify-browser.cjs 在 360×800 單檔、390×844 觸控模擬與 1440×900 桌面跑完 16 題和 16 關，檢查解說出處、重載與兩席看板。390 另測四區人物帶路。未以實體手機驗收或測試所有外部連結的可用性。

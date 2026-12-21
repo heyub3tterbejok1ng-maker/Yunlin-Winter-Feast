@@ -28,7 +28,7 @@ function makePaths(region){
     if(j%3===0)anchors.push([x,y])
    }
   }
-  sites.push(['回雲林',110,bottom-58,120,bottom],
+  sites.push(['村務',110,bottom-58,120,bottom],
    [['阿梅'],['瑞伯'],['海嫂']][region-1].concat([596,bottom-96,670,bottom]),
    ...[null,
     [['尋莢',824,560,824,bottom],['篩花生',1284,276,1284,top],['避雨',731,235,731,top],['兩季倉',227,220,227,top]],
@@ -74,7 +74,13 @@ function makePaths(region){
   const path=[];for(let at=1;at;at=prev[at])path.unshift(points[at]);
   return path
  }
- return {sites,walkable,route,clear,strips}
+ const [left,top,,end]=strips[0], [west,south,east,edge]=strips[region?1:3];
+ const roads=[
+  {to:(region+1)%4,x:west,y:(south+edge)/2},
+  {to:(region+3)%4,x:east,y:(south+edge)/2},
+  {to:(region+2)%4,x:left,y:(top+end)/2}
+ ];
+ return {sites,walkable,route,clear,strips,roads}
 }
 const districts=[0,1,2,3].map(makePaths),farmPaths=districts[0];
 if(typeof module!=='undefined')module.exports={...farmPaths,districts};
