@@ -40,6 +40,8 @@ for(const [j,w] of list.entries()){
    if(n===j){await pick((ans+1)%3);await click('[data-do="note:'+n+'"]')}
    await pick(ans);await page.waitForSelector('.noteWhy a');
    assert(await page.evaluate(()=>document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1));
+   assert(await page.locator('.prize').isVisible());
+   if(n%4===3)assert.match(await page.locator('.prize').innerText(),/市集券/);
    if(n===7)await shot('explain');
    if(n<j+3)await click('[data-do="note:'+(n+1)+'"]');
   }
@@ -64,8 +66,8 @@ for(const item of ['orange','pineapple','yam','burdock','melon','dragon','clam',
  await click('[data-ex='+item+']');await page.waitForFunction(()=>!working);
 }
 await click('[data-do=close]');await click('[data-add=coffee]');await page.selectOption('[data-option=vessel]','高腳杯');await page.fill('#custom','雨後');await shot('twelve');await click('#serve');await page.waitForSelector('#result');await shot('private');
-await click('[data-do=close]');await click('#recipe');await click('[data-menu="16"]');await click('[data-cook]');await click('#serve');await page.waitForSelector('#result');
-await click('[data-do=close]');await click('#recipe');await click('[data-menu="111"]');await click('[data-cook]');await page.waitForTimeout(320);await shot('soup');await click('#serve');await page.waitForSelector('#result');await shot('soupCard');await click('[data-do=close]');await click('#recipe');await click('[data-history]');await click('[data-card]');await page.waitForSelector('#result');await page.pdf({path:'card-'+width+'.pdf'});await page.reload();await click('[data-do=resume]');await page.waitForSelector('#recipe');assert.deepEqual(await page.evaluate(()=>[p.creations.length,p.book.length,p.works,Object.keys(p.inventory).length]),[3,2,16,12]);assert.equal(await page.evaluate(()=>p.noteMask),65535);assert.deepEqual(errors,[]);console.log('PASS',width)
+await click('[data-do=close]');await click('#recipe');await click('[data-menu="16"]');await click('[data-experiment]');await click('[data-add=orange]');await click('#serve');await page.waitForSelector('#result');
+await click('[data-do=close]');await click('#recipe');await click('[data-menu="111"]');await click('[data-experiment]');await click('[data-minus=coffee]');await click('[data-minus=orange]');await click('[data-add=clam]');await page.waitForTimeout(320);await shot('soup');await click('#serve');await page.waitForSelector('#result');await shot('soupCard');await click('[data-do=close]');await click('#recipe');await click('[data-history]');await click('[data-card]');await page.waitForSelector('#result');await page.pdf({path:'card-'+width+'.pdf'});await page.reload();await click('[data-do=resume]');await page.waitForSelector('#recipe');assert.deepEqual(await page.evaluate(()=>[p.creations.length,p.book.length,p.works,Object.keys(p.inventory).length]),[3,2,16,12]);assert.equal(await page.evaluate(()=>p.noteMask),65535);assert.deepEqual(errors,[]);console.log('PASS',width)
 }catch(e){await shot('fail');console.log('FAIL',width,errors,String(e).slice(0,490));process.exitCode=1}
 }));
 const board=await browser.newPage();

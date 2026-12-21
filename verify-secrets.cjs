@@ -30,10 +30,17 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
    const c=document.querySelector('#cup');await c.ready;
    const corner=c.getContext('2d').getImageData(42,10,1,1).data;
    if(corner[3]!==0)throw Error('paper '+row.id+' '+corner[3]);
+   if(!c.classList.contains('mysteryDish')||document.querySelector('#custom').value||document.querySelector('#dishName').textContent.includes(row.name))throw Error('spoiler '+row.id);
+   const rgba=c.getContext('2d').getImageData(0,0,400,340).data;
+   let painted=0;
+   for(let j=0;j<rgba.length;j+=4)if(rgba[j+3]>100){
+    painted++;if(rgba[j]!==rgba[j+1]||rgba[j+1]!==rgba[j+2])throw Error('color '+row.id)
+   }
+   if(!painted)throw Error('empty '+row.id);
    if(c.dataset.menu!==row.image)throw Error('preview '+row.id);
    await document.querySelector('#serve').onclick();
    const result=document.querySelector('#result');await result.ready;
-   if(result.dataset.menu!==row.image||p.creations.at(-1).name!==row.name)throw Error('result '+row.id);
+   if(result.classList.contains('mysteryDish')||c.classList.contains('mysteryDish')||result.dataset.menu!==row.image||p.creations.at(-1).name!==row.name)throw Error('result '+row.id);
    dialog.close()
   }
  });

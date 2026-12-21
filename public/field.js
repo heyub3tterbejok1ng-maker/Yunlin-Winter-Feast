@@ -56,7 +56,20 @@ function field(from){
  function localTalk(msg){modal(nodes[1][0],'<p>'+msg+'</p>'+noteLink(region)+btn('繼續散步','close','link'),PLACE[region]+' ・ 村裡的話')}
  function say(msg){clearTimeout(timer);words.innerHTML='<button>'+msg+'　×</button>';words.onclick=()=>words.replaceChildren();timer=setTimeout(()=>words.replaceChildren(),5000)}
  say(intro);
+ const cue=document.createElement('div');cue.id='spaceCue';cue.hidden=true;root.append(cue);
+ function nearby(){
+  let best=-1,distance=150;
+  nodes.forEach((v,i)=>{
+   if(!station(i)||spots[i].hidden)return;
+   const d=Math.hypot(v[3]-x,v[4]-y);
+   if(d<distance){distance=d;best=i}
+  });
+  return best
+ }
  function update(){
+  const n=nearby();
+  cue.hidden=n<0||!!job||dialog.open||working;
+  if(n>=0&&cue.dataset.n!==String(n)){cue.dataset.n=n;cue.textContent='空白鍵　'+station(n).name}
   const w=view.clientWidth,h=view.clientHeight;
   scale=Math.max(w/1536,h/1024)*zoom*(job&&!lowMotion.matches?1.14:1);
   ox=clamp(w/2-cam*scale,w-1536*scale,0);oy=clamp(h*.60-camY*scale,h-1024*scale,0);
@@ -92,7 +105,7 @@ function field(from){
   const dt=Math.min(.05,(t-last)/1000);last=t;
   const axis=(a,b)=>Number(keys.has(a)||keys.has(b));
   let vx=axis('d','arrowright')-axis('a','arrowleft'),vy=axis('s','arrowdown')-axis('w','arrowup');
-  if(!dialog.open&&!job&&!working){
+  if(!document.querySelector('dialog[open]')&&!job&&!working){
    if(vx||vy){target=null;queue=[];pan=false}
    if(target){vx=target.x-x;vy=target.y-y}
    const d=Math.hypot(vx,vy),step=dt*320;
@@ -141,6 +154,15 @@ function field(from){
   }press=null
  };
  function key(e){
+  if(e.code==='Space'||e.key===' '){
+   if(document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable],button:focus-visible,a')||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
+   e.preventDefault();
+   if(e.repeat||working||job||busy)return;
+   const n=nearby();
+   if(n>=0){keys.clear();target=null;queue=[];pan=false;interact(n)}
+   return
+  }
+  if(document.querySelector('dialog[open]'))return;
   if(e.repeat&&!keys.has(e.key.toLowerCase()))return;
   if(dialog.open||working||job||e.target.matches('input,select'))return;
   const k=e.key.toLowerCase();
@@ -153,7 +175,7 @@ function field(from){
    const nearest=nodes.map((v,i)=>[spots[i].hidden?Infinity:Math.hypot(v[3]-x,v[4]-y),i]).sort((a,b)=>a[0]-b[0])[0];
    if(nearest[0]<150)spots[nearest[1]].click()
   }
-  if(['w','a','s','d','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){e.preventDefault();keys.add(k)}
+  if(['w','a','s','d','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){if(e.target.matches('button'))e.target.blur();e.preventDefault();keys.add(k)}
  }
  const up=e=>keys.delete(e.key.toLowerCase()),blur=()=>keys.clear();
  window.addEventListener('keydown',key);window.addEventListener('keyup',up);window.addEventListener('blur',blur);
@@ -307,17 +329,25 @@ function liftPaper(g,w,h){
  }
  g.putImageData(frame,0,0)
 }
-function paint(c,d){
+function paint(c,d,locked=false){
  const token=c.version=(c.version||0)+1;
  const fixed=creationArt(d);
- c.width=400;c.height=340;const g=c.getContext('2d');
+ c.classList.toggle('mysteryDish',locked);c.width=400;c.height=340;const g=c.getContext('2d');
  if(fixed){
-  const img=new Image();c.dataset.menu=fixed.menuId||fixed.image;c.setAttribute('aria-label',title(d));
+  const img=new Image();c.dataset.menu=fixed.menuId||fixed.image;c.setAttribute('aria-label',locked?'未解鎖料理剪影':title(d));
   const render=()=>{
    if(c.version!==token)return;
    const scale=Math.min(400/img.width,340/img.height);
    g.drawImage(img,(400-img.width*scale)/2,(340-img.height*scale)/2,img.width*scale,img.height*scale);
-   liftPaper(g,400,340)
+   liftPaper(g,400,340);
+   if(locked){
+    g.save();g.globalCompositeOperation='source-in';
+    const shade=g.createLinearGradient(0,30,0,310);
+    shade.addColorStop(0,'#bdbdbd');shade.addColorStop(1,'#686868');
+    g.fillStyle=shade;g.fillRect(0,0,400,340);
+    g.globalCompositeOperation='source-atop';g.fillStyle='#eee';
+    g.font='800 98px "Noto Serif TC Variable",serif';g.textAlign='center';g.fillText('?',200,205);g.restore()
+   }
   };
   c.ready=Promise.resolve(localArtReady).then(()=>{
    if(c.version!==token)return;
@@ -438,7 +468,9 @@ function studio(d={type:6,base:'氣泡水',tech:'攪拌',sweet:1,ice:1,main:'',i
  $('#custom').oninput=()=>{edited=!!$('#custom').value.trim()};
  function draw(){
   const row=dishFor(d.items);
-  if(!edited)$('#custom').value=row?.name||'';
+  const locked=!!row&&!discoveries(p).has(row.id);
+  if(!edited)$('#custom').value=locked?'':row?.name||'';
+  $('#custom').placeholder=locked?'取名或留白，出餐揭曉':'替作品取名';
   const x=$('#ingredients').scrollLeft;
   $('#ingredients').innerHTML=GOODS.map((k,i)=>p.everFound[k]?'<button class="'+(i<4?'staple':'extra')+(p.inventory[k]?'':' empty')+'" data-add="'+k+'" aria-pressed="'+d.items.some(v=>v[0]===k)+'">'+produce(i)+LABEL[i]+' × '+p.inventory[k]+'</button>':'').join('')||'先回古坑摘三顆紅果。';
   $('#ingredients').scrollLeft=x;
@@ -446,12 +478,12 @@ function studio(d={type:6,base:'氣泡水',tech:'攪拌',sweet:1,ice:1,main:'',i
   const drink=row&&d.type>=5;
   function select(k,list){return '<select aria-label="'+({sweet:'甜度',ice:'冰量',vessel:'杯型'})[k]+'" data-option="'+k+'">'+list.map((v,i)=>'<option '+(d[k]===v||d[k]===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'}
   $('#recipeOpts').innerHTML=drink?select('sweet',['無糖','微糖','全糖'])+select('ice',['去冰','少冰','正常冰'])+select('vessel',['直杯','矮杯','高腳杯']):'';
-  const short=d.items.find(([k,n])=>n>p.inventory[k]);
+  const short=d.items.find(([k,n])=>n>(p.inventory[k]||0));
   $('#serve').disabled=!row||!!short;$('#taste').disabled=!row;
-  $('#dishName').textContent=row?.name||'今天想吃什麼？';
-  $('#note').textContent=row?[row.form,row.foundation,row.preparation,drink?(d.type===7?'含酒精（虛擬）':'無酒精'):''].join('　'):'咖啡、花生、蒜頭、烏魚子可混搭，其他產物限一種。';
+  $('#dishName').textContent=locked?'未知的滋味':row?.name||'今天想吃什麼？';
+  $('#note').textContent=locked?'正式出餐，解鎖這道食譜。'+(d.type===7?'（虛擬含酒精飲品）':''):row?[row.form,row.foundation,row.preparation,drink?(d.type===7?'含酒精（虛擬）':'無酒精'):''].join('　'):'咖啡、花生、蒜頭、烏魚子可混搭，其他產物限一種。';
   $('#advice').textContent=short?'缺少'+label(short[0]):'點 × 移除　試味免費　出餐每樣扣一份';
-  paint($('#cup'),d)
+  paint($('#cup'),d,locked)
  }
  function mix(items){
   const row=dishFor(items);

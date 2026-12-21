@@ -27,8 +27,10 @@ console.log(out);
  await visible('#serve');await visible('[data-option=vessel]');await shot('drink');
  await hit('#recipe');await shot('menu');
  assert(await page.locator('.cookbook').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'menu overflow '+width);
- await hit('[data-menu="50"]');await visible('[data-cook]');await shot('detail');await hit('[data-cook]');
- await visible('#serve');await hit('#town');await hit('[data-do=primer]');await hit('#skipPrimer');await visible('#serve');assert.deepEqual(errors,[]);
+ await hit('[data-menu="50"]');await visible('[data-experiment]');await shot('detail');await hit('[data-experiment]');
+ await visible('#serve');await hit('#town');await hit('[data-do=primer]');await hit('#skipPrimer');await visible('#serve');await hit('#town');await hit('[data-do=help]');
+ for(let i=0;i<6;i++){await visible(i===5?'#finishPrimer':'#nextPage');await hit(i===5?'#finishPrimer':'#nextPage')}
+ assert.deepEqual(errors,[]);
  console.log('PASS',width,height);await page.close()
  }
  }finally{await browser.close()}

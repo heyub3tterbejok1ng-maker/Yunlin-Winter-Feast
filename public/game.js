@@ -128,13 +128,24 @@ function act(p,a,rng=Math.random){
  return result;
 }
 function applyAction(p,a,rng){
- if(a.type==='note'){
-  check(Number.isInteger(a.id)&&a.id>=0&&a.id<FIELD_NOTES.length&&Math.floor(a.id/4)===p.at&&[0,1,2].includes(a.value));
-  const ok=FIELD_NOTES[a.id].answer===a.value;
-  if(ok)p.noteMask=(p.noteMask||0)|(1<<a.id);
-  return {ok}
- }
  const add=(k,n)=>{p.inventory[k]=(p.inventory[k]||0)+n;p.everFound[k]=(p.everFound[k]||0)+n};
+ if(a.type==='note'||a.type==='claimNotes'){
+  const area=p.at,shift=area*4,mask=15<<shift;
+  check(Number.isInteger(area)&&area>=0&&area<4);
+  if(a.type==='note'){
+   check(Number.isInteger(a.id)&&Math.floor(a.id/4)===area&&[0,1,2].includes(a.value));
+   if(FIELD_NOTES[a.id].answer!==a.value)return {ok:false};
+   p.noteMask=(p.noteMask||0)|(1<<a.id)
+  }
+  // Also cover stamps earned before rewards existed, once per student.
+  const unpaid=p.noteMask&mask&~p.paidNotes,items=[];
+  function give(i,n){add(GOODS[i],n);items.push([i,n])}
+  if(unpaid)give(area,2*unpaid.toString(2).replaceAll('0','').length);
+  const bonus=!!unpaid&&(p.noteMask&mask)===mask;
+  if(bonus){give(4+area*2,2);give(5+area*2,2);p.tickets+=3}
+  p.paidNotes=(p.paidNotes||0)|unpaid;
+  return {ok:true,items,bonus}
+ }
  if(a.type==='look'){check([0,1,2].includes(a.look));p.appearance=a.look;return {ok:true}}
  if(a.type==='move'){delete p.round;p.serial++}
  if(a.type==='begin'){

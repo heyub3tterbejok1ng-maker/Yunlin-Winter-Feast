@@ -47,6 +47,14 @@ console.log(root);
  await hit('[data-food=咖啡]');await hit('[data-food=花生]');assert(await list()>4);
  await hit('.cookbook input');assert.equal(await list(),1);
  await hit('[data-food=文蛤]');assert.equal(await list(),1);await hit('[data-reset]');
+ await hit('[data-menu="2"]');
+ assert.equal(await p.locator('.fullPlate img,.fullPlate [data-cook],.fullPlate a').count(),0);
+ assert(!(await p.locator('.fullPlate').textContent()).includes('古坑花生冰拿鐵'));
+ await hit('.fullPlate .close');await hit('.cookbook .close');
+ assert.equal(await state(),before);
+ // Supply completed history solely for unlocked detail/download checks.
+ await p.evaluate(()=>{p.creations=UNIFIED.map(r=>({d:compose(r),name:r.name,count:1}));openMenu()});
+ const unlocked=await state();
  for(let i=0;i<15;i++){
  await hit('.cookbook summary');await hit('[data-combo="'+i+'"]');
  assert(await list()>0);if(i===4)assert.equal(await list(),1)
@@ -66,7 +74,7 @@ console.log(root);
  assert.equal(await offset(),top);assert(await p.locator(sel).evaluate(e=>e===document.activeElement))
  }
  await hit('.cookbook .close');
- assert.equal(await state(),before);assert.deepEqual(errors,[]);
+ assert.equal(await state(),unlocked);assert.deepEqual(errors,[]);
  console.log('PASS',width)
  }catch(e){await shot('fail');console.log(errors);throw e}finally{await p.close()}
  }

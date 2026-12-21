@@ -160,3 +160,16 @@ body .primer footer button:last-child{background:#123f37;color:#fff2cd;padding-i
 .primer footer{flex-wrap:nowrap}
 body .primer footer button{width:auto;flex:0 0 auto;margin:0}
 body .primer footer button:last-child{flex:1;max-width:190px}
+
+#spaceCue{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);border:1px solid #d5b478;background:#123f37f5;color:#ffdfa0;padding:9px 20px;border-radius:30px;pointer-events:none;z-index:3}
+@media(pointer:coarse){#spaceCue{display:none}}
+.prize{background:#143e34;color:#ffe2a1;border-radius:14px;text-align:center;padding:12px;margin:10px 0}
+.prize div,.prize span{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.prize .produce{width:34px}
+.mysteryDish{opacity:.95;filter:drop-shadow(0 3px 6px #30231229)}
+.cookbook .plates .sealed{background:#f3efe5;color:#615f56;box-shadow:none}
+.sealed .watercolor{opacity:.65}
+dialog.primer .leaf img{max-width:100%}
+
+body.explore dialog.primer button.close{color:#fff8e7;background:#123f37;font-size:26px;line-height:1;min-height:44px;width:44px;padding:0;z-index:1}
+.primer section small{padding-right:38px}

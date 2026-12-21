@@ -258,7 +258,14 @@ console.log('四區路網與 16 關重玩、離開、錯答、回執、精選分
   assert.equal(state.noteMask,mask|(1<<id));
  }
  assert.equal(state.noteMask,65535);assert.equal(state.jobs,0);
- assert.equal(state.tickets,0);assert.deepEqual(state.inventory,{});
+ assert.equal(state.tickets,12);assert.equal(state.paidNotes,65535);
+ GOODS.forEach((k,i)=>assert.equal(state.inventory[k],i<4?8:2));
+ const old=upgrade(start(0));old.noteMask=15;old.at=0;
+ assert(act(old,{type:'claimNotes'}).bonus);
+ assert.equal(old.inventory.coffee,8);assert.equal(old.tickets,3);
+ const saved=JSON.parse(JSON.stringify(old));
+ assert.deepEqual(act(saved,{type:'claimNotes'}).items,[]);
+ assert.equal(saved.tickets,3);
  console.log('16 題跨區限制、答錯、重答與進度獨立通過。')
 }
 
