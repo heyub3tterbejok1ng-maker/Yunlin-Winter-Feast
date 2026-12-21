@@ -2,7 +2,7 @@
 const menuData=[
  {
   "number": 1,
-  "name": "蒜香花生拌麵",
+  "name": "元長蒜香花生拌麵",
   "ingredients": [
    "花生",
    "蒜頭"
@@ -12,14 +12,14 @@ const menuData=[
   "recipe": "用油小火炒香兩瓣蒜末，拌入一人份熟麵、少許醬油與麵水。撒上熟花生碎。",
   "image": "food/04.webp",
   "playable": true,
-  "description": "蒜末先用油煸香，寬麵沾了醬汁，最後一把花生碎留住脆度。",
+  "description": "蒜片在熱油裡打轉，花生香隨著麵條上桌。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-01"
  },
  {
   "number": 2,
-  "name": "蒜香烏魚子飯",
+  "name": "口湖蒜香烏金飯",
   "ingredients": [
    "蒜頭",
    "烏魚子"
@@ -29,7 +29,7 @@ const menuData=[
   "recipe": "將兩瓣蒜切片，以少量油炒香，拌進一碗白飯，搭配即食烏魚子薄片。",
   "image": "food/28.webp",
   "playable": true,
-  "description": "蒜片煎到邊緣金黃，讓熱飯吸飽蒜油，再鋪上薄切烏魚子。",
+  "description": "一匙蒜油把白飯染成暖金。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-02"
@@ -46,14 +46,14 @@ const menuData=[
   "recipe": "在四片蘋果上鋪即食烏魚子薄片，再撒一匙粗花生碎。",
   "image": "food/06.webp",
   "playable": true,
-  "description": "紅皮蘋果托住烏魚子，果酸襯出鹹香，花生碎添一點酥脆。",
+  "description": "蘋果片像一只小盞，托起一抹金黃。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-03"
  },
  {
   "number": 4,
-  "name": "漁村烤飯糰",
+  "name": "口湖烏魚子烤飯糰",
   "ingredients": [
    "烏魚子"
   ],
@@ -62,7 +62,7 @@ const menuData=[
   "recipe": "將一碗熱飯捏成兩個飯糰，烤到表面微酥，鋪上即食烏魚子。",
   "image": "food/27.webp",
   "playable": true,
-  "description": "米飯烤出一層薄脆的外殼，留著軟糯的中心，配一片烏魚子。",
+  "description": "把海風裹進一口帶焦邊的飯糰。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-04"
@@ -79,7 +79,7 @@ const menuData=[
   "recipe": "取一茶匙花生醬與少許牛奶拌勻，加入冰牛奶和一份濃縮咖啡，輕攪至杯中呈現柔和的焦糖色，再撒上花生碎。",
   "image": "food/08.webp",
   "playable": true,
-  "description": "先用牛奶調開花生醬，再拌入濃縮咖啡，奶香裡透著烤堅果味。",
+  "description": "山上的豆子，遇見曬滿院埕的花生。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-05"
@@ -103,7 +103,7 @@ const menuData=[
  },
  {
   "number": 7,
-  "name": "花生焦糖厚片",
+  "name": "元長花生焦糖厚片",
   "ingredients": [
    "花生"
   ],
@@ -112,14 +112,14 @@ const menuData=[
   "recipe": "烤一片厚吐司，抹花生醬，放上熟花生粒，淋少許焦糖。",
   "image": "food/10.webp",
   "playable": true,
-  "description": "厚片烤得外酥內軟，花生醬裡留幾顆整粒花生，再淋上焦糖。",
+  "description": "厚片切成格子，讓花生醬流進每一道縫。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-07"
  },
  {
   "number": 8,
-  "name": "柑橘冰咖啡",
+  "name": "古坑柑橘冰咖啡",
   "ingredients": [
    "咖啡"
   ],
@@ -128,7 +128,7 @@ const menuData=[
   "recipe": "杯中放冰塊和兩片柑橘，沿冰塊倒入半杯氣泡水和一份濃縮咖啡，用長匙輕輕帶開，讓琥珀色慢慢暈入橙色。",
   "image": "food/11.webp",
   "playable": true,
-  "description": "柑橘片貼著杯壁，咖啡慢慢暈進氣泡水，從琥珀色透出橙光。",
+  "description": "山霧散開時，杯緣的橙皮先醒了。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-08"
@@ -169,7 +169,7 @@ const menuData=[
  },
  {
   "number": 11,
-  "name": "蒜頭雞湯",
+  "name": "四湖蒜頭雞湯",
   "ingredients": [
    "蒜頭"
   ],
@@ -178,7 +178,7 @@ const menuData=[
   "recipe": "把四瓣蒜頭放入一碗雞高湯，煮至綿軟，放入熟雞肉，再煮滾調味。",
   "image": "food/14.webp",
   "playable": true,
-  "description": "大瓣蒜頭在雞湯裡慢煮，辛辣轉成甜味，輕輕一壓就化開。",
+  "description": "冬夜最先空掉的，總是那一鍋蒜香。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-11"
@@ -196,7 +196,7 @@ const menuData=[
   "recipe": "兩人份。用一大匙油炒香四瓣蒜末，下兩碗熟飯炒鬆。拌入即食烏魚子碎約 20 克，盛盤撒兩大匙熟花生碎。",
   "image": "food/15.webp",
   "playable": true,
-  "description": "蒜香炒飯拌進烏魚子丁，起鍋才撒花生碎，把三個鄉的滋味盛進一盤。",
+  "description": "鍋鏟翻起三鄉的收成。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-12"
@@ -300,14 +300,14 @@ const menuData=[
   "recipe": "熱飯以蒜末炒香，起鍋拌烏魚子、撒熟花生碎。搭配兩杯冰咖啡，四樣到齊。",
   "image": "food/21.webp",
   "playable": true,
-  "description": "兩碗蒜香炒飯鋪上烏魚子與花生碎，配兩杯古坑冰咖啡。",
+  "description": "兩副碗筷，四地收成，冬至開席。",
   "alcoholic": false,
   "group": "原版",
   "menuId": "yl-menu-18"
  },
  {
   "number": 19,
-  "name": "咖啡蒜香烤菇厚片",
+  "name": "古坑咖啡蒜菇厚片",
   "ingredients": [
    "咖啡",
    "蒜頭"
@@ -317,14 +317,14 @@ const menuData=[
   "recipe": "把蒜片煎香，和切片香菇一起炒熟。加少許濃縮咖啡與醬油收汁，鋪在烤脆的厚片吐司上。",
   "image": "food/22.webp",
   "playable": true,
-  "description": "香菇吸進咖啡醬汁，配上酥蒜片，讓烘焙香一路延伸到吐司邊。",
+  "description": "麵包托住菇汁，留一點咖啡的微苦。",
   "alcoholic": false,
   "group": "新增",
   "menuId": "yl-menu-19"
  },
  {
   "number": 20,
-  "name": "咖啡蜜烏魚子梨片",
+  "name": "咖啡蜜漬烏金梨片",
   "ingredients": [
    "咖啡",
    "烏魚子"
@@ -334,14 +334,14 @@ const menuData=[
   "recipe": "水梨切成厚片，放上即食烏魚子薄片。用少許濃縮咖啡調開蜂蜜，在梨片上細細淋一圈。",
   "image": "food/23.webp",
   "playable": true,
-  "description": "水梨的清甜托住烏魚子的鹹味，最後牽上幾縷咖啡蜜。",
+  "description": "梨子的清脆，讓鹹香多停一會兒。",
   "alcoholic": false,
   "group": "新增",
   "menuId": "yl-menu-20"
  },
  {
   "number": 21,
-  "name": "咖啡花生蒜醬涼麵",
+  "name": "古坑花生咖啡涼麵",
   "ingredients": [
    "咖啡",
    "花生",
@@ -352,14 +352,14 @@ const menuData=[
   "recipe": "用少許咖啡和冷開水把花生醬調開，拌入蒜末與醬油。淋在煮熟放涼的麵條上，拌入小黃瓜絲與花生碎。",
   "image": "food/24.webp",
   "playable": true,
-  "description": "花生醬裡揉進咖啡和蒜香，用小黃瓜絲帶出清爽的尾韻。",
+  "description": "夏日午后的一盤涼麵，藏著兩種豆香。",
   "alcoholic": false,
   "group": "新增",
   "menuId": "yl-menu-21"
  },
  {
   "number": 22,
-  "name": "咖啡花生烏魚子米餅",
+  "name": "山海三香米餅",
   "ingredients": [
    "咖啡",
    "花生",
@@ -370,7 +370,7 @@ const menuData=[
   "recipe": "用少許濃縮咖啡調勻花生醬，薄抹在原味米餅上。放上即食烏魚子薄片，撒幾粒花生碎。",
   "image": "food/25.webp",
   "playable": true,
-  "description": "米餅承著薄薄的咖啡花生醬，烏魚子和花生碎疊出鹹甜兩味。",
+  "description": "米餅咬下去，依次是花生、咖啡與海味。",
   "alcoholic": false,
   "group": "新增",
   "menuId": "yl-menu-22"
@@ -388,7 +388,7 @@ const menuData=[
   "recipe": "以蒜片和橄欖油拌入煮熟的義大利麵，起鍋刨上即食烏魚子。另沖一杯古坑黑咖啡佐餐。",
   "image": "food/26.webp",
   "playable": true,
-  "description": "蒜油麵刨上烏魚子，搭一杯熱黑咖啡，讓海味和焙香各自上桌。",
+  "description": "一口麵一口黑咖啡，山海輪流登場。",
   "alcoholic": false,
   "group": "新增",
   "menuId": "yl-menu-23"
@@ -405,7 +405,7 @@ const menuData=[
   "recipe": "將烤熟的甘藷壓成泥，拌進花生碎，整成小圓餅。再烤到邊緣微脆，撒上花生粒。",
   "image": "food/29.webp",
   "playable": false,
-  "description": "烤甘藷壓成小圓餅，表面烤出焦邊，裡面仍綿密，花生粒咬來酥脆。",
+  "description": "烤餅像日頭，花生是散在田裡的種子。",
   "alcoholic": false,
   "group": "加碼",
   "menuId": "yl-menu-24"
@@ -430,7 +430,7 @@ const menuData=[
  },
  {
   "number": 26,
-  "name": "漁家蒜香飯",
+  "name": "漁家蒜香虱目魚飯",
   "ingredients": [
    "蒜頭",
    "虱目魚"
@@ -440,7 +440,7 @@ const menuData=[
   "recipe": "蒜片煎至金黃後盛起，用蒜油把去刺虱目魚排煎熟。魚排鋪上熱飯，撒回蒜片與蔥花。",
   "image": "food/31.webp",
   "playable": false,
-  "description": "魚皮煎得金黃，底下的白飯沾上蒜油，配著細嫩魚肉一起吃。",
+  "description": "漁家飯桌上，蒜片比魚排還早被夾光。",
   "alcoholic": false,
   "group": "加碼",
   "menuId": "yl-menu-26"
@@ -509,7 +509,7 @@ const menuData=[
   "recipe": "把鳳梨汁、白蘭姆酒和少許萊姆汁加冰搖勻。濾入淺口杯，以一小角鳳梨裝飾。",
   "image": "food/35.webp",
   "playable": false,
-  "description": "鳳梨汁與白蘭姆酒搖出薄泡，萊姆的酸味收住熟果的甜。",
+  "description": "鳳梨泡沫像風掠過田梗。",
   "alcoholic": true,
   "group": "加碼",
   "menuId": "yl-menu-30"
@@ -525,7 +525,7 @@ const menuData=[
   "recipe": "紅肉火龍果壓成泥，與琴酒、少許萊姆汁加冰搖勻，倒入三角杯，保留少許黑籽。",
   "image": "food/36.webp",
   "playable": false,
-  "description": "紅肉火龍果把琴酒染成玫紅色，細小黑籽留下一點顆粒感。",
+  "description": "一抹紅龍果色，像魚塭旁的晚霞。",
   "alcoholic": true,
   "group": "加碼",
   "menuId": "yl-menu-31"
@@ -559,7 +559,7 @@ const menuData=[
   "recipe": "先拌勻柳丁汁與少量冷萃咖啡。放入冰塊和柳丁薄片，沿杯壁補入氣泡水，輕攪一下。",
   "image": "food/38.webp",
   "playable": false,
-  "description": "同樣用咖啡和柳丁，換上氣泡水，讓柑橘香隨細泡往上浮。",
+  "description": "杯底的橙光透過山霧般的咖啡。",
   "alcoholic": false,
   "group": "加碼",
   "menuId": "yl-menu-33"

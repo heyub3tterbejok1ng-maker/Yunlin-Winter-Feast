@@ -145,7 +145,7 @@ html,body,button,input,textarea,select,option,optgroup,dialog,code,pre,kbd,outpu
 .dishPic .watercolor{max-width:320px}
 [data-card] .watercolor{width:76px;display:inline-block;vertical-align:middle}
 dialog.cookbook{ -webkit-tap-highlight-color:transparent;color:#193e36;background:#fcf8ef;width:min(96vw,1050px);max-height:94dvh;overscroll-behavior:contain}
-dialog.cookbook article{background:#fcf8ef;padding:22px clamp(12px,3vw,32px);font:16px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif}
+dialog.cookbook article{background:#fcf8ef;padding:22px clamp(12px,3vw,32px);font:16px/1.6 var(--song)}
 .cookbook h2,.cookbook h3,.cookbook strong{font-family:var(--song);font-weight:800;line-height:1.45}
 .cookbook h3{margin-top:21px}
 .cookbook button,.cookbook summary,.cookbook label,.cookbook a{min-height:44px;cursor:pointer}
@@ -165,7 +165,7 @@ dialog.cookbook article{background:#fcf8ef;padding:22px clamp(12px,3vw,32px);fon
 .plates{grid-template-columns:repeat(4,minmax(0,1fr))}
 .plates button{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:normal;overflow-wrap:anywhere}
 .plates strong{font-size:17px}
-.plates span{font:14px/1.5 "Microsoft JhengHei",sans-serif}
+.plates span{font:14px/1.5 var(--song)}
 .cookbook .close{position:sticky;float:right;top:0;right:0;z-index:3}
 dialog.fullPlate{width:min(95vw,580px)}
 .fullPlate .watercolor{height:min(36dvh,340px);margin-bottom:12px}

@@ -19,7 +19,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  for(const k of ['coffee','garlic','garlic','dragon','clam','peanut','roe'])await hit('[data-add='+k+']');
  assert.equal(await tab.locator('[data-minus]').count(),5);
  assert.equal(await tab.locator('[data-minus=clam]').count(),0);
- await tab.screenshot({path:'preview/mix'+width+'.png'});
+ await tab.screenshot({path:'preview/feast-mix'+width+'.png'});
  await tab.fill('#custom','冬日小宴');await hit('#serve');await tab.waitForSelector('#result');
  assert.equal(await tab.evaluate(()=>p.creations[0].name),'冬日小宴');
  await tab.evaluate(async()=>{
@@ -39,7 +39,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  await hit('[data-group=已收藏]');
  assert.equal(await tab.locator('[data-menu]').count(),143);
  await tab.evaluate(()=>Promise.all([...document.querySelectorAll('.plates img')].map(el=>el.decode())));
- await tab.screenshot({path:'preview/book'+width+'.png'});
+ await tab.screenshot({path:'preview/feast-book'+width+'.png'});
  await hit('[data-food=咖啡]');await hit('[data-food=花生]');await hit('.cookbook input');
  assert.equal(await tab.locator('[data-menu]').count(),1);
  await hit('[data-menu]');await hit('[data-cook]');

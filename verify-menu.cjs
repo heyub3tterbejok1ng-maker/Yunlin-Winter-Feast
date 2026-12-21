@@ -6,7 +6,7 @@ const root=fs.mkdtempSync(path.join(os.tmpdir(),'yl-menu-')),port=35000+Math.flo
 console.log(root);
 (async()=>{
  const files=fs.readdirSync('public/food').filter(x=>x.endsWith('.webp'));
- assert.equal(files.length,235);
+ assert.equal(files.length,356);
  for(const f of files){
   const data=await sharp('public/food/'+f).stats();
   assert(data.channels[0].stdev>5,f)
@@ -41,7 +41,7 @@ console.log(root);
  });
  await p.evaluate(()=>Promise.all([...document.querySelectorAll('.plates img')].map(i=>i.decode())));
  assert.equal(await list(),143);await shot('menu');
- for(const [tag,n] of [['熱飯',40],['麵食',32],['小點',33],['湯品',16],['甜點',11],['調飲',11],['全部',143]]){
+ for(const [tag,n] of [['飯食・米料理',40],['麵食・麵點',32],['小菜・點心',33],['湯品・羹煲',16],['甜點・冰品',11],['調飲',11],['全部',143]]){
  await hit('[data-group="'+tag+'"]');assert.equal(await list(),n)
  }
  await hit('[data-food=咖啡]');await hit('[data-food=花生]');assert(await list()>4);
@@ -60,7 +60,7 @@ console.log(root);
  await p.locator('.fullPlate img').evaluate(e=>e.decode());await p.waitForTimeout(180);await shot('dish'+n);
  if(n==='142'){
  const [dl]=await Promise.all([p.waitForEvent('download'),hit('.fullPlate a')]);
- assert(fs.readFileSync(await dl.path()).equals(fs.readFileSync('public/food/u110.webp')))
+ assert(fs.readFileSync(await dl.path()).equals(fs.readFileSync('public/food/feast-142.webp')))
  }
  await p.keyboard.press('Escape');await p.waitForSelector('.fullPlate',{state:'detached'});
  assert.equal(await offset(),top);assert(await p.locator(sel).evaluate(e=>e===document.activeElement))

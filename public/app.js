@@ -84,7 +84,7 @@ function crossing(retry=''){
  const [q,k]=pairFor(p),title=p.bag.slice(0,2).map(i=>PLACE[i]).join(' × ');
  if(p.pair){
   const d=bySet.get(DISH[k].ids.join());
-  return modal('灶腳送來了配方', '<p>'+q.why+'</p><div class="callout"><b>'+d.name+'</b><br>'+d.ids.map(n=>STOPS[n].food).join('＋')+'　／　'+METHODS[d.method]+'</div><p>在灶腳完成這道菜，就能把它收進圖鑑。</p>'+sources(q.sources)+btn('回灶腳試做','go:4','primary')+btn('繼續找食材','close','link'),title+'　／　聯名食譜');
+  return modal('灶腳送來了配方', '<p>'+q.why+'</p><div class="callout"><b>'+d.name+'</b><br>'+d.ids.map(n=>STOPS[n].food).join('＋')+'　／　'+(d.form||METHODS[d.method])+'</div><p>在灶腳完成這道菜，就能把它收進圖鑑。</p>'+sources(q.sources)+btn('回灶腳試做','go:4','primary')+btn('繼續找食材','close','link'),title+'　／　聯名食譜');
  }
  modal(title,'<p>'+q.title+'</p>'+(retry?'<div class="callout">'+retry+'</div>':'')+'<div class="options">'+q.options.map((v,k)=>btn(v,'pairAns:'+k)).join('')+'</div>'+sources(q.sources),'灶腳來信　／　你走過的前兩站');
 }

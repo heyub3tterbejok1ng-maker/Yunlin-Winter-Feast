@@ -53,27 +53,27 @@ const entry=pathToFileURL(path.resolve(__dirname,'public/index.html')).href;
  assert.deepEqual(await page.evaluate(()=>[p.inventory.coffee,p.inventory.orange,p.tickets]),[4,2,1]);
  await click('#home');await page.waitForSelector('#cup');
  await drag(...await center('[data-add=coffee]'),...await center('#cup'));await page.waitForSelector('[data-add=coffee][aria-pressed=true]');
- await click('[data-add=orange]');await page.waitForSelector('[data-add=orange][aria-pressed=true]');await page.selectOption('[data-option=type]',{index:7});
+ await click('[data-add=orange]');await page.waitForSelector('[data-add=orange][aria-pressed=true]');assert.equal(await page.inputValue('#custom'),'山霧橙光');
  const [x,y]=await center('#cup');await drag(x,y,x+65,y);
  assert.match(await page.locator('#advice').innerText(),/沒有扣料/);
  assert.deepEqual(await page.evaluate(()=>[p.inventory.coffee,p.inventory.orange,p.creations.length]),[4,2,0]);
- await page.focus('#custom');
+ await page.fill('#custom','');await page.focus('#custom');
  await client.send('Input.imeSetComposition',{text:'橙花',selectionStart:2,selectionEnd:2});
  await client.send('Input.insertText',{text:'橙花夜曲'});
  assert.equal(await page.inputValue('#custom'),'橙花夜曲');
  await pause(600);await click('#serve');await click('#copy');
- await page.selectOption('[data-option=type]',{index:6});await click('#serve');await page.waitForSelector('#result');await click('[data-do=close]');
- assert.deepEqual(await page.evaluate(()=>[p.book,p.creations[0].name,p.inventory.coffee,p.inventory.orange]),[[18,19],'橙花夜曲',2,0]);
+ assert.equal(await page.inputValue('#custom'),'山霧橙光');await click('#serve');await page.waitForSelector('#result');await click('[data-do=close]');
+ assert.deepEqual(await page.evaluate(()=>[p.book,p.creations[0].name,p.inventory.coffee,p.inventory.orange]),[[19],'橙花夜曲',2,0]);
  await click('#back');await click('#look');await click('.faces button:nth-child(3)');await click('#depart');
  assert.deepEqual(await page.evaluate(()=>[p.role,p.appearance,p.creations.length]),[0,2,2]);
  console.log('PASS free movement, gestures, trial, two drinks, outfit');
  await page.emulateMedia({reducedMotion:'reduce'});
  for(let n=0;n<5;n++){
-  await click('[data-road="1"]');await page.waitForSelector('.zone1');assert.equal(await page.locator('#actor .leopard').count(),2);
+  await click('[data-road="1"]');await page.waitForSelector('.zone1');assert(await page.locator('#actor .leopard[aria-label$=石虎]').isVisible());
   await click('[aria-label="前往古坑"]');await page.waitForSelector('.zone0');await pause(120);assert.deepEqual(await page.evaluate(()=>frameList()),['tick'])
  }
  await click('#home');await pause(150);assert.deepEqual(await page.evaluate(()=>frameList()),[]);
- await page.reload();await click('[data-do=resume]');await click('#recipe');
+ await page.reload();await click('[data-do=resume]');await click('#recipe');await click('[data-history]');
  assert.deepEqual(await page.locator('[data-card]').allTextContents(),['橙花夜曲　× 1','山霧橙光　× 1']);
  await click('[data-do=close]');
  console.log('PASS five cycle frame counts, reload');

@@ -10,8 +10,8 @@ const host=spawn(process.execPath,['server.js'],{cwd:__dirname,env:{...process.e
 try{
  await new Promise((ok,no)=>{host.stdout.once('data',ok);host.once('exit',()=>no(Error('暫存主機未啟動')))});
  process.chdir(root);console.log('暫存截圖及測試輸出',root);
-await Promise.all([[360,800],[390,844],[1440,900]].map(async ([width,height])=>{
-const mobile=width<500,page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,reducedMotion:width===1440?'no-preference':'reduce'});
+await Promise.all([[360,800],[390,844],[844,390],[1440,900]].map(async ([width,height])=>{
+const mobile=width<900,page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,reducedMotion:width===1440?'no-preference':'reduce'});
 page.setDefaultTimeout(8500);
 page.on('response',r=>{if(r.status()>=400)console.log(width,r.status(),new URL(r.url()).pathname,r.request().postDataJSON()?.action?.type)});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
@@ -46,6 +46,8 @@ for(const [j,w] of list.entries()){
   await click('[data-do=close]');
  }
  if(width===360&&j%4===2){await click('#ledger');await click('[data-stop]',2)}else await click('[aria-label="'+w.name+'"]');await page.waitForSelector('.work');
+ await page.locator('.stageArt').evaluate(el=>el.decode());
+ assert(await page.locator('.work').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'work overflow '+width+' '+w.stage);
  const {targets}=await page.evaluate(()=>p.round);
  if([2,4,5,6,8,9,12,14].includes(j))await shot('game'+j);
  if(w.kind==='sift')for(let i=0;i<3;i++)await click('.shake');
@@ -69,7 +71,7 @@ await click('[data-do=close]');await click('#recipe');await click('[data-menu="1
 const board=await browser.newPage();
 await board.goto(url+'/?room='+fs.readFileSync('room.txt','utf8')+'&board=1');
 await board.waitForSelector('#summary h2',{timeout:5000});
-assert.match(await board.locator('#summary h2').textContent(),/入席 2 人.*開飯 2 人/);
+assert.match(await board.locator('#summary h2').textContent(),/入席 3 人.*開飯 3 人/);
 assert(!((await board.locator('body').innerText()).includes('雨後')));
 console.log('PASS 班級統計與匿名看板');
 }finally{host.kill();await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1})

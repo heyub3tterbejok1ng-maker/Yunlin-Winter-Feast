@@ -1,0 +1,2420 @@
+[
+ {
+  "id": 0,
+  "ids": [
+   0
+  ],
+  "name": "古坑柑橘冰咖啡",
+  "form": "冰咖啡",
+  "foundation": "氣泡水",
+  "preparation": "冰沖",
+  "hint": "柑橘切片襯出冷咖啡的清亮⋯",
+  "story": "山霧散開時，杯緣的橙皮先醒了。",
+  "recipe": "杯中放冰塊和兩片柑橘，沿冰塊倒入半杯氣泡水和一份濃縮咖啡，用長匙輕輕帶開，讓琥珀色慢慢暈入橙色。",
+  "originalName": "柑橘冰咖啡",
+  "image": "food/11.webp"
+ },
+ {
+  "id": 1,
+  "ids": [
+   1
+  ],
+  "name": "元長花生焦糖厚片",
+  "form": "厚片",
+  "foundation": "吐司",
+  "preparation": "烘烤",
+  "hint": "烤至邊脆⋯",
+  "story": "厚片切成格子，讓花生醬流進每一道縫。",
+  "recipe": "烤一片厚吐司，抹花生醬，放上熟花生粒，淋少許焦糖。",
+  "originalName": "花生焦糖厚片",
+  "image": "food/10.webp"
+ },
+ {
+  "id": 2,
+  "ids": [
+   0,
+   1
+  ],
+  "name": "古坑花生冰拿鐵",
+  "form": "拿鐵",
+  "foundation": "鮮奶",
+  "preparation": "調和",
+  "hint": "花生醬打進奶泡⋯",
+  "story": "山上的豆子，遇見曬滿院埕的花生。",
+  "recipe": "取一茶匙花生醬與少許牛奶拌勻，加入冰牛奶和一份濃縮咖啡，輕攪至杯中呈現柔和的焦糖色，再撒上花生碎。",
+  "originalName": "古坑花生冰拿鐵",
+  "image": "food/08.webp"
+ },
+ {
+  "id": 3,
+  "ids": [
+   2
+  ],
+  "name": "四湖蒜頭雞湯",
+  "form": "雞湯",
+  "foundation": "雞高湯",
+  "preparation": "慢燉",
+  "hint": "蒜瓣燉到輕輕一壓就化開⋯",
+  "story": "冬夜最先空掉的，總是那一鍋蒜香。",
+  "recipe": "把四瓣蒜頭放入一碗雞高湯，煮至綿軟，放入熟雞肉，再煮滾調味。",
+  "originalName": "蒜頭雞湯",
+  "image": "food/14.webp"
+ },
+ {
+  "id": 4,
+  "ids": [
+   0,
+   2
+  ],
+  "name": "古坑咖啡蒜菇厚片",
+  "form": "烤吐司",
+  "foundation": "厚吐司",
+  "preparation": "焗烤",
+  "hint": "蒜炒菇片吸飽微苦的咖啡汁⋯",
+  "story": "麵包托住菇汁，留一點咖啡的微苦。",
+  "recipe": "把蒜片煎香，和切片香菇一起炒熟。加少許濃縮咖啡與醬油收汁，鋪在烤脆的厚片吐司上。",
+  "originalName": "咖啡蒜香烤菇厚片",
+  "image": "food/22.webp"
+ },
+ {
+  "id": 5,
+  "ids": [
+   1,
+   2
+  ],
+  "name": "元長蒜香花生拌麵",
+  "form": "乾拌麵",
+  "foundation": "麵條",
+  "preparation": "乾拌",
+  "hint": "蒜油拌開花生醬⋯",
+  "story": "蒜片在熱油裡打轉，花生香隨著麵條上桌。",
+  "recipe": "用油小火炒香兩瓣蒜末，拌入一人份熟麵、少許醬油與麵水。撒上熟花生碎。",
+  "originalName": "蒜香花生拌麵",
+  "image": "food/04.webp"
+ },
+ {
+  "id": 6,
+  "ids": [
+   0,
+   1,
+   2
+  ],
+  "name": "古坑花生咖啡涼麵",
+  "form": "涼麵",
+  "foundation": "冷麵",
+  "preparation": "冷拌",
+  "hint": "冰鎮麵條裹上帶蒜香的咖啡花生醬⋯",
+  "story": "夏日午后的一盤涼麵，藏著兩種豆香。",
+  "recipe": "用少許咖啡和冷開水把花生醬調開，拌入蒜末與醬油。淋在煮熟放涼的麵條上，拌入小黃瓜絲與花生碎。",
+  "originalName": "咖啡花生蒜醬涼麵",
+  "image": "food/24.webp"
+ },
+ {
+  "id": 7,
+  "ids": [
+   3
+  ],
+  "name": "口湖烏魚子烤飯糰",
+  "form": "飯糰",
+  "foundation": "白飯",
+  "preparation": "炙烤",
+  "hint": "飯糰兩面烤脆再鋪上烏金⋯",
+  "story": "把海風裹進一口帶焦邊的飯糰。",
+  "recipe": "將一碗熱飯捏成兩個飯糰，烤到表面微酥，鋪上即食烏魚子。",
+  "originalName": "漁村烤飯糰",
+  "image": "food/27.webp"
+ },
+ {
+  "id": 8,
+  "ids": [
+   0,
+   3
+  ],
+  "name": "咖啡蜜漬烏金梨片",
+  "form": "梨片冷盤",
+  "foundation": "水梨",
+  "preparation": "蜜漬",
+  "hint": "梨片的水分沖淡烏金鹹味⋯",
+  "story": "梨子的清脆，讓鹹香多停一會兒。",
+  "recipe": "水梨切成厚片，放上即食烏魚子薄片。用少許濃縮咖啡調開蜂蜜，在梨片上細細淋一圈。",
+  "originalName": "咖啡蜜烏魚子梨片",
+  "image": "food/23.webp"
+ },
+ {
+  "id": 9,
+  "ids": [
+   1,
+   3
+  ],
+  "name": "金烏蘋果盞",
+  "form": "蘋果盞",
+  "foundation": "蘋果",
+  "preparation": "冷盤",
+  "hint": "蘋果切薄片托起烏金與花生⋯",
+  "story": "蘋果片像一只小盞，托起一抹金黃。",
+  "recipe": "在四片蘋果上鋪即食烏魚子薄片，再撒一匙粗花生碎。",
+  "originalName": "金烏蘋果盞",
+  "image": "food/06.webp"
+ },
+ {
+  "id": 10,
+  "ids": [
+   0,
+   1,
+   3
+  ],
+  "name": "山海三香米餅",
+  "form": "米餅",
+  "foundation": "脆米餅",
+  "preparation": "塗醬",
+  "hint": "咖啡花生醬把烏金黏在米餅上⋯",
+  "story": "米餅咬下去，依次是花生、咖啡與海味。",
+  "recipe": "用少許濃縮咖啡調勻花生醬，薄抹在原味米餅上。放上即食烏魚子薄片，撒幾粒花生碎。",
+  "originalName": "咖啡花生烏魚子米餅",
+  "image": "food/25.webp"
+ },
+ {
+  "id": 11,
+  "ids": [
+   2,
+   3
+  ],
+  "name": "口湖蒜香烏金飯",
+  "form": "拌飯",
+  "foundation": "白飯",
+  "preparation": "蒜油拌飯",
+  "hint": "蒜油淋熱飯⋯",
+  "story": "一匙蒜油把白飯染成暖金。",
+  "recipe": "將兩瓣蒜切片，以少量油炒香，拌進一碗白飯，搭配即食烏魚子薄片。",
+  "originalName": "蒜香烏魚子飯",
+  "image": "food/28.webp"
+ },
+ {
+  "id": 12,
+  "ids": [
+   0,
+   2,
+   3
+  ],
+  "name": "蒜香烏魚子義麵佐黑咖啡",
+  "form": "義大利麵",
+  "foundation": "義麵",
+  "preparation": "香蒜拌炒",
+  "hint": "海味義麵配一小杯黑咖啡⋯",
+  "story": "一口麵一口黑咖啡，山海輪流登場。",
+  "recipe": "以蒜片和橄欖油拌入煮熟的義大利麵，起鍋刨上即食烏魚子。另沖一杯古坑黑咖啡佐餐。",
+  "originalName": "蒜香烏魚子義麵佐黑咖啡",
+  "image": "food/26.webp"
+ },
+ {
+  "id": 13,
+  "ids": [
+   1,
+   2,
+   3
+  ],
+  "name": "三鄉金香炒飯",
+  "form": "炒飯",
+  "foundation": "白飯",
+  "preparation": "快炒",
+  "hint": "花生脆、蒜片香⋯",
+  "story": "鍋鏟翻起三鄉的收成。",
+  "recipe": "兩人份。用一大匙油炒香四瓣蒜末，下兩碗熟飯炒鬆。拌入即食烏魚子碎約 20 克，盛盤撒兩大匙熟花生碎。",
+  "originalName": "三鄉金香炒飯",
+  "image": "food/15.webp"
+ },
+ {
+  "id": 14,
+  "ids": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "name": "冬至山海雙人席",
+  "form": "雙人套餐",
+  "foundation": "白飯",
+  "preparation": "炒飯配飲",
+  "hint": "雙人份炒飯配咖啡⋯",
+  "story": "兩副碗筷，四地收成，冬至開席。",
+  "recipe": "熱飯以蒜末炒香，起鍋拌烏魚子、撒熟花生碎。搭配兩杯冰咖啡，四樣到齊。",
+  "originalName": "冬至山海雙人席",
+  "image": "food/21.webp"
+ },
+ {
+  "id": 15,
+  "ids": [
+   4
+  ],
+  "name": "柳丁日光氣泡飲",
+  "form": "氣泡飲",
+  "foundation": "氣泡水",
+  "preparation": "冰調",
+  "hint": "柳丁榨汁濾籽⋯",
+  "story": "剝開柳丁，掌心也沾了冬日陽光。",
+  "recipe": "柳丁榨汁濾籽，沿冰塊注入氣泡水，留一片果皮提香。",
+  "originalName": "橙香氣泡飲",
+  "image": "food/s64.webp"
+ },
+ {
+  "id": 16,
+  "ids": [
+   0,
+   4
+  ],
+  "name": "山霧橙光",
+  "form": "橙香特調",
+  "foundation": "氣泡水",
+  "preparation": "攪拌",
+  "hint": "讓冷萃咖啡停在柳丁汁上層⋯",
+  "story": "杯底的橙光透過山霧般的咖啡。",
+  "recipe": "先拌勻柳丁汁與少量冷萃咖啡。放入冰塊和柳丁薄片，沿杯壁補入氣泡水，輕攪一下。",
+  "originalName": "山霧橙光",
+  "image": "food/38.webp"
+ },
+ {
+  "id": 17,
+  "ids": [
+   1,
+   4
+  ],
+  "name": "柳橙花生焦糖布丁",
+  "form": "焦糖布丁",
+  "foundation": "鮮奶",
+  "preparation": "隔水蒸",
+  "hint": "柳丁皮屑拌入奶蛋液蒸熟⋯",
+  "story": "焦糖下藏著細細的橙皮與花生香。",
+  "recipe": "柳丁皮屑拌入奶蛋液蒸熟，倒扣後淋焦糖、撒花生。",
+  "originalName": "花生橙香布丁",
+  "image": "food/u0.webp"
+ },
+ {
+  "id": 18,
+  "ids": [
+   0,
+   1,
+   4
+  ],
+  "name": "橙光咖啡花生塔",
+  "form": "甜塔",
+  "foundation": "塔皮",
+  "preparation": "烘烤",
+  "hint": "烤香花生塔殼⋯",
+  "story": "塔皮一掰開，酸甜的果瓣就落進苦甜奶餡。",
+  "recipe": "烤香花生塔殼，填上咖啡奶餡，排入柳丁瓣。",
+  "originalName": "咖香花生橙香布丁",
+  "image": "food/feast-18.webp"
+ },
+ {
+  "id": 19,
+  "ids": [
+   2,
+   4
+  ],
+  "name": "柳橙蒜香雞腿飯",
+  "form": "烤雞飯",
+  "foundation": "白飯",
+  "preparation": "醃烤",
+  "hint": "柳丁汁與蒜泥醃雞腿⋯",
+  "story": "果汁在雞皮邊緣烤成琥珀色。",
+  "recipe": "柳丁汁與蒜泥醃雞腿，烤熟切片，將橙汁收濃淋飯。",
+  "originalName": "蒜酥橙香炒飯",
+  "image": "food/feast-19.webp"
+ },
+ {
+  "id": 20,
+  "ids": [
+   0,
+   2,
+   4
+  ],
+  "name": "橙香咖啡蒜味煎餃",
+  "form": "煎餃",
+  "foundation": "餃皮",
+  "preparation": "水煎",
+  "hint": "蒜香肉餡包成月牙⋯",
+  "story": "讓月牙脆底沾一點山裡的果酸。",
+  "recipe": "蒜香肉餡包成月牙，煎出脆底，蘸柳丁咖啡醋。",
+  "originalName": "咖香蒜酥橙香拌麵",
+  "image": "food/feast-20.webp"
+ },
+ {
+  "id": 21,
+  "ids": [
+   1,
+   2,
+   4
+  ],
+  "name": "橙醋花生蒜香豆腐",
+  "form": "豆腐冷盤",
+  "foundation": "嫩豆腐",
+  "preparation": "冷淋",
+  "hint": "柳丁汁加醋與蒜泥⋯",
+  "story": "雪白豆腐上，花生與橙醋一脆一柔。",
+  "recipe": "柳丁汁加醋與蒜泥，淋上豆腐，撒烤花生碎。",
+  "originalName": "花生蒜酥橙香酥卷",
+  "image": "food/feast-21.webp"
+ },
+ {
+  "id": 22,
+  "ids": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "name": "古坑橙香咖哩飯",
+  "form": "咖哩飯",
+  "foundation": "白飯",
+  "preparation": "燴煮",
+  "hint": "蒜炒咖哩拌入花生醬與少許咖啡⋯",
+  "story": "濃厚咖哩裡的一點橙皮，讓焙香更清楚。",
+  "recipe": "蒜炒咖哩拌入花生醬與少許咖啡，起鍋刨柳丁皮配飯。",
+  "originalName": "咖香花生蒜酥橙香炒飯",
+  "image": "food/feast-22.webp"
+ },
+ {
+  "id": 23,
+  "ids": [
+   3,
+   4
+  ],
+  "name": "柳橙烏金海鮮羹",
+  "form": "海鮮羹",
+  "foundation": "海鮮高湯",
+  "preparation": "勾芡",
+  "hint": "海鮮煮熟勾薄芡⋯",
+  "story": "海味藏進羹裡，柳丁香留在湯面。",
+  "recipe": "海鮮煮熟勾薄芡，撒烏金碎和柳丁皮絲。",
+  "originalName": "烏魚子橙香清湯",
+  "image": "food/feast-23.webp"
+ },
+ {
+  "id": 24,
+  "ids": [
+   0,
+   3,
+   4
+  ],
+  "name": "橙光烏金冷麵",
+  "form": "冷麵",
+  "foundation": "細麵",
+  "preparation": "冰鎮",
+  "hint": "冰鎮細麵繞成巢⋯",
+  "story": "冰涼的細麵牽起一線橙香。",
+  "recipe": "冰鎮細麵繞成巢，淋咖啡柳橙醋，鋪薄切烏金。",
+  "originalName": "咖香烏魚子橙香拌麵",
+  "image": "food/feast-24.webp"
+ },
+ {
+  "id": 25,
+  "ids": [
+   1,
+   3,
+   4
+  ],
+  "name": "柳橙花生烏金沙拉",
+  "form": "沙拉",
+  "foundation": "生菜",
+  "preparation": "冷拌",
+  "hint": "柳丁去膜切塊⋯",
+  "story": "橙瓣的汁水和花生的脆響在碗裡相遇。",
+  "recipe": "柳丁去膜切塊，與生菜、烏金片拌勻，撒碎花生。",
+  "originalName": "花生烏魚子橙香酥卷",
+  "image": "food/feast-25.webp"
+ },
+ {
+  "id": 26,
+  "ids": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "name": "橙香山海燉飯",
+  "form": "燉飯",
+  "foundation": "圓米",
+  "preparation": "慢煨",
+  "hint": "柳丁汁與高湯分次煨米⋯",
+  "story": "米粒吸了果汁，舀起來還有一點奶香。",
+  "recipe": "柳丁汁與高湯分次煨米，點咖啡花生醬與烏金。",
+  "originalName": "咖香花生烏魚子橙香炒飯",
+  "image": "food/feast-26.webp"
+ },
+ {
+  "id": 27,
+  "ids": [
+   2,
+   3,
+   4
+  ],
+  "name": "橙香蒜片烏金炊粉",
+  "form": "炒炊粉",
+  "foundation": "炊粉",
+  "preparation": "快炒",
+  "hint": "蒜片炒香炊粉⋯",
+  "story": "細炊粉纏著蒜片，橙皮替烏金解膩。",
+  "recipe": "蒜片炒香炊粉，拌進柳丁皮屑和切細的烏金。",
+  "originalName": "蒜酥烏魚子橙香拌麵",
+  "image": "food/feast-27.webp"
+ },
+ {
+  "id": 28,
+  "ids": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "name": "日落烏金鍋巴飯",
+  "form": "鍋巴飯",
+  "foundation": "白飯",
+  "preparation": "鍋烤",
+  "hint": "蒜飯煎成金黃鍋巴⋯",
+  "story": "掀開鍋蓋，晚霞落在金黃的飯底。",
+  "recipe": "蒜飯煎成金黃鍋巴，淋咖啡柳橙醬，放烏金片。",
+  "originalName": "咖香蒜酥烏魚子橙香炒飯",
+  "image": "food/feast-28.webp"
+ },
+ {
+  "id": 29,
+  "ids": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "name": "橙醋花生烏金水餃",
+  "form": "水餃",
+  "foundation": "餃皮",
+  "preparation": "水煮",
+  "hint": "蒜末與烏金碎入餡⋯",
+  "story": "一顆餃子蘸出酸、甜、鹹三味。",
+  "recipe": "蒜末與烏金碎入餡，煮熟蘸花生柳橙醋。",
+  "originalName": "花生蒜酥烏魚子橙香拌麵",
+  "image": "food/feast-29.webp"
+ },
+ {
+  "id": 30,
+  "ids": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "name": "橙光五味烏金盞",
+  "form": "酥皮盞",
+  "foundation": "酥皮",
+  "preparation": "烤盞",
+  "hint": "烘出小盞⋯",
+  "story": "小小酥盞，一口嘗遍五樣收成。",
+  "recipe": "烘出小盞，填蒜香花生、咖啡漬柳丁與烏金。",
+  "originalName": "咖香花生蒜酥烏魚子橙香酥卷",
+  "image": "food/feast-30.webp"
+ },
+ {
+  "id": 31,
+  "ids": [
+   5
+  ],
+  "name": "鳳梨微風",
+  "form": "鳳梨調酒",
+  "foundation": "蘭姆酒",
+  "preparation": "搖盪",
+  "hint": "鳳梨果汁搖出輕盈泡沫⋯",
+  "story": "鳳梨泡沫像風掠過田梗。",
+  "recipe": "把鳳梨汁、白蘭姆酒和少許萊姆汁加冰搖勻。濾入淺口杯，以一小角鳳梨裝飾。",
+  "originalName": "鳳梨微風",
+  "image": "food/35.webp"
+ },
+ {
+  "id": 32,
+  "ids": [
+   0,
+   5
+  ],
+  "name": "鳳梨雲影",
+  "form": "咖啡調酒",
+  "foundation": "蘭姆酒",
+  "preparation": "搖盪",
+  "hint": "鳳梨汁與蘭姆酒加冰搖勻⋯",
+  "story": "深色咖啡慢慢穿過鳳梨的金黃。",
+  "recipe": "鳳梨汁與蘭姆酒加冰搖勻，沿杯壁倒入冷咖啡。",
+  "originalName": "鳳梨雲影",
+  "image": "food/s72.webp"
+ },
+ {
+  "id": 33,
+  "ids": [
+   1,
+   5
+  ],
+  "name": "鳳梨花生酥",
+  "form": "酥餅",
+  "foundation": "奶油酥皮",
+  "preparation": "烘烤",
+  "hint": "鳳梨熬成果餡⋯",
+  "story": "鳳梨餡牽著果絲，酥皮裡藏著花生粒。",
+  "recipe": "鳳梨熬成果餡，拌進花生碎，包入酥皮壓模烤香。",
+  "originalName": "花生金鑽鳳梨布丁",
+  "image": "food/feast-33.webp"
+ },
+ {
+  "id": 34,
+  "ids": [
+   0,
+   1,
+   5
+  ],
+  "name": "焦糖鳳梨咖啡千層",
+  "form": "千層",
+  "foundation": "薄餅",
+  "preparation": "層疊",
+  "hint": "層層薄餅抹咖啡奶霜⋯",
+  "story": "薄餅疊起一座有咖啡香的小山。",
+  "recipe": "層層薄餅抹咖啡奶霜，夾焦糖鳳梨與花生碎。",
+  "originalName": "咖香花生金鑽鳳梨布丁",
+  "image": "food/feast-34.webp"
+ },
+ {
+  "id": 35,
+  "ids": [
+   2,
+   5
+  ],
+  "name": "金鑽鳳梨蒜香炒飯",
+  "form": "炒飯",
+  "foundation": "白飯",
+  "preparation": "快炒",
+  "hint": "蒜末爆香炒鬆飯粒⋯",
+  "story": "鳳梨在鍋邊迸出一點焦甜。",
+  "recipe": "蒜末爆香炒鬆飯粒，加入瀝乾的鳳梨丁快速翻炒。",
+  "originalName": "蒜酥金鑽鳳梨炒飯",
+  "image": "food/u16.webp"
+ },
+ {
+  "id": 36,
+  "ids": [
+   0,
+   2,
+   5
+  ],
+  "name": "鳳梨咖香蒜頭煲",
+  "form": "蒜頭煲",
+  "foundation": "雞高湯",
+  "preparation": "慢煲",
+  "hint": "整瓣蒜頭與鳳梨片慢煲⋯",
+  "story": "揭開陶蓋，蒜香之後才是鳳梨。",
+  "recipe": "整瓣蒜頭與鳳梨片慢煲，收尾點少許黑咖啡。",
+  "originalName": "咖香蒜酥金鑽鳳梨清湯",
+  "image": "food/feast-36.webp"
+ },
+ {
+  "id": 37,
+  "ids": [
+   1,
+   2,
+   5
+  ],
+  "name": "鳳梨花生沙嗲烤餅",
+  "form": "沙嗲烤餅",
+  "foundation": "麵餅",
+  "preparation": "烙烤",
+  "hint": "花生醬加蒜末調沙嗲⋯",
+  "story": "烤餅撕開來分食，每一角都有花生醬。",
+  "recipe": "花生醬加蒜末調沙嗲，鋪鳳梨丁烤至餅邊酥脆。",
+  "originalName": "花生蒜酥金鑽鳳梨拌麵",
+  "image": "food/feast-37.webp"
+ },
+ {
+  "id": 38,
+  "ids": [
+   0,
+   1,
+   2,
+   5
+  ],
+  "name": "鳳梨咖啡醬烤肉串",
+  "form": "炭烤串",
+  "foundation": "肉串",
+  "preparation": "炭烤",
+  "hint": "肉片與鳳梨交錯穿串⋯",
+  "story": "烤架上滴落的果汁，換來焦糖色的邊。",
+  "recipe": "肉片與鳳梨交錯穿串，刷咖啡蒜醬烤熟，撒花生。",
+  "originalName": "咖香花生蒜酥金鑽鳳梨酥卷",
+  "image": "food/feast-38.webp"
+ },
+ {
+  "id": 39,
+  "ids": [
+   3,
+   5
+  ],
+  "name": "山海甜玉飯",
+  "form": "鳳梨飯",
+  "foundation": "糙米",
+  "preparation": "拌飯",
+  "hint": "鳳梨切小丁與糙米拌鬆⋯",
+  "story": "金黃米粒與鳳梨丁，襯出海邊的烏金。",
+  "recipe": "鳳梨切小丁與糙米拌鬆，鋪上炙香烏金。",
+  "originalName": "山海甜玉飯",
+  "image": "food/s80.webp"
+ },
+ {
+  "id": 40,
+  "ids": [
+   0,
+   3,
+   5
+  ],
+  "name": "鳳梨烏金薄脆披薩",
+  "form": "薄脆披薩",
+  "foundation": "薄餅",
+  "preparation": "窯烤",
+  "hint": "薄餅刷咖啡醬⋯",
+  "story": "一片薄餅讓果香與海味各占一邊。",
+  "recipe": "薄餅刷咖啡醬，鋪鳳梨烤脆，出爐刨上烏金。",
+  "originalName": "咖香烏魚子金鑽鳳梨拌麵",
+  "image": "food/feast-40.webp"
+ },
+ {
+  "id": 41,
+  "ids": [
+   1,
+   3,
+   5
+  ],
+  "name": "鳳梨花生烏金焗飯",
+  "form": "焗飯",
+  "foundation": "白飯",
+  "preparation": "焗烤",
+  "hint": "鳳梨飯鋪乳酪焗至金黃⋯",
+  "story": "掀起牽絲的乳酪，下面是鳳梨飯。",
+  "recipe": "鳳梨飯鋪乳酪焗至金黃，以花生和烏金增添鹹香。",
+  "originalName": "花生烏魚子金鑽鳳梨炒飯",
+  "image": "food/feast-41.webp"
+ },
+ {
+  "id": 42,
+  "ids": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "name": "山海鳳梨花生餡餅",
+  "form": "餡餅",
+  "foundation": "麵皮",
+  "preparation": "乾烙",
+  "hint": "收乾鳳梨咖啡餡⋯",
+  "story": "餅皮把酸甜果餡和鹹香烏金一起鎖住。",
+  "recipe": "收乾鳳梨咖啡餡，包入花生與烏金，兩面烙熟。",
+  "originalName": "咖香花生烏魚子金鑽鳳梨拌麵",
+  "image": "food/feast-42.webp"
+ },
+ {
+  "id": 43,
+  "ids": [
+   2,
+   3,
+   5
+  ],
+  "name": "蒜香鳳梨烏金串",
+  "form": "炙烤串",
+  "foundation": "竹串",
+  "preparation": "炙烤",
+  "hint": "鳳梨刷蒜油炙出焦痕⋯",
+  "story": "一串黃澄澄的果肉，串起海口的夕陽。",
+  "recipe": "鳳梨刷蒜油炙出焦痕，與烏金交錯串起。",
+  "originalName": "蒜酥烏魚子金鑽鳳梨酥卷",
+  "image": "food/feast-43.webp"
+ },
+ {
+  "id": 44,
+  "ids": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "name": "金鑽烏金酸辣湯",
+  "form": "酸辣湯",
+  "foundation": "高湯",
+  "preparation": "酸辣勾芡",
+  "hint": "蒜泥與鳳梨汁調酸辣湯⋯",
+  "story": "果酸先到，辣味慢半拍。",
+  "recipe": "蒜泥與鳳梨汁調酸辣湯，滴咖啡提香，撒烏金。",
+  "originalName": "咖香蒜酥烏魚子金鑽鳳梨清湯",
+  "image": "food/feast-44.webp"
+ },
+ {
+  "id": 45,
+  "ids": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "name": "金鑽五香筒仔米糕",
+  "form": "筒仔米糕",
+  "foundation": "糯米",
+  "preparation": "筒蒸",
+  "hint": "糯米、花生與蒜酥入筒蒸熟⋯",
+  "story": "掀開小蒸筒，糯米還留著圓圓的模樣。",
+  "recipe": "糯米、花生與蒜酥入筒蒸熟，倒扣後添鳳梨烏金。",
+  "originalName": "花生蒜酥烏魚子金鑽鳳梨炒飯",
+  "image": "food/feast-45.webp"
+ },
+ {
+  "id": 46,
+  "ids": [
+   0,
+   1,
+   2,
+   3,
+   5
+  ],
+  "name": "金鑽山海鐵板麵",
+  "form": "鐵板麵",
+  "foundation": "粗麵",
+  "preparation": "鐵板煎炒",
+  "hint": "蒜油煎麵⋯",
+  "story": "鐵板上滋滋作響，是五味上桌的信號。",
+  "recipe": "蒜油煎麵，淋鳳梨咖啡醬，撒花生和烏金。",
+  "originalName": "咖香花生蒜酥烏魚子金鑽鳳梨拌麵",
+  "image": "food/feast-46.webp"
+ },
+ {
+  "id": 47,
+  "ids": [
+   6
+  ],
+  "name": "古早味烤蜜薯",
+  "form": "烤甘藷",
+  "foundation": "甘藷",
+  "preparation": "慢烤",
+  "hint": "帶皮慢烤至糖汁冒出⋯",
+  "story": "剝開皺皺的薯皮，掌心暖了起來。",
+  "recipe": "帶皮慢烤至糖汁冒出，剝開露出鬆軟薯心。",
+  "originalName": "蜜薯酥卷",
+  "image": "food/s30.webp"
+ },
+ {
+  "id": 48,
+  "ids": [
+   0,
+   6
+  ],
+  "name": "薯香白霧",
+  "form": "乳飲",
+  "foundation": "鮮奶",
+  "preparation": "打泡",
+  "hint": "熟甘藷打入溫奶⋯",
+  "story": "白色奶泡下，是山坡與田埂的甜。",
+  "recipe": "熟甘藷打入溫奶，倒入咖啡，覆上細緻奶泡。",
+  "originalName": "薯香白霧",
+  "image": "food/s76.webp"
+ },
+ {
+  "id": 49,
+  "ids": [
+   1,
+   6
+  ],
+  "name": "田埂上的金黃",
+  "form": "甘藷餅",
+  "foundation": "薯泥",
+  "preparation": "烘烤",
+  "hint": "熟薯泥壓成圓餅⋯",
+  "story": "烤餅像日頭，花生是散在田裡的種子。",
+  "recipe": "將烤熟的甘藷壓成泥，拌進花生碎，整成小圓餅。再烤到邊緣微脆，撒上花生粒。",
+  "originalName": "田埂上的金黃",
+  "image": "food/29.webp"
+ },
+ {
+  "id": 50,
+  "ids": [
+   0,
+   1,
+   6
+  ],
+  "name": "咖啡蜜薯花生湯圓",
+  "form": "包餡湯圓",
+  "foundation": "糯米糰",
+  "preparation": "水煮",
+  "hint": "甘藷泥揉入糯米糰⋯",
+  "story": "冬至搓圓仔，把古坑與元長包進金黃薯皮。",
+  "recipe": "甘藷泥揉入糯米糰，包咖啡花生餡，煮熟盛入甜湯。",
+  "originalName": "咖香花生蜜薯布丁",
+  "image": "food/feast-50.webp"
+ },
+ {
+  "id": 51,
+  "ids": [
+   2,
+   6
+  ],
+  "name": "蒜酥地瓜球",
+  "form": "地瓜球",
+  "foundation": "薯粉",
+  "preparation": "酥炸",
+  "hint": "甘藷泥拌粉搓球⋯",
+  "story": "夜市紙袋裡的地瓜球多了一層蒜香。",
+  "recipe": "甘藷泥拌粉搓球，邊炸邊壓至膨起，撒蒜酥。",
+  "originalName": "蒜酥蜜薯酥卷",
+  "image": "food/feast-51.webp"
+ },
+ {
+  "id": 52,
+  "ids": [
+   0,
+   2,
+   6
+  ],
+  "name": "咖香蒜味地瓜粥",
+  "form": "地瓜粥",
+  "foundation": "白米",
+  "preparation": "熬粥",
+  "hint": "甘藷塊和白米熬開花⋯",
+  "story": "一碗清晨的粥，留住烘豆房的香氣。",
+  "recipe": "甘藷塊和白米熬開花，淋少許咖啡蒜油。",
+  "originalName": "咖香蒜酥蜜薯炒飯",
+  "image": "food/feast-52.webp"
+ },
+ {
+  "id": 53,
+  "ids": [
+   1,
+   2,
+   6
+  ],
+  "name": "花生蒜香地瓜餃",
+  "form": "地瓜餃",
+  "foundation": "餃皮",
+  "preparation": "香煎",
+  "hint": "花生碎與蒜泥拌入熟甘藷餡⋯",
+  "story": "煎得微脆的餃底，包著軟綿的番薯。",
+  "recipe": "花生碎與蒜泥拌入熟甘藷餡，包餃後煎至底脆。",
+  "originalName": "花生蒜酥蜜薯拌麵",
+  "image": "food/feast-53.webp"
+ },
+ {
+  "id": 54,
+  "ids": [
+   0,
+   1,
+   2,
+   6
+  ],
+  "name": "古坑蜜薯花生油飯",
+  "form": "油飯",
+  "foundation": "糯米",
+  "preparation": "拌蒸",
+  "hint": "蒜油炒香糯米⋯",
+  "story": "糯米油亮，花生和薯塊各有一種甜。",
+  "recipe": "蒜油炒香糯米，與甘藷花生蒸透，拌咖啡醬油。",
+  "originalName": "咖香花生蒜酥蜜薯炒飯",
+  "image": "food/feast-54.webp"
+ },
+ {
+  "id": 55,
+  "ids": [
+   3,
+   6
+  ],
+  "name": "金薯烏魚子麵疙瘩",
+  "form": "麵疙瘩",
+  "foundation": "麵糰",
+  "preparation": "手撥",
+  "hint": "甘藷泥揉麵⋯",
+  "story": "手撥的麵塊大小不同，恰好接住烏金碎。",
+  "recipe": "甘藷泥揉麵，撥成小塊煮熟，拌入炙烤烏金末。",
+  "originalName": "烏魚子蜜薯拌麵",
+  "image": "food/feast-55.webp"
+ },
+ {
+  "id": 56,
+  "ids": [
+   0,
+   3,
+   6
+  ],
+  "name": "咖啡蜜烤烏金薯泥",
+  "form": "烤薯泥",
+  "foundation": "甘藷",
+  "preparation": "烘烤",
+  "hint": "甘藷壓泥擠成花⋯",
+  "story": "薯泥尖端烤得焦黃，像山邊的一排小峰。",
+  "recipe": "甘藷壓泥擠成花，刷咖啡蜜烤香，加烏金薄片。",
+  "originalName": "咖香烏魚子蜜薯酥卷",
+  "image": "food/feast-56.webp"
+ },
+ {
+  "id": 57,
+  "ids": [
+   1,
+   3,
+   6
+  ],
+  "name": "花生蜜薯海味濃湯",
+  "form": "濃湯",
+  "foundation": "甘藷",
+  "preparation": "打泥",
+  "hint": "花生與甘藷煮軟打泥⋯",
+  "story": "甘藷和花生讓湯匙裹上一層淡金色。",
+  "recipe": "花生與甘藷煮軟打泥，盛碗後磨上烏金。",
+  "originalName": "花生烏魚子蜜薯清湯",
+  "image": "food/feast-57.webp"
+ },
+ {
+  "id": 58,
+  "ids": [
+   0,
+   1,
+   3,
+   6
+  ],
+  "name": "山海蜜薯碗粿",
+  "form": "碗粿",
+  "foundation": "米漿",
+  "preparation": "籠蒸",
+  "hint": "甘藷丁與米漿入碗蒸凝⋯",
+  "story": "竹籤沿碗邊劃開，露出埋在米漿裡的薯丁。",
+  "recipe": "甘藷丁與米漿入碗蒸凝，澆咖啡花生醬，綴上烏金。",
+  "originalName": "咖香花生烏魚子蜜薯炒飯",
+  "image": "food/feast-58.webp"
+ },
+ {
+  "id": 59,
+  "ids": [
+   2,
+   3,
+   6
+  ],
+  "name": "蒜香金磚",
+  "form": "烤吐司",
+  "foundation": "吐司",
+  "preparation": "焗烤",
+  "hint": "蒜香薯泥厚抹吐司⋯",
+  "story": "方方的吐司上疊了兩種金黃。",
+  "recipe": "蒜香薯泥厚抹吐司，烤至酥脆後鋪烏金。",
+  "originalName": "蒜香金磚",
+  "image": "food/s79.webp"
+ },
+ {
+  "id": 60,
+  "ids": [
+   0,
+   2,
+   3,
+   6
+  ],
+  "name": "蒜香烏金地瓜可樂餅",
+  "form": "可樂餅",
+  "foundation": "薯泥",
+  "preparation": "裹粉炸",
+  "hint": "蒜泥與烏金拌薯泥⋯",
+  "story": "咬破酥衣，才聞見蒜香薯泥。",
+  "recipe": "蒜泥與烏金拌薯泥，裹麵包粉炸酥，配咖啡醬。",
+  "originalName": "咖香蒜酥烏魚子蜜薯酥卷",
+  "image": "food/feast-60.webp"
+ },
+ {
+  "id": 61,
+  "ids": [
+   1,
+   2,
+   3,
+   6
+  ],
+  "name": "金薯花生烏金肉圓",
+  "form": "肉圓",
+  "foundation": "甘藷粉",
+  "preparation": "蒸製",
+  "hint": "蒜香肉餡裹甘藷粉漿蒸透⋯",
+  "story": "剪開透亮的外皮，花生醬順著切口滑下。",
+  "recipe": "蒜香肉餡裹甘藷粉漿蒸透，剪開淋花生醬加烏金。",
+  "originalName": "花生蒜酥烏魚子蜜薯炒飯",
+  "image": "food/feast-61.webp"
+ },
+ {
+  "id": 62,
+  "ids": [
+   0,
+   1,
+   2,
+   3,
+   6
+  ],
+  "name": "冬宴金薯湯餃",
+  "form": "湯餃",
+  "foundation": "餃皮",
+  "preparation": "湯煮",
+  "hint": "甘藷花生包餃⋯",
+  "story": "冬夜捧著熱碗，每一顆都藏著五味。",
+  "recipe": "甘藷花生包餃，煮進蒜香高湯，點咖啡油與烏金。",
+  "originalName": "咖香花生蒜酥烏魚子蜜薯拌麵",
+  "image": "food/feast-62.webp"
+ },
+ {
+  "id": 63,
+  "ids": [
+   7
+  ],
+  "name": "田園牛蒡清湯",
+  "form": "清湯",
+  "foundation": "高湯",
+  "preparation": "煨煮",
+  "hint": "牛蒡斜切薄片⋯",
+  "story": "根莖在清水裡慢慢釋出甜味。",
+  "recipe": "牛蒡斜切薄片，慢煨出根莖的清甜。",
+  "originalName": "牛蒡清湯",
+  "image": "food/s43.webp"
+ },
+ {
+  "id": 64,
+  "ids": [
+   0,
+   7
+  ],
+  "name": "古坑咖啡牛蒡燒仙草",
+  "form": "燒仙草",
+  "foundation": "仙草",
+  "preparation": "熬煮",
+  "hint": "牛蒡切細絲焙香熬糖⋯",
+  "story": "黑亮的仙草上，牛蒡糖絲還帶著焙香。",
+  "recipe": "牛蒡切細絲焙香熬糖，鋪在熱仙草上，淋咖啡。",
+  "originalName": "咖香牛蒡布丁",
+  "image": "food/feast-64.webp"
+ },
+ {
+  "id": 65,
+  "ids": [
+   1,
+   7
+  ],
+  "name": "牛蒡花生乾拌麵",
+  "form": "乾拌麵",
+  "foundation": "麵線",
+  "preparation": "乾拌",
+  "hint": "牛蒡刨絲炒脆⋯",
+  "story": "牛蒡絲混在麵裡，嚼起來多了脆響。",
+  "recipe": "牛蒡刨絲炒脆，鋪在拌過花生醬的麵線上。",
+  "originalName": "牛蒡花生乾拌麵",
+  "image": "food/s77.webp"
+ },
+ {
+  "id": 66,
+  "ids": [
+   0,
+   1,
+   7
+  ],
+  "name": "咖啡花生蜜牛蒡",
+  "form": "蜜漬小菜",
+  "foundation": "蜂蜜",
+  "preparation": "蜜煮",
+  "hint": "牛蒡條煮軟⋯",
+  "story": "盤底那點咖啡蜜，讓根莖也有糖漬果實的光澤。",
+  "recipe": "牛蒡條煮軟，以咖啡蜜收亮，裹碎花生。",
+  "originalName": "咖香花生牛蒡酥卷",
+  "image": "food/feast-66.webp"
+ },
+ {
+  "id": 67,
+  "ids": [
+   2,
+   7
+  ],
+  "name": "蒜香牛蒡炊飯",
+  "form": "炊飯",
+  "foundation": "白米",
+  "preparation": "同炊",
+  "hint": "牛蒡薄片與米同炊⋯",
+  "story": "牛蒡在米香裡慢慢變軟。",
+  "recipe": "牛蒡薄片與米同炊，燜好拌入金黃蒜酥。",
+  "originalName": "蒜酥牛蒡炒飯",
+  "image": "food/feast-67.webp"
+ },
+ {
+  "id": 68,
+  "ids": [
+   0,
+   2,
+   7
+  ],
+  "name": "咖香牛蒡蒜味鍋貼",
+  "form": "鍋貼",
+  "foundation": "麵皮",
+  "preparation": "煎蒸",
+  "hint": "牛蒡絲和蒜末入餡⋯",
+  "story": "鍋貼脆底連成一排，裡頭還有根莖的爽口。",
+  "recipe": "牛蒡絲和蒜末入餡，排成長條鍋貼，配咖啡醋。",
+  "originalName": "咖香蒜酥牛蒡拌麵",
+  "image": "food/feast-68.webp"
+ },
+ {
+  "id": 69,
+  "ids": [
+   1,
+   2,
+   7
+  ],
+  "name": "蒜拌花生醋漬牛蒡",
+  "form": "醋漬",
+  "foundation": "米醋",
+  "preparation": "浸漬",
+  "hint": "牛蒡汆燙後泡蒜醋⋯",
+  "story": "開席前，先夾一小筷酸甜牛蒡。",
+  "recipe": "牛蒡汆燙後泡蒜醋，冷藏入味再撒花生。",
+  "originalName": "花生蒜酥牛蒡酥卷",
+  "image": "food/feast-69.webp"
+ },
+ {
+  "id": 70,
+  "ids": [
+   0,
+   1,
+   2,
+   7
+  ],
+  "name": "花生牛蒡暖冬煲",
+  "form": "燉湯",
+  "foundation": "高湯",
+  "preparation": "瓦煲",
+  "hint": "花生與整蒜燉軟⋯",
+  "story": "一粒花生、一瓣蒜，慢慢煲出冬夜的厚味。",
+  "recipe": "花生與整蒜燉軟，再加牛蒡段，湯面點咖啡油。",
+  "originalName": "咖香花生蒜酥牛蒡清湯",
+  "image": "food/feast-70.webp"
+ },
+ {
+  "id": 71,
+  "ids": [
+   3,
+   7
+  ],
+  "name": "牛蒡烏金釜飯",
+  "form": "釜飯",
+  "foundation": "白米",
+  "preparation": "釜炊",
+  "hint": "牛蒡絲鋪米上入釜⋯",
+  "story": "釜底的焦香，配一片海邊的金黃。",
+  "recipe": "牛蒡絲鋪米上入釜，起鍋拌烏金薄片。",
+  "originalName": "烏魚子牛蒡炒飯",
+  "image": "food/feast-71.webp"
+ },
+ {
+  "id": 72,
+  "ids": [
+   0,
+   3,
+   7
+  ],
+  "name": "咖香牛蒡烏金蕎麥麵",
+  "form": "蕎麥麵",
+  "foundation": "蕎麥麵",
+  "preparation": "涼拌",
+  "hint": "蕎麥麵過冷水⋯",
+  "story": "蕎麥、牛蒡與咖啡，三種沉穩的香氣。",
+  "recipe": "蕎麥麵過冷水，疊牛蒡絲與烏金，配咖啡沾汁。",
+  "originalName": "咖香烏魚子牛蒡拌麵",
+  "image": "food/feast-72.webp"
+ },
+ {
+  "id": 73,
+  "ids": [
+   1,
+   3,
+   7
+  ],
+  "name": "花生牛蒡烏金茶碗蒸",
+  "form": "茶碗蒸",
+  "foundation": "蛋液",
+  "preparation": "隔水蒸",
+  "hint": "杯底放熟牛蒡和花生⋯",
+  "story": "匙尖劃開蒸蛋，杯底另有花生和牛蒡。",
+  "recipe": "杯底放熟牛蒡和花生，注入蛋液蒸凝，綴烏金。",
+  "originalName": "花生烏魚子牛蒡酥卷",
+  "image": "food/feast-73.webp"
+ },
+ {
+  "id": 74,
+  "ids": [
+   0,
+   1,
+   3,
+   7
+  ],
+  "name": "山海牛蒡糯米雞",
+  "form": "荷葉糯米飯",
+  "foundation": "糯米",
+  "preparation": "包蒸",
+  "hint": "咖啡醬醃雞⋯",
+  "story": "荷葉一展開，糯米的熱氣捧起山海香。",
+  "recipe": "咖啡醬醃雞，與熟花生、牛蒡、糯米包入荷葉蒸熟，添烏金。",
+  "originalName": "咖香花生烏魚子牛蒡炒飯",
+  "image": "food/feast-74.webp"
+ },
+ {
+  "id": 75,
+  "ids": [
+   2,
+   3,
+   7
+  ],
+  "name": "蒜香牛蒡烏金炒烏龍",
+  "form": "炒烏龍",
+  "foundation": "烏龍麵",
+  "preparation": "大火炒",
+  "hint": "蒜片炒牛蒡絲⋯",
+  "story": "粗麵彈牙，牛蒡絲仍然清脆。",
+  "recipe": "蒜片炒牛蒡絲，投入烏龍麵翻勻，撒烏金碎。",
+  "originalName": "蒜酥烏魚子牛蒡拌麵",
+  "image": "food/feast-75.webp"
+ },
+ {
+  "id": 76,
+  "ids": [
+   0,
+   2,
+   3,
+   7
+  ],
+  "name": "咖啡蒜滷牛蒡烏金盤",
+  "form": "手切滷味",
+  "foundation": "滷汁",
+  "preparation": "乾滷",
+  "hint": "牛蒡浸入咖啡蒜滷汁⋯",
+  "story": "滷汁浸過的牛蒡切成斜片，和烏金排成扇面。",
+  "recipe": "牛蒡浸入咖啡蒜滷汁，切段排盤，交錯擺烏金。",
+  "originalName": "咖香蒜酥烏魚子牛蒡酥卷",
+  "image": "food/feast-76.webp"
+ },
+ {
+  "id": 77,
+  "ids": [
+   1,
+   2,
+   3,
+   7
+  ],
+  "name": "牛蒡花生烏金粿仔飯",
+  "form": "粿仔飯",
+  "foundation": "米粿",
+  "preparation": "香煎",
+  "hint": "米粿丁煎脆拌入牛蒡飯⋯",
+  "story": "粿丁煎得外脆，拌飯後還有嚼勁。",
+  "recipe": "米粿丁煎脆拌入牛蒡飯，撒花生、蒜酥與烏金。",
+  "originalName": "花生蒜酥烏魚子牛蒡炒飯",
+  "image": "food/feast-77.webp"
+ },
+ {
+  "id": 78,
+  "ids": [
+   0,
+   1,
+   2,
+   3,
+   7
+  ],
+  "name": "五味牛蒡山海羹",
+  "form": "山海羹",
+  "foundation": "高湯",
+  "preparation": "勾芡",
+  "hint": "牛蒡絲與花生煮羹⋯",
+  "story": "細長牛蒡絲讓每一匙羹都有口感。",
+  "recipe": "牛蒡絲與花生煮羹，拌咖啡蒜油，以烏金提鮮。",
+  "originalName": "咖香花生蒜酥烏魚子牛蒡清湯",
+  "image": "food/feast-78.webp"
+ },
+ {
+  "id": 79,
+  "ids": [
+   8
+  ],
+  "name": "海風西瓜氣泡飲",
+  "form": "氣泡飲",
+  "foundation": "氣泡水",
+  "preparation": "冰調",
+  "hint": "西瓜果肉榨汁⋯",
+  "story": "一杯西瓜的紅，映著海邊的夏日。",
+  "recipe": "西瓜果肉榨汁，加冰後緩慢注入氣泡水。",
+  "originalName": "西瓜氣泡飲",
+  "image": "food/s68.webp"
+ },
+ {
+  "id": 80,
+  "ids": [
+   0,
+   8
+  ],
+  "name": "西瓜冷萃咖啡冰沙",
+  "form": "冰沙",
+  "foundation": "西瓜",
+  "preparation": "碎冰",
+  "hint": "冷凍西瓜打成細冰⋯",
+  "story": "碎冰慢慢融進冷萃，苦甜也跟著變化。",
+  "recipe": "冷凍西瓜打成細冰，杯緣淋一圈冷萃咖啡。",
+  "originalName": "咖香西瓜布丁",
+  "image": "food/feast-80.webp"
+ },
+ {
+  "id": 81,
+  "ids": [
+   1,
+   8
+  ],
+  "name": "花生西瓜粉粿冰",
+  "form": "粉粿冰",
+  "foundation": "粉粿",
+  "preparation": "刨冰",
+  "hint": "刨冰鋪粉粿和西瓜球⋯",
+  "story": "透明粉粿和紅色瓜球，像冰店櫥窗裡的盛夏。",
+  "recipe": "刨冰鋪粉粿和西瓜球，撒粗磨花生。",
+  "originalName": "花生西瓜布丁",
+  "image": "food/feast-81.webp"
+ },
+ {
+  "id": 82,
+  "ids": [
+   0,
+   1,
+   8
+  ],
+  "name": "盛夏花生西瓜拿鐵",
+  "form": "拿鐵",
+  "foundation": "鮮奶",
+  "preparation": "分層",
+  "hint": "西瓜丁與花生奶入杯⋯",
+  "story": "花生奶把西瓜與咖啡的層次輕輕隔開。",
+  "recipe": "西瓜丁與花生奶入杯，隔冰注入咖啡。",
+  "originalName": "咖香花生西瓜冰拿鐵",
+  "image": "food/u55.webp"
+ },
+ {
+  "id": 83,
+  "ids": [
+   2,
+   8
+  ],
+  "name": "蒜香西瓜綿湯",
+  "form": "瓜皮湯",
+  "foundation": "高湯",
+  "preparation": "煮湯",
+  "hint": "西瓜去硬皮留白瓤⋯",
+  "story": "吃完瓜肉，留下白瓤煮一鍋微酸的湯。",
+  "recipe": "西瓜去硬皮留白瓤，鹽漬後與蒜瓣煮湯。",
+  "originalName": "蒜酥西瓜清湯",
+  "image": "food/feast-83.webp"
+ },
+ {
+  "id": 84,
+  "ids": [
+   0,
+   2,
+   8
+  ],
+  "name": "咖啡蒜燒瓜皮蓋飯",
+  "form": "蓋飯",
+  "foundation": "白飯",
+  "preparation": "醬燒",
+  "hint": "西瓜白瓤切條⋯",
+  "story": "吸飽醬汁的瓜皮，也能當一碗飯的主角。",
+  "recipe": "西瓜白瓤切條，蒜炒後加咖啡醬收汁蓋飯。",
+  "originalName": "咖香蒜酥西瓜炒飯",
+  "image": "food/feast-84.webp"
+ },
+ {
+  "id": 85,
+  "ids": [
+   1,
+   2,
+   8
+  ],
+  "name": "花生蒜醬瓜皮涼粉",
+  "form": "涼粉",
+  "foundation": "涼粉",
+  "preparation": "冷拌",
+  "hint": "瓜皮白瓤切絲⋯",
+  "story": "瓜皮脆，涼粉滑，花生醬把兩種口感連起來。",
+  "recipe": "瓜皮白瓤切絲，與涼粉拌入花生蒜醬。",
+  "originalName": "花生蒜酥西瓜拌麵",
+  "image": "food/feast-85.webp"
+ },
+ {
+  "id": 86,
+  "ids": [
+   0,
+   1,
+   2,
+   8
+  ],
+  "name": "蒜香花生醃瓜皮",
+  "form": "漬物",
+  "foundation": "米醋",
+  "preparation": "鹽漬",
+  "hint": "西瓜白瓤鹽漬擠乾⋯",
+  "story": "白瓤切成小月牙，午后就多了一碟小菜。",
+  "recipe": "西瓜白瓤鹽漬擠乾，拌咖啡蒜醋與花生。",
+  "originalName": "咖香花生蒜酥西瓜酥卷",
+  "image": "food/feast-86.webp"
+ },
+ {
+  "id": 87,
+  "ids": [
+   3,
+   8
+  ],
+  "name": "海口瓜皮烏金飯糰",
+  "form": "飯糰",
+  "foundation": "白飯",
+  "preparation": "手捏",
+  "hint": "醃瓜皮切丁拌飯⋯",
+  "story": "飯糰裡那聲脆響，來自鹽漬瓜皮。",
+  "recipe": "醃瓜皮切丁拌飯，捏成三角形，貼上烏金片。",
+  "originalName": "烏魚子西瓜炒飯",
+  "image": "food/feast-87.webp"
+ },
+ {
+  "id": 88,
+  "ids": [
+   0,
+   3,
+   8
+  ],
+  "name": "西瓜醋烏金冷烏龍",
+  "form": "冷烏龍",
+  "foundation": "烏龍麵",
+  "preparation": "冰鎮",
+  "hint": "西瓜汁與咖啡醋調冷汁⋯",
+  "story": "冰水收緊麵條，瓜醋留下清爽尾韻。",
+  "recipe": "西瓜汁與咖啡醋調冷汁，拌烏龍麵加烏金。",
+  "originalName": "咖香烏魚子西瓜拌麵",
+  "image": "food/feast-88.webp"
+ },
+ {
+  "id": 89,
+  "ids": [
+   1,
+   3,
+   8
+  ],
+  "name": "西瓜花生烏金冷盤",
+  "form": "水果冷盤",
+  "foundation": "西瓜",
+  "preparation": "冷切",
+  "hint": "西瓜切方塊⋯",
+  "story": "冰甜的紅瓜托著鹹香的烏金。",
+  "recipe": "西瓜切方塊，托起薄切烏金，撒上花生碎。",
+  "originalName": "花生烏魚子西瓜酥卷",
+  "image": "food/feast-89.webp"
+ },
+ {
+  "id": 90,
+  "ids": [
+   0,
+   1,
+   3,
+   8
+  ],
+  "name": "瓜香山海茶泡飯",
+  "form": "茶泡飯",
+  "foundation": "白飯",
+  "preparation": "沖泡",
+  "hint": "瓜皮漬物與花生鋪飯⋯",
+  "story": "夜裡剩下的一碗飯，沖進熱茶又有新滋味。",
+  "recipe": "瓜皮漬物與花生鋪飯，沖入淡咖啡茶湯，綴烏金。",
+  "originalName": "咖香花生烏魚子西瓜炒飯",
+  "image": "food/feast-90.webp"
+ },
+ {
+  "id": 91,
+  "ids": [
+   2,
+   3,
+   8
+  ],
+  "name": "西瓜綿蒜香烏金魚湯",
+  "form": "魚湯",
+  "foundation": "魚高湯",
+  "preparation": "煨煮",
+  "hint": "鹽漬瓜皮加蒜瓣煨魚湯⋯",
+  "story": "發酸的瓜皮讓海味湯頭輕盈起來。",
+  "recipe": "鹽漬瓜皮加蒜瓣煨魚湯，起鍋放烏金。",
+  "originalName": "蒜酥烏魚子西瓜清湯",
+  "image": "food/feast-91.webp"
+ },
+ {
+  "id": 92,
+  "ids": [
+   0,
+   2,
+   3,
+   8
+  ],
+  "name": "瓜皮烏金蒜香蒸餃",
+  "form": "蒸餃",
+  "foundation": "餃皮",
+  "preparation": "籠蒸",
+  "hint": "瓜皮白瓤擠乾拌蒜末、烏金包餃⋯",
+  "story": "竹籠裡的餃子，藏著夏天的瓜田。",
+  "recipe": "瓜皮白瓤擠乾拌蒜末、烏金包餃，蒸熟配咖啡醋。",
+  "originalName": "咖香蒜酥烏魚子西瓜拌麵",
+  "image": "food/feast-92.webp"
+ },
+ {
+  "id": 93,
+  "ids": [
+   1,
+   2,
+   3,
+   8
+  ],
+  "name": "花生瓜皮烏金烘蛋",
+  "form": "烘蛋",
+  "foundation": "雞蛋",
+  "preparation": "厚煎",
+  "hint": "蒜炒醃瓜皮後倒蛋液⋯",
+  "story": "厚蛋切成扇形，每一片都有脆瓜和花生。",
+  "recipe": "蒜炒醃瓜皮後倒蛋液，煎厚再撒烏金和花生。",
+  "originalName": "花生蒜酥烏魚子西瓜酥卷",
+  "image": "food/feast-93.webp"
+ },
+ {
+  "id": 94,
+  "ids": [
+   0,
+   1,
+   2,
+   3,
+   8
+  ],
+  "name": "夏夜五味海陸飯",
+  "form": "生菜包飯",
+  "foundation": "白飯",
+  "preparation": "包裹",
+  "hint": "生菜承飯⋯",
+  "story": "生菜葉一合，五味都在手心。",
+  "recipe": "生菜承飯，加瓜皮丁、蒜酥、花生和烏金，淋咖啡醬。",
+  "originalName": "咖香花生蒜酥烏魚子西瓜炒飯",
+  "image": "food/feast-94.webp"
+ },
+ {
+  "id": 95,
+  "ids": [
+   9
+  ],
+  "name": "紅龍晚霞",
+  "form": "果香調酒",
+  "foundation": "琴酒",
+  "preparation": "搖盪",
+  "hint": "紅肉火龍果在杯裡映出海邊的晚霞⋯",
+  "story": "一抹紅龍果色，像魚塭旁的晚霞。",
+  "recipe": "紅肉火龍果壓成泥，與琴酒、少許萊姆汁加冰搖勻，倒入三角杯，保留少許黑籽。",
+  "originalName": "紅龍晚霞",
+  "image": "food/36.webp"
+ },
+ {
+  "id": 96,
+  "ids": [
+   0,
+   9
+  ],
+  "name": "紅龍果雲朵拿鐵",
+  "form": "水果拿鐵",
+  "foundation": "鮮奶",
+  "preparation": "分層",
+  "hint": "火龍果泥入杯⋯",
+  "story": "奶泡浮在果色上，像古坑午後的雲。",
+  "recipe": "火龍果泥入杯，疊上鮮奶和濃縮咖啡，覆奶泡。",
+  "originalName": "咖香紅龍果冰拿鐵",
+  "image": "food/u68.webp"
+ },
+ {
+  "id": 97,
+  "ids": [
+   1,
+   9
+  ],
+  "name": "龍果花生雪",
+  "form": "雪花冰",
+  "foundation": "牛奶",
+  "preparation": "刨冰",
+  "hint": "凍奶刨成雪花⋯",
+  "story": "紅色果泥順著雪花冰流成小溪。",
+  "recipe": "凍奶刨成雪花，淋火龍果泥、撒烤花生。",
+  "originalName": "龍果花生雪",
+  "image": "food/s81.webp"
+ },
+ {
+  "id": 98,
+  "ids": [
+   0,
+   1,
+   9
+  ],
+  "name": "紅龍果咖啡花生麻糬",
+  "form": "麻糬",
+  "foundation": "糯米粉",
+  "preparation": "蒸揉",
+  "hint": "火龍果汁和糯米粉蒸熟⋯",
+  "story": "果汁染紅的糯米皮，包住深色咖啡餡。",
+  "recipe": "火龍果汁和糯米粉蒸熟，趁溫包入咖啡花生餡。",
+  "originalName": "咖香花生紅龍果布丁",
+  "image": "food/feast-98.webp"
+ },
+ {
+  "id": 99,
+  "ids": [
+   2,
+   9
+  ],
+  "name": "蒜香龍果莎莎豆腐",
+  "form": "莎莎豆腐",
+  "foundation": "豆腐",
+  "preparation": "冷淋",
+  "hint": "火龍果丁加蒜末調莎莎⋯",
+  "story": "白豆腐上，一小匙紅色莎莎格外醒目。",
+  "recipe": "火龍果丁加蒜末調莎莎，淋在嫩豆腐上。",
+  "originalName": "蒜酥紅龍果酥卷",
+  "image": "food/feast-99.webp"
+ },
+ {
+  "id": 100,
+  "ids": [
+   0,
+   2,
+   9
+  ],
+  "name": "紅龍果蒜香燉飯",
+  "form": "燉飯",
+  "foundation": "圓米",
+  "preparation": "慢煨",
+  "hint": "蒜炒生米⋯",
+  "story": "米粒染上玫瑰色，蒜香留在底層。",
+  "recipe": "蒜炒生米，分次添湯，拌火龍果泥與一點咖啡。",
+  "originalName": "咖香蒜酥紅龍果炒飯",
+  "image": "food/feast-100.webp"
+ },
+ {
+  "id": 101,
+  "ids": [
+   1,
+   2,
+   9
+  ],
+  "name": "紅龍果花生蒜醬水餃",
+  "form": "水餃",
+  "foundation": "麵皮",
+  "preparation": "水煮",
+  "hint": "火龍果汁揉入餃皮⋯",
+  "story": "紅色月牙排在盤邊，等一碟花生蒜醬。",
+  "recipe": "火龍果汁揉入餃皮，包餡煮熟後蘸花生蒜醬。",
+  "originalName": "花生蒜酥紅龍果拌麵",
+  "image": "food/feast-101.webp"
+ },
+ {
+  "id": 102,
+  "ids": [
+   0,
+   1,
+   2,
+   9
+  ],
+  "name": "咖啡花生龍果脆塔",
+  "form": "鹹塔",
+  "foundation": "塔皮",
+  "preparation": "烘烤",
+  "hint": "塔殼烤脆填咖啡花生醬⋯",
+  "story": "塔殼輕脆，果丁與堅果在上面交錯。",
+  "recipe": "塔殼烤脆填咖啡花生醬，點綴蒜香火龍果丁。",
+  "originalName": "咖香花生蒜酥紅龍果酥卷",
+  "image": "food/feast-102.webp"
+ },
+ {
+  "id": 103,
+  "ids": [
+   3,
+   9
+  ],
+  "name": "紅龍果烏金散壽司",
+  "form": "散壽司",
+  "foundation": "醋飯",
+  "preparation": "散鋪",
+  "hint": "醋飯鬆鋪碗底⋯",
+  "story": "把紅色果丁和橘金魚子撒成一幅小畫。",
+  "recipe": "醋飯鬆鋪碗底，撒火龍果丁與細切烏金。",
+  "originalName": "烏魚子紅龍果炒飯",
+  "image": "food/feast-103.webp"
+ },
+ {
+  "id": 104,
+  "ids": [
+   0,
+   3,
+   9
+  ],
+  "name": "紅龍果烏金冷湯",
+  "form": "冷湯",
+  "foundation": "果泥",
+  "preparation": "冰鎮",
+  "hint": "火龍果打泥加冷高湯⋯",
+  "story": "一口冰涼的果湯，末尾多了一點海味。",
+  "recipe": "火龍果打泥加冷高湯，點冷萃咖啡，浮上烏金片。",
+  "originalName": "咖香烏魚子紅龍果清湯",
+  "image": "food/feast-104.webp"
+ },
+ {
+  "id": 105,
+  "ids": [
+   1,
+   3,
+   9
+  ],
+  "name": "紅龍果花生烏金粄條",
+  "form": "粄條",
+  "foundation": "米粄條",
+  "preparation": "拌煮",
+  "hint": "粄條燙軟裹上火龍果花生醬⋯",
+  "story": "寬粄條沾上粉紅醬汁，像一條條緞帶。",
+  "recipe": "粄條燙軟裹上火龍果花生醬，鋪烏金。",
+  "originalName": "花生烏魚子紅龍果拌麵",
+  "image": "food/feast-105.webp"
+ },
+ {
+  "id": 106,
+  "ids": [
+   0,
+   1,
+   3,
+   9
+  ],
+  "name": "晚霞烏金花生生菜杯",
+  "form": "生菜杯",
+  "foundation": "生菜",
+  "preparation": "冷包",
+  "hint": "生菜葉托住火龍果、花生、烏金⋯",
+  "story": "生菜捲起晚霞的顏色。",
+  "recipe": "生菜葉托住火龍果、花生、烏金，滴上咖啡醋。",
+  "originalName": "咖香花生烏魚子紅龍果酥卷",
+  "image": "food/feast-106.webp"
+ },
+ {
+  "id": 107,
+  "ids": [
+   2,
+   3,
+   9
+  ],
+  "name": "紅龍果蒜香烏金壽司",
+  "form": "握壽司",
+  "foundation": "醋飯",
+  "preparation": "手握",
+  "hint": "火龍果汁染醋飯⋯",
+  "story": "手握的小飯俵，披上一片金黃。",
+  "recipe": "火龍果汁染醋飯，握成小俵，鋪蒜片和烏金。",
+  "originalName": "蒜酥烏魚子紅龍果炒飯",
+  "image": "food/feast-107.webp"
+ },
+ {
+  "id": 108,
+  "ids": [
+   0,
+   2,
+   3,
+   9
+  ],
+  "name": "晚霞烏金義式大餃",
+  "form": "義式餃",
+  "foundation": "麵皮",
+  "preparation": "包煮",
+  "hint": "火龍果麵皮包蒜香烏金餡⋯",
+  "story": "薄麵皮透出餡料的輪廓，像一只紅信封。",
+  "recipe": "火龍果麵皮包蒜香烏金餡，煮熟淋咖啡奶油。",
+  "originalName": "咖香蒜酥烏魚子紅龍果拌麵",
+  "image": "food/feast-108.webp"
+ },
+ {
+  "id": 109,
+  "ids": [
+   1,
+   2,
+   3,
+   9
+  ],
+  "name": "紅龍果烏金紫米飯捲",
+  "form": "飯捲",
+  "foundation": "紫米",
+  "preparation": "捲製",
+  "hint": "紫米鋪平⋯",
+  "story": "切開紫米捲，果肉像一點亮紅的印章。",
+  "recipe": "紫米鋪平，捲入蒜酥、花生、烏金與火龍果條。",
+  "originalName": "花生蒜酥烏魚子紅龍果炒飯",
+  "image": "food/feast-109.webp"
+ },
+ {
+  "id": 110,
+  "ids": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "name": "晚霞五味彩虹麵",
+  "form": "手工麵",
+  "foundation": "麵糰",
+  "preparation": "手切",
+  "hint": "火龍果麵與白麵疊切⋯",
+  "story": "手切彩麵把整桌的顏色收進一碗。",
+  "recipe": "火龍果麵與白麵疊切，淋咖啡花生蒜醬，綴烏金。",
+  "originalName": "咖香花生蒜酥烏魚子紅龍果拌麵",
+  "image": "food/feast-110.webp"
+ },
+ {
+  "id": 111,
+  "ids": [
+   10
+  ],
+  "name": "口湖鮮蛤清湯",
+  "form": "清湯",
+  "foundation": "高湯",
+  "preparation": "汆煮",
+  "hint": "文蛤吐沙洗淨⋯",
+  "story": "海口的一碗清湯，喝得到貝肉的甘甜。",
+  "recipe": "文蛤吐沙洗淨，入湯煮熟，盛入深瓷碗。",
+  "originalName": "文蛤清湯",
+  "image": "food/s46.webp"
+ },
+ {
+  "id": 112,
+  "ids": [
+   0,
+   10
+  ],
+  "name": "咖啡奶油焗文蛤",
+  "form": "焗文蛤",
+  "foundation": "奶油",
+  "preparation": "焗烤",
+  "hint": "熟文蛤留半殼⋯",
+  "story": "小小半片貝殼，盛著焦香奶油。",
+  "recipe": "熟文蛤留半殼，填咖啡奶油和麵包粉烤脆。",
+  "originalName": "咖香文蛤酥卷",
+  "image": "food/feast-112.webp"
+ },
+ {
+  "id": 113,
+  "ids": [
+   1,
+   10
+  ],
+  "name": "花生鮮蛤海鮮粥",
+  "form": "海鮮粥",
+  "foundation": "白米",
+  "preparation": "熬粥",
+  "hint": "花生燉軟與米熬粥⋯",
+  "story": "花生熬得綿密，文蛤還保持飽滿。",
+  "recipe": "花生燉軟與米熬粥，加入文蛤煮熟。",
+  "originalName": "花生文蛤炒飯",
+  "image": "food/feast-113.webp"
+ },
+ {
+  "id": 114,
+  "ids": [
+   0,
+   1,
+   10
+  ],
+  "name": "咖啡花生鮮蛤拉麵",
+  "form": "拉麵",
+  "foundation": "拉麵",
+  "preparation": "湯煮",
+  "hint": "文蛤湯調入花生醬和少許咖啡⋯",
+  "story": "濃厚的花生湯頭裡，浮起淡淡咖啡香。",
+  "recipe": "文蛤湯調入花生醬和少許咖啡，沖入拉麵碗。",
+  "originalName": "咖香花生文蛤拌麵",
+  "image": "food/feast-114.webp"
+ },
+ {
+  "id": 115,
+  "ids": [
+   2,
+   10
+  ],
+  "name": "蒜蓉蒸文蛤",
+  "form": "清蒸",
+  "foundation": "文蛤",
+  "preparation": "籠蒸",
+  "hint": "蒜蓉鋪在文蛤上⋯",
+  "story": "掀開蒸籠，貝殼裡留著一口蒜香原汁。",
+  "recipe": "蒜蓉鋪在文蛤上，蒸熟後淋原汁。",
+  "originalName": "蒜酥文蛤酥卷",
+  "image": "food/feast-115.webp"
+ },
+ {
+  "id": 116,
+  "ids": [
+   0,
+   2,
+   10
+  ],
+  "name": "蒜香鮮蛤咖啡燉飯",
+  "form": "燉飯",
+  "foundation": "圓米",
+  "preparation": "慢煨",
+  "hint": "蒜炒米粒⋯",
+  "story": "一匙米飯，吸進整鍋文蛤的鮮。",
+  "recipe": "蒜炒米粒，以文蛤原汁煨熟，收尾加少許咖啡。",
+  "originalName": "咖香蒜酥文蛤炒飯",
+  "image": "food/feast-116.webp"
+ },
+ {
+  "id": 117,
+  "ids": [
+   1,
+   2,
+   10
+  ],
+  "name": "花生蒜頭鮮蛤湯",
+  "form": "鮮蛤湯",
+  "foundation": "高湯",
+  "preparation": "煲煮",
+  "hint": "整蒜和花生煲軟⋯",
+  "story": "花生和蒜頭先下鍋，文蛤趕在最後開席。",
+  "recipe": "整蒜和花生煲軟，最後加入文蛤煮熟。",
+  "originalName": "花生蒜酥文蛤清湯",
+  "image": "food/u87.webp"
+ },
+ {
+  "id": 118,
+  "ids": [
+   0,
+   1,
+   2,
+   10
+  ],
+  "name": "花生蒜香蛤蜊炒麵",
+  "form": "炒麵",
+  "foundation": "油麵",
+  "preparation": "快炒",
+  "hint": "蒜炒文蛤⋯",
+  "story": "麵條在鍋裡翻身，帶起蛤肉與蒜香。",
+  "recipe": "蒜炒文蛤，倒入油麵和咖啡花生醬炒勻。",
+  "originalName": "咖香花生蒜酥文蛤拌麵",
+  "image": "food/feast-118.webp"
+ },
+ {
+  "id": 119,
+  "ids": [
+   3,
+   10
+  ],
+  "name": "烏金鮮蛤茶碗蒸",
+  "form": "茶碗蒸",
+  "foundation": "蛋液",
+  "preparation": "隔水蒸",
+  "hint": "蛤汁調蛋液⋯",
+  "story": "滑嫩的杯面只露出一點金黃。",
+  "recipe": "蛤汁調蛋液，放熟蛤肉蒸凝，點綴烏金。",
+  "originalName": "烏魚子文蛤酥卷",
+  "image": "food/feast-119.webp"
+ },
+ {
+  "id": 120,
+  "ids": [
+   0,
+   3,
+   10
+  ],
+  "name": "海口雙鮮鍋燒飯",
+  "form": "鍋燒飯",
+  "foundation": "白飯",
+  "preparation": "鍋燒",
+  "hint": "熱鍋下飯⋯",
+  "story": "砂鍋邊緣的米粒吸飽海味。",
+  "recipe": "熱鍋下飯，澆咖啡香蛤汁，燜好鋪蛤肉和烏金。",
+  "originalName": "咖香烏魚子文蛤炒飯",
+  "image": "food/feast-120.webp"
+ },
+ {
+  "id": 121,
+  "ids": [
+   1,
+   3,
+   10
+  ],
+  "name": "花生烏金鮮蛤麵線",
+  "form": "麵線",
+  "foundation": "麵線",
+  "preparation": "湯煮",
+  "hint": "花生湯煮細麵線⋯",
+  "story": "細麵線勾住蛤汁，花生藏在碗底。",
+  "recipe": "花生湯煮細麵線，加文蛤煮熟再下烏金。",
+  "originalName": "花生烏魚子文蛤拌麵",
+  "image": "food/feast-121.webp"
+ },
+ {
+  "id": 122,
+  "ids": [
+   0,
+   1,
+   3,
+   10
+  ],
+  "name": "口湖山海海鮮燴飯",
+  "form": "燴飯",
+  "foundation": "白飯",
+  "preparation": "勾芡",
+  "hint": "文蛤湯加咖啡花生醬勾芡⋯",
+  "story": "一勺鮮蛤燴汁，流過白飯的小山。",
+  "recipe": "文蛤湯加咖啡花生醬勾芡，連蛤肉澆飯，綴烏金。",
+  "originalName": "咖香花生烏魚子文蛤炒飯",
+  "image": "food/feast-122.webp"
+ },
+ {
+  "id": 123,
+  "ids": [
+   2,
+   3,
+   10
+  ],
+  "name": "蒜香烏金蛤蜊義大利麵",
+  "form": "義麵",
+  "foundation": "義大利麵",
+  "preparation": "拌炒",
+  "hint": "蒜油炒文蛤⋯",
+  "story": "一叉捲起蒜香，貝殼間灑著烏金。",
+  "recipe": "蒜油炒文蛤，放麵條收汁，刨上烏金。",
+  "originalName": "蒜酥烏魚子文蛤拌麵",
+  "image": "food/feast-123.webp"
+ },
+ {
+  "id": 124,
+  "ids": [
+   0,
+   2,
+   3,
+   10
+  ],
+  "name": "蒜香咖啡炭烤雙鮮",
+  "form": "炭烤",
+  "foundation": "原殼",
+  "preparation": "炭烤",
+  "hint": "文蛤刷咖啡蒜醬烤熟⋯",
+  "story": "炭火烘熱貝殼，咖啡香從縫隙冒出來。",
+  "recipe": "文蛤刷咖啡蒜醬烤熟，配炙烤烏金。",
+  "originalName": "咖香蒜酥烏魚子文蛤酥卷",
+  "image": "food/feast-124.webp"
+ },
+ {
+  "id": 125,
+  "ids": [
+   1,
+   2,
+   3,
+   10
+  ],
+  "name": "花生蒜香雙鮮湯",
+  "form": "雙鮮湯",
+  "foundation": "高湯",
+  "preparation": "煨煮",
+  "hint": "花生蒜湯煮文蛤⋯",
+  "story": "兩種海味在一碗蒜湯裡相遇。",
+  "recipe": "花生蒜湯煮文蛤，分碗後加薄切烏金。",
+  "originalName": "花生蒜酥烏魚子文蛤清湯",
+  "image": "food/u95.webp"
+ },
+ {
+  "id": 126,
+  "ids": [
+   0,
+   1,
+   2,
+   3,
+   10
+  ],
+  "name": "雲林五味海鮮煲仔飯",
+  "form": "煲仔飯",
+  "foundation": "白米",
+  "preparation": "砂鍋燜煮",
+  "hint": "蒜飯煲出鍋巴⋯",
+  "story": "最後才刮起煲底那一層香脆的飯。",
+  "recipe": "蒜飯煲出鍋巴，鋪熟文蛤、烏金、花生，沿鍋淋咖啡醬。",
+  "originalName": "咖香花生蒜酥烏魚子文蛤炒飯",
+  "image": "food/feast-126.webp"
+ },
+ {
+  "id": 127,
+  "ids": [
+   11
+  ],
+  "name": "香煎虱目魚飯",
+  "form": "魚排飯",
+  "foundation": "白飯",
+  "preparation": "香煎",
+  "hint": "去刺虱目魚排煎至皮脆肉熟⋯",
+  "story": "魚皮朝上，讓第一口還聽得到酥脆聲。",
+  "recipe": "去刺虱目魚排煎至皮脆肉熟，斜鋪熱飯。",
+  "originalName": "虱目魚炒飯",
+  "image": "food/s11.webp"
+ },
+ {
+  "id": 128,
+  "ids": [
+   0,
+   11
+  ],
+  "name": "咖啡醬燒虱目魚肚",
+  "form": "醬燒魚",
+  "foundation": "魚肚",
+  "preparation": "醬燒",
+  "hint": "虱目魚肚煎香⋯",
+  "story": "魚腹的油脂裹著一層薄薄的咖啡醬。",
+  "recipe": "虱目魚肚煎香，以咖啡醬油收出光澤。",
+  "originalName": "咖香虱目魚酥卷",
+  "image": "food/feast-128.webp"
+ },
+ {
+  "id": 129,
+  "ids": [
+   1,
+   11
+  ],
+  "name": "花生虱目魚粥",
+  "form": "魚粥",
+  "foundation": "白米",
+  "preparation": "熬粥",
+  "hint": "熟花生與米熬成粥⋯",
+  "story": "一早的魚片粥，添上燉軟的花生。",
+  "recipe": "熟花生與米熬成粥，加去刺虱目魚片煮熟。",
+  "originalName": "花生虱目魚炒飯",
+  "image": "food/feast-129.webp"
+ },
+ {
+  "id": 130,
+  "ids": [
+   0,
+   1,
+   11
+  ],
+  "name": "花生虱目魚丸濃湯",
+  "form": "魚丸湯",
+  "foundation": "魚漿",
+  "preparation": "汆煮",
+  "hint": "虱目魚漿摔打成丸⋯",
+  "story": "手打魚丸在濃湯裡浮起來。",
+  "recipe": "虱目魚漿摔打成丸，在花生濃湯煮熟，淋咖啡油。",
+  "originalName": "咖香花生虱目魚清湯",
+  "image": "food/feast-130.webp"
+ },
+ {
+  "id": 131,
+  "ids": [
+   2,
+   11
+  ],
+  "name": "漁家蒜香虱目魚飯",
+  "form": "魚排飯",
+  "foundation": "白飯",
+  "preparation": "蒜煎",
+  "hint": "蒜片煎脆後留下香油⋯",
+  "story": "漁家飯桌上，蒜片比魚排還早被夾光。",
+  "recipe": "蒜片煎至金黃後盛起，用蒜油把去刺虱目魚排煎熟。魚排鋪上熱飯，撒回蒜片與蔥花。",
+  "originalName": "漁家蒜香飯",
+  "image": "food/31.webp"
+ },
+ {
+  "id": 132,
+  "ids": [
+   0,
+   2,
+   11
+  ],
+  "name": "蒜香咖啡魚酥",
+  "form": "魚酥",
+  "foundation": "魚條",
+  "preparation": "酥炸",
+  "hint": "虱目魚條以咖啡蒜汁醃香⋯",
+  "story": "魚條炸得蓬鬆，鹹香中有一點咖啡苦韻。",
+  "recipe": "虱目魚條以咖啡蒜汁醃香，裹粉炸酥。",
+  "originalName": "咖香蒜酥虱目魚酥卷",
+  "image": "food/feast-132.webp"
+ },
+ {
+  "id": 133,
+  "ids": [
+   1,
+   2,
+   11
+  ],
+  "name": "花生蒜香魚鬆米糕",
+  "form": "米糕",
+  "foundation": "糯米",
+  "preparation": "蒸製",
+  "hint": "蒜油拌糯米蒸熟⋯",
+  "story": "魚鬆鋪得厚厚的，米糕只露出一圈白。",
+  "recipe": "蒜油拌糯米蒸熟，鋪炒鬆的虱目魚肉與花生。",
+  "originalName": "花生蒜酥虱目魚炒飯",
+  "image": "food/feast-133.webp"
+ },
+ {
+  "id": 134,
+  "ids": [
+   0,
+   1,
+   2,
+   11
+  ],
+  "name": "咖香花生虱目魚羹麵",
+  "form": "羹麵",
+  "foundation": "油麵",
+  "preparation": "燴煮",
+  "hint": "蒜香虱目魚羹拌咖啡花生醬⋯",
+  "story": "筷子提起油麵，濃羹也跟著上來。",
+  "recipe": "蒜香虱目魚羹拌咖啡花生醬，澆在油麵上。",
+  "originalName": "咖香花生蒜酥虱目魚拌麵",
+  "image": "food/feast-134.webp"
+ },
+ {
+  "id": 135,
+  "ids": [
+   3,
+   11
+  ],
+  "name": "口湖雙魚炊飯",
+  "form": "炊飯",
+  "foundation": "白米",
+  "preparation": "同炊",
+  "hint": "米飯炊熟前鋪去刺虱目魚⋯",
+  "story": "魚肉在米粒間散開，配上鹹香魚子。",
+  "recipe": "米飯炊熟前鋪去刺虱目魚，蒸透後拌烏金。",
+  "originalName": "烏魚子虱目魚炒飯",
+  "image": "food/feast-135.webp"
+ },
+ {
+  "id": 136,
+  "ids": [
+   0,
+   3,
+   11
+  ],
+  "name": "山海烏金魚丸湯麵",
+  "form": "湯麵",
+  "foundation": "麵條",
+  "preparation": "湯煮",
+  "hint": "虱目魚丸入高湯煮熟⋯",
+  "story": "魚丸圓滾滾，和冬至的湯圓遙相呼應。",
+  "recipe": "虱目魚丸入高湯煮熟，加麵與烏金，點咖啡油。",
+  "originalName": "咖香烏魚子虱目魚拌麵",
+  "image": "food/feast-136.webp"
+ },
+ {
+  "id": 137,
+  "ids": [
+   1,
+   3,
+   11
+  ],
+  "name": "花生烏金虱目魚餅",
+  "form": "煎魚餅",
+  "foundation": "魚漿",
+  "preparation": "香煎",
+  "hint": "虱目魚漿拌烏金丁、花生碎壓成餅⋯",
+  "story": "煎魚餅裡藏著一顆顆花生。",
+  "recipe": "虱目魚漿拌烏金丁、花生碎壓成餅，兩面煎熟。",
+  "originalName": "花生烏魚子虱目魚酥卷",
+  "image": "food/feast-137.webp"
+ },
+ {
+  "id": 138,
+  "ids": [
+   0,
+   1,
+   3,
+   11
+  ],
+  "name": "古坑花生雙魚砂鍋",
+  "form": "砂鍋湯",
+  "foundation": "魚高湯",
+  "preparation": "砂鍋煨煮",
+  "hint": "花生熬魚湯⋯",
+  "story": "陶鍋還冒著泡，雙魚的鮮味慢慢融在一起。",
+  "recipe": "花生熬魚湯，下虱目魚煮熟，點咖啡和烏金。",
+  "originalName": "咖香花生烏魚子虱目魚清湯",
+  "image": "food/feast-138.webp"
+ },
+ {
+  "id": 139,
+  "ids": [
+   2,
+   3,
+   11
+  ],
+  "name": "蒜香雙魚鐵板飯",
+  "form": "鐵板飯",
+  "foundation": "白飯",
+  "preparation": "鐵板煎製",
+  "hint": "鐵板煎熟蒜香虱目魚排⋯",
+  "story": "鐵板熱氣把蒜香送到隔壁桌。",
+  "recipe": "鐵板煎熟蒜香虱目魚排，配白飯與炙烏金。",
+  "originalName": "蒜酥烏魚子虱目魚炒飯",
+  "image": "food/feast-139.webp"
+ },
+ {
+  "id": 140,
+  "ids": [
+   0,
+   2,
+   3,
+   11
+  ],
+  "name": "咖香蒜味雙魚炒米粉",
+  "form": "炒米粉",
+  "foundation": "米粉",
+  "preparation": "拌炒",
+  "hint": "蒜油炒鬆虱目魚肉⋯",
+  "story": "辦桌的大盤米粉，夾起來還有細碎魚肉。",
+  "recipe": "蒜油炒鬆虱目魚肉，加咖啡醬和米粉，撒烏金碎。",
+  "originalName": "咖香蒜酥烏魚子虱目魚拌麵",
+  "image": "food/feast-140.webp"
+ },
+ {
+  "id": 141,
+  "ids": [
+   1,
+   2,
+   3,
+   11
+  ],
+  "name": "花生蒜香雙魚春捲",
+  "form": "春捲",
+  "foundation": "春捲皮",
+  "preparation": "酥炸",
+  "hint": "熟虱目魚肉拌花生、蒜末和烏金⋯",
+  "story": "春捲斜切兩半，讓人看見滿滿的海味。",
+  "recipe": "熟虱目魚肉拌花生、蒜末和烏金，捲起炸至金黃。",
+  "originalName": "花生蒜酥烏魚子虱目魚酥卷",
+  "image": "food/feast-141.webp"
+ },
+ {
+  "id": 142,
+  "ids": [
+   0,
+   1,
+   2,
+   3,
+   11
+  ],
+  "name": "山海團圓魚腹米糕",
+  "form": "宴席米糕",
+  "foundation": "糯米",
+  "preparation": "包蒸",
+  "hint": "虱目魚腹包入咖啡蒜香花生糯米⋯",
+  "story": "把五樣收成包進魚腹，最後一籠留給團圓。",
+  "recipe": "虱目魚腹包入咖啡蒜香花生糯米，蒸熟後鋪烏金片。",
+  "originalName": "咖香花生蒜酥烏魚子虱目魚炒飯",
+  "image": "food/feast-142.webp"
+ }
+]

@@ -50,10 +50,11 @@ function enroll(nonce){
  return {token,p};
 }
 const assets={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/game.js':'game.js','/sources.js':'sources.js','/map.webp':'map.webp','/plates.webp':'plates.webp','/walk.js':'walk.js'};
-for(const f of ['paths.js','work.js','work.css','peanut.webp','garlic.webp','fish.webp','market.webp','rear.webp','grove.webp','produce.webp','field.js','field.css','hill.webp','fruit.webp','stove.webp','cast.webp','leopard.webp'])assets['/'+f]=f;
-for(const {image} of UNIFIED)assets["/"+image]=image;
+for(const f of ['feast.css','paths.js','work.js','work.css','peanut.webp','garlic.webp','fish.webp','market.webp','rear.webp','grove.webp','produce.webp','field.js','field.css','hill.webp','fruit.webp','stove.webp','cast.webp','leopard.webp'])assets['/'+f]=f;
+for(let i=0;i<16;i++)assets['/food/stage-'+i+'.webp']='food/stage-'+i+'.webp';
+for(const {image,oldImage} of UNIFIED)for(const file of [image,oldImage])assets['/'+file]=file;
 for(let i=0;i<84;i++)assets['/food/s'+i+'.webp']='food/s'+i+'.webp';
-for(const f of ['menu-data.js','menu.js','menu.json',...['00','01','02','03'].map(n=>'food/'+n+'.webp'),...require('./public/menu.json').map(m=>m.image)])assets['/'+f]=f;
+for(const f of ['recipes-data.js','menu-data.js','menu.js','menu.json',...['00','01','02','03'].map(n=>'food/'+n+'.webp'),...require('./public/menu.json').map(m=>m.image)])assets['/'+f]=f;
 assets['/song.css']='song.css';
 for(const f of fs.readdirSync(path.join(__dirname,'public/fonts'))){
  if(/^noto-serif-tc-[a-z0-9-]+\.woff2$/.test(f))assets['/fonts/'+f]='fonts/'+f;

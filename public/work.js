@@ -14,7 +14,8 @@ async function workbench(w,view,done){
   const {id:round,targets,order,bins}=p.round,kind=w.kind,request=uid(),seq=[];
   const bonus=4+2*w.area;
   panel=document.createElement('section');panel.className='work stationWork '+kind;
-  panel.innerHTML='<div class="task"><b>'+w.name+'</b><progress max="'+targets.length+'" value="0"></progress><button aria-label="離開">×</button></div><p class="prompt"></p><div class="benchGame"></div><small>產地交換禮 ・ '+LABEL[bonus]+' 25% / '+LABEL[bonus+1]+' 10% ・ '+(p.bonusMisses===3?'本次保底':'連空 '+p.bonusMisses+'/3')+'</small><details><summary>田野筆記 ・ 小組創作</summary>遊戲機率與產量無關。'+w.refs.map(i=>'<a target="_blank" rel="noreferrer" href="'+SOURCES[i-1].url+'">'+SOURCES[i-1].name+' ↗</a>').join('')+'</details>';
+  panel.dataset.area=w.area;panel.dataset.stage=w.stage;
+  panel.innerHTML='<div class="task">'+stageArt(w)+'<b>'+w.name+'</b><progress max="'+targets.length+'" value="0"></progress><button aria-label="離開">×</button></div><p class="prompt"></p><div class="benchGame"></div><small>產地交換禮 ・ '+LABEL[bonus]+' 25% / '+LABEL[bonus+1]+' 10% ・ '+(p.bonusMisses===3?'本次保底':'連空 '+p.bonusMisses+'/3')+'</small><details><summary>田野筆記 ・ 小組創作</summary>遊戲機率與產量無關。'+w.refs.map(i=>'<a target="_blank" rel="noreferrer" href="'+SOURCES[i-1].url+'">'+SOURCES[i-1].name+' ↗</a>').join('')+'</details>';
   root.append(panel);
   const board=panel.querySelector('.benchGame'),prompt=panel.querySelector('.prompt'),exit=panel.querySelector('button');
   const tell=t=>prompt.textContent=t;

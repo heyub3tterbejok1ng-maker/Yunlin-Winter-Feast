@@ -36,17 +36,17 @@ const VOTES=['改善田間排水','共用乾燥設備','支持產地教學'];
 // 每個配方都是 [名稱, 食材編號字串, 做法編號, 圖片格, 食譜, 圖鑑提示]。
 const METHODS=['熱飯','麵食','小點','湯品','甜點','調飲'];
 const DISH=[
- ['蒜香花生拌麵','12',1,4,'用油小火炒香兩瓣蒜末，拌入一人份熟麵、少許醬油與麵水。撒上熟花生碎。','蒜末先下油，脆脆的留到最後。'],
- ['蒜香烏魚子飯','23',0,5,'將兩瓣蒜切片，以少量油炒香，拌進一碗白飯，搭配即食烏魚子薄片。','海邊的金黃薄片，配上四湖的辛香。'],
+ ['元長蒜香花生拌麵','12',1,4,'用油小火炒香兩瓣蒜末，拌入一人份熟麵、少許醬油與麵水。撒上熟花生碎。','蒜末先下油，脆脆的留到最後。'],
+ ['口湖蒜香烏金飯','23',0,5,'將兩瓣蒜切片，以少量油炒香，拌進一碗白飯，搭配即食烏魚子薄片。','海邊的金黃薄片，配上四湖的辛香。'],
  ['金烏蘋果盞','13',2,6,'在四片蘋果上鋪即食烏魚子薄片，再撒一匙粗花生碎。','一樣曬在海邊，一樣曬在院子。'],
- ['漁村烤飯糰','3',0,7,'將一碗熱飯捏成兩個飯糰，烤到表面微酥，鋪上即食烏魚子。','海味就夠了，搭配米飯。'],
+ ['口湖烏魚子烤飯糰','3',0,7,'將一碗熱飯捏成兩個飯糰，烤到表面微酥，鋪上即食烏魚子。','海味就夠了，搭配米飯。'],
  ['古坑花生冰拿鐵','01',5,8,'取一茶匙花生醬與少許牛奶拌勻，倒入冰牛奶與一份濃縮咖啡。','山裡的豆子和土裡的豆子，一起放進杯子。'],
  ['咖啡凍佐花生碎','01',4,9,'用古坑咖啡依凝凍粉包裝比例做成咖啡凍，冷藏定型後切塊，撒上熟花生碎。','同樣兩種豆，這次用湯匙吃。'],
- ['花生焦糖厚片','1',4,10,'烤一片厚吐司，抹花生醬，放上熟花生粒，淋少許焦糖。','讓元長自己做甜點的主角。'],
- ['柑橘冰咖啡','0',5,11,'杯中放冰塊和兩片柑橘，加入半杯氣泡水與一份濃縮咖啡。','只帶古坑的收成，做杯清涼的。'],
+ ['元長花生焦糖厚片','1',4,10,'烤一片厚吐司，抹花生醬，放上熟花生粒，淋少許焦糖。','讓元長自己做甜點的主角。'],
+ ['古坑柑橘冰咖啡','0',5,11,'杯中放冰塊和兩片柑橘，加入半杯氣泡水與一份濃縮咖啡。','只帶古坑的收成，做杯清涼的。'],
  ['蒜香烏魚子薄片','23',2,12,'將一瓣蒜磨碎拌油，抹上麵包烤香。最後擺上即食烏魚子薄片。','蒜香飯的兩位主角，改做開席小點。'],
  ['花生蒜酥菜捲','12',2,13,'在兩張熟餅皮上鋪熟蔬菜，撒上蒜酥和熟花生碎，捲緊對切。','把拌麵裡的兩種香氣捲起來。'],
- ['蒜頭雞湯','2',3,14,'把四瓣蒜頭放入一碗雞高湯，煮至綿軟，放入熟雞肉，再煮滾調味。','湯鍋裡只有四湖的收成。'],
+ ['四湖蒜頭雞湯','2',3,14,'把四瓣蒜頭放入一碗雞高湯，煮至綿軟，放入熟雞肉，再煮滾調味。','湯鍋裡只有四湖的收成。'],
  ['三鄉金香炒飯','123',0,15,'兩人份。用一大匙油炒香四瓣蒜末，下兩碗熟飯炒鬆。拌入即食烏魚子碎約 20 克，盛盤撒兩大匙熟花生碎。','主菜缺了山裡那一味，其他三味都在。'],
  ['咖啡花生脆餅','01',2,null,'把一小匙濃縮咖啡拌入花生醬，抹在兩片蘇打餅上，撒熟花生碎。','把山和田的香氣抹上小餅乾。'],
  ['蒜酥乾拌麵','2',1,null,'將兩瓣蒜末用油炒至金黃，連油拌入一碗熟麵，以蔥花和醬油調味。','四湖單獨出場，拌一碗麵。'],
@@ -176,11 +176,11 @@ function applyAction(p,a,rng){
   const idx=row.legacy??-1;
   if(idx>=0&&!p.book.includes(idx))p.book.push(idx);
   for(const [k,n] of d.items)p.inventory[k]-=n;
-  let pos=p.creations.findIndex(c=>c.key===key);
+  let pos=p.creations.findIndex(c=>c.key===key&&c.d.edition===2&&c.name===name);
   if(pos<0)pos=p.creations.length;
   const {items,main,type,base,tech}=d;
   const sweet=type>=5?d.sweet:1,ice=type>=5?d.ice:1;
-  p.creations[pos]={key,d:{items,main,type,base,tech,sweet,ice,vessel:type>=5?(d.vessel??'直杯'):'直杯'},name,count:(p.creations[pos]?.count||0)+1,look:p.appearance};
+  p.creations[pos]={key,d:{edition:2,items,main,type,base,tech,sweet,ice,vessel:type>=5?(d.vessel??'直杯'):'直杯'},name,count:(p.creations[pos]?.count||0)+1,look:p.appearance};
   return {ok:true,pos,first};
  }
  return legacy(p,a);
@@ -226,7 +226,7 @@ const additions=[
  ['海線晚風',[8,4],6,1,0,'讓四湖紅瓤遇見古坑果香。'],
  ['田埂上的金黃',[6,1],2,0,0,'同鄉的兩種地下收成，烤出金黃。'],
  ['兩庄一鍋',[2,10,7],3,0,0,'蒜香、根菜和貝鮮慢慢交融。'],
- ['漁家蒜香飯',[2,11],0,0,0,'魚塭的銀光遇見四湖蒜香。'],
+ ['漁家蒜香虱目魚飯',[2,11],0,0,0,'魚塭的銀光遇見四湖蒜香。'],
  ['鳳梨雲影',[5,0],7,1,0,'熱帶果香和山裡的烘焙香。'],
  ['紅沙洲',[8,9],7,0,1,'把四湖兩種果子的紅色攪在一起。'],
  ['暖橙田野',[4,6],7,1,1,'柳丁和甘藷，暖色的兩個層次。'],
@@ -307,6 +307,7 @@ if(typeof module!=='undefined')Object.assign(module.exports,{singleDrink,secretK
 
  // First 15 masks are the four staples alone. Each following block adds one local harvest.
 const menuSlots=[[7,null,null],[6,null,null],[4,null,null],[10,null,null],[36,null,null],[0,null,null],[38,null,null],[3,null,null],[37,null,null],[2,null,null],[39,null,null],[1,null,null],[40,null,null],[11,null,null],[17,null,null],[null,6,"s64"],[19,null,null],[null,4,"u0"],[null,4,"u1"],[null,0,"u2"],[null,1,"u3"],[null,2,"u4"],[null,0,"u5"],[null,3,"u6"],[null,1,"u7"],[null,2,"u8"],[null,0,"u9"],[null,1,"u10"],[null,0,"u11"],[null,1,"u12"],[null,2,"u13"],[43,null,null],[24,null,null],[null,4,"u14"],[null,4,"u15"],[null,0,"u16"],[null,3,"u17"],[null,1,"u18"],[null,2,"u19"],[32,null,null],[null,1,"u20"],[null,0,"u21"],[null,1,"u22"],[null,2,"u23"],[null,3,"u24"],[null,0,"u25"],[null,1,"u26"],[null,2,"s30"],[28,null,null],[21,null,null],[null,4,"u27"],[null,2,"u28"],[null,0,"u29"],[null,1,"u30"],[null,0,"u31"],[null,1,"u32"],[null,2,"u33"],[null,3,"u34"],[null,0,"u35"],[31,null,null],[null,2,"u36"],[null,0,"u37"],[null,1,"u38"],[null,3,"s43"],[null,4,"u39"],[29,null,null],[null,2,"u40"],[null,0,"u41"],[null,1,"u42"],[null,2,"u43"],[null,3,"u44"],[null,0,"u45"],[null,1,"u46"],[null,2,"u47"],[null,0,"u48"],[null,1,"u49"],[null,2,"u50"],[null,0,"u51"],[null,3,"u52"],[null,6,"s68"],[null,4,"u53"],[null,4,"u54"],[null,5,"u55"],[null,3,"u56"],[null,0,"u57"],[null,1,"u58"],[null,2,"u59"],[null,0,"u60"],[null,1,"u61"],[null,2,"u62"],[null,0,"u63"],[null,3,"u64"],[null,1,"u65"],[null,2,"u66"],[null,0,"u67"],[44,null,null],[null,5,"u68"],[33,null,null],[null,4,"u69"],[null,2,"u70"],[null,0,"u71"],[null,1,"u72"],[null,2,"u73"],[null,0,"u74"],[null,3,"u75"],[null,1,"u76"],[null,2,"u77"],[null,0,"u78"],[null,1,"u79"],[null,0,"u80"],[null,1,"u81"],[null,3,"s46"],[null,2,"u82"],[null,0,"u83"],[null,1,"u84"],[null,2,"u85"],[null,0,"u86"],[null,3,"u87"],[null,1,"u88"],[null,2,"u89"],[null,0,"u90"],[null,1,"u91"],[null,0,"u92"],[null,1,"u93"],[null,2,"u94"],[null,3,"u95"],[null,0,"u96"],[null,0,"s11"],[null,2,"u97"],[null,0,"u98"],[null,3,"u99"],[23,null,null],[null,2,"u100"],[null,0,"u101"],[null,1,"u102"],[null,0,"u103"],[null,1,"u104"],[null,2,"u105"],[null,3,"u106"],[null,0,"u107"],[null,1,"u108"],[null,2,"u109"],[null,0,"u110"]];
+const feastRecipes=typeof module==="undefined"?recipeData:require("./recipes.json");
 const UNIFIED=menuSlots.map(([legacy,kind,file],id)=>{
  const mask=(id+1)%16,extra=Math.floor((id+1)/16);
  const ids=[0,1,2,3].filter(i=>mask&(1<<i));
@@ -314,12 +315,12 @@ const UNIFIED=menuSlots.map(([legacy,kind,file],id)=>{
  const row=DISH[legacy],method=row?.method??kind;
  const original=illustration.get(row?.menuId);
  const ingredients=ids.map(i=>LABEL[i]);
- const flavor=['咖香','花生','蒜酥','烏魚子','橙香','金鑽鳳梨','蜜薯','牛蒡','西瓜','紅龍果','文蛤','虱目魚'];
- const suffix=['炒飯','拌麵','酥卷','清湯','布丁','冰拿鐵','氣泡飲'];
- const name=row?.name||ids.map(i=>flavor[i]).join('')+suffix[method];
+ const entry=feastRecipes[id];
+ if(entry.id!==id||entry.ids.join()!==ids.join())throw Error('食材編號不符 '+id);
+ // Preserve the original keys for saved games and server validation.
  const base=row?.base||BASES[method][method===4?1:0],tech=row?.tech||TECH[method][0];
- const recipe=row?.recipe||ingredients.join('、')+'各一份。'+['備料切丁，炒香後加入白飯翻炒至粒粒分明。','麵線燙熟瀝乾，拌入備好的配料與醬汁。','切碎拌勻，捲入薄餅皮，烤至兩面金黃。','加入清湯，小火慢燉至熟透。','拌入鮮奶蛋液，過篩後隔水蒸至凝固。','將配料與鮮奶打勻，加冰後淋入咖啡。','榨汁過濾，加冰後注入氣泡水。'][method];
- return {id,legacy,ids,name,ingredients,method,base,tech,recipe,image:original?.image||'food/'+(file||'s'+(legacy+48))+'.webp'}
+ const oldImage=original?.image||'food/'+(file||'s'+(legacy+48))+'.webp';
+ return {...entry,legacy,ids,ingredients,method,base,tech,oldImage}
 });
 const bySet=new Map(UNIFIED.map(r=>[r.ids.join(),r]));
 function dishFor(items){
@@ -328,6 +329,6 @@ function dishFor(items){
 }
 function compose(row){
  const items=row.ids.map(i=>[GOODS[i],1]);
- return {items,main:items[0][0],type:row.method,base:row.base,tech:row.tech,sweet:1,ice:1,vessel:'直杯'}
+ return {edition:2,items,main:items[0][0],type:row.method,base:row.base,tech:row.tech,sweet:1,ice:1,vessel:'直杯'}
 }
 if(typeof module!=='undefined')Object.assign(module.exports,{UNIFIED,dishFor,compose});
