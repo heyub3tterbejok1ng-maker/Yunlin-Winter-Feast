@@ -1,0 +1,84 @@
+
+#land.zone1{background-image:url(peanut.webp)}
+#land.zone2{background-image:url(garlic.webp)}
+#land.zone3{background-image:url(fish.webp)}
+#land:not(.zone0) :is(.turnedTray,.tree,.smoke,.laundry,.lantern,.wind),#land:not(.zone0):after,#land.zone1:before{display:none}
+#land:not(.zone0) .leaves{background-image:inherit;clip-path:polygon(0 81%,15% 84%,32% 94%,67% 99%,85% 88%,100% 80%,100% 100%,0 100%)}
+#land:not(.zone0) .worker{left:596px;top:720px;z-index:720}
+#land.zone2 .worker{top:741px}
+#land:not(.zone0) .spot:last-child{left:1360px!important;top:648px!important}
+#land .spot.station i{width:15px!important;height:15px!important;background:#ffca55!important;box-shadow:0 0 10px 4px #ffb72e!important}
+#land .spot.station.turned i{background:#386!important;box-shadow:0 0 7px 2px #d9fbde!important}
+#land .spot.edge{z-index:940}
+#land .spot.station:not(.edge) span{opacity:1}
+.weather{pointer-events:none}
+.zone1 .weather{inset:0;z-index:840;background:repeating-linear-gradient(111deg,transparent 0 45px,#e1f3ff70 46px,transparent 47px 78px);mask-image:repeating-linear-gradient(transparent 0 51px,#000 64px,transparent 84px);animation:drizzle 1s linear infinite}
+@keyframes drizzle{to{background-position:-84px 0;mask-position:0 168px}}
+.zone2 .weather{inset:0;background:inherit;clip-path:polygon(24% 37%,67% 37%,74% 67%,19% 67%);animation:gust 2.2s infinite alternate;transform-origin:50% 67%}
+@keyframes gust{to{transform:skewX(1.6deg);filter:brightness(1.12)}}
+.zone3 .weather{left:25%;top:43%;width:50%;height:20%;border-radius:40%;background:repeating-linear-gradient(176deg,transparent 0 7px,#ffefbc66 8px,transparent 9px 22px);animation:current 2s infinite alternate}
+.zone3:before{top:47%;left:19%!important;width:21%!important;background:radial-gradient(ellipse,#d6ffff66,transparent 65%)!important;animation:pulse 1s infinite alternate!important}
+.stationWork{background:linear-gradient(transparent,#102821eb 15%,#112b26f7);padding:46px 10px max(14px,env(safe-area-inset-bottom));max-height:86dvh;overflow:auto}
+.stationWork progress{width:84px;accent-color:#eeb75c;margin:0}
+.stationWork .prompt{margin:4px auto 12px;color:#ffdd94}
+.stationWork details{margin:5px auto 0;max-width:480px;color:#ffebcd;background:transparent;border:0}
+.stationWork summary{cursor:pointer;font-size:13px}
+.stationWork a{color:inherit;display:block}
+.benchGame,.bins,.soil,.sieve,.rail{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center}
+.benchGame{max-width:580px;margin:auto auto 12px}
+.benchGame button{border-radius:12px;touch-action:none;user-select:none;min-height:48px}
+.benchGame .bin,.benchGame .plank,.benchGame .roeTray,.rail{background:linear-gradient(#996134,#613718);border:2px solid #dca76a;color:#fff0cd;box-shadow:0 4px #422510}
+.benchGame .collected{opacity:.35;box-shadow:none}
+.benchGame .cargo{cursor:grab;position:relative;z-index:2;display:flex;align-items:center;gap:10px;background:#ffda99;color:#412611}
+.bins,.timeline,.rail{width:100%;color:#ffdb9f}
+.timeline{font-size:14px}
+.benchGame .watergate{height:78px;width:26%;padding:8px;background:#563421;border:5px solid #997346}
+.watergate i{display:block;height:36px;background:#58aecc;line-height:36px;font-style:normal;font-size:32px;transition:rotate .25s}
+.watergate i:after{content:'→'}
+.watergate.flow{opacity:1;background:#80d1df}
+.rail{display:flex;padding:9px;flex-wrap:nowrap}
+.rail span{border:1px dashed #ffe4aa;display:flex;align-items:center;justify-content:center;min-height:54px}
+.benchGame .roeTray{display:flex;padding:5px}
+.rack .produce{width:min(10vw,50px)}
+.soil,.sieve{width:min(360px,90vw);display:grid;grid-template-columns:repeat(3,1fr);padding:10px 18px;background:repeating-linear-gradient(20deg,#7f4925,#884f25 5px,#723918 9px);border-radius:12px}
+.sieve{border-radius:45%;border:6px ridge #daa85b;padding:12px 32px;background:repeating-linear-gradient(45deg,#ba813f,#c98f40 3px,#945022 5px);filter:sepia(1) blur(2px)}
+.sieve.clean{filter:none}
+.benchGame button.patch{background:transparent;box-shadow:none;border:none;height:70px;padding:0;position:relative}
+.patch .produce{width:58px}.patch .stone{display:block;background:linear-gradient(40deg,#453e34,#c7beac);width:32px;height:20px;margin:auto;border-radius:60% 20% 55% 35%}
+.sprout{background:radial-gradient(ellipse at 30% 70%,#568f30 0 27%,transparent 29%),radial-gradient(ellipse at 66% 42%,#639335 0 27%,transparent 29%);display:block;width:65px;height:42px;margin:auto;color:#ffe459;font-size:26px}
+.earth{display:block;width:70%;height:18px;background:#4a280b;border-radius:50%;margin:auto}
+.stalls{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stalls section{border-radius:12px;background:#f1e7cd;padding:10px;text-align:center;min-width:0}
+.stalls small,.stalls b{display:block}.stalls details{font-size:13px}
+@media(max-width:540px){.benchGame button{font-size:14px;padding:8px}.stationWork .prompt{font-size:14px}.bins{display:grid;grid-template-columns:1fr 1fr}.stationWork small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#land.zone3:before{animation:none!important}}
+
+.marketScene{height:160px;border-radius:18px;background:url(market.webp) center 42%/cover}
+@media(max-width:540px){#recipeOpts select:nth-child(n+4){grid-column:span 2}.tools{gap:4px}.sample div{font-size:12px}.bench{padding:7px}.kitchen3 .tools:first-child{margin:0}.shelf .produce{width:32px}}
+@media print{dialog[open] details:not([open])>*:not(summary){display:block}dialog a:after{content:' ' attr(href);font-size:10px;overflow-wrap:anywhere}}
+
+#ingredients button{min-width:max-content;flex:0 0 auto;padding-inline:12px}
+#ingredients{justify-content:flex-start;scroll-padding:10px}
+#ingredients button:first-child{margin-left:auto}#ingredients button:last-child{margin-right:auto}
+#ingredients::-webkit-scrollbar{height:5px}
+#ingredients::-webkit-scrollbar-thumb{background:#e8b771;border-radius:4px}
+#ingredients .produce{height:auto}
+#land:not(.zone0) .spot:last-child span{opacity:1}
+#land:not(.zone0) .spot:last-child{opacity:1;left:1390px!important;top:619px!important}
+#land:not(.zone0) .spot:last-child:before{content:"";position:absolute;inset:18px -9px -16px;background:repeating-linear-gradient(90deg,#b53719 0 10px,#fce2b4 10px 20px);border-radius:10px 10px 4px 4px;transform:perspective(28px) rotateX(12deg);height:22px;box-shadow:0 4px #603a29}
+#land:not(.zone0) .spot:last-child i{position:relative}
+.stationWork details{font-size:12px}
+#parts{max-height:100px;overflow:auto}
+@media(max-width:540px){.bench .tools{flex-wrap:nowrap}.bench .tools button{font-size:13px}.bench #ingredients button{font-size:13px}#recipeOpts select:first-child{font-size:13px}#ingredients{padding-bottom:6px}.sample h2{overflow-wrap:anywhere}}
+
+#ledger{position:absolute;z-index:2;left:3%;top:68px;font-size:13px;box-shadow:none;background:#163b32cb;padding:6px 12px}
+.onjob #ledger{display:none}
+@media(max-height:500px){#ledger{top:auto;bottom:15px}}
+@media(max-width:540px){#ledger{left:50%;translate:-50%;top:59px;height:44px;bottom:auto}}
+@media print{.signed canvas{width:48%}dialog .signed+button{display:none}}
+
+@media(min-width:861px){
+.foodTally{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+#summary :is(h2,h3,p){margin:8px 0}
+#report #summary progress{margin:0 0 5px}
+}

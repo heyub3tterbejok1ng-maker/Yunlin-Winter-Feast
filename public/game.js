@@ -64,8 +64,8 @@ const PLOTS=[
 const SOLUTIONS=[null,[1],[0,1],[1,2,0]];
 function start(role){return {role,bag:[],jobs:0,trigger:1+Math.floor(Math.random()*2),vote:null,pair:false,book:[],at:4};}
 function taskDue(p){return p.jobs<2 && p.bag.length>=(p.jobs===0?p.trigger:3);}
-function match(ids,m){return DISH.findIndex(d=>d.key===[...ids].sort().join('')&&d.method===m);}
-function act(p,a){
+function match(ids,m){return DISH.findIndex(d=>d.ids.join(',')===[...ids].sort((a,b)=>a-b).join(',')&&d.method===m);}
+function legacy(p,a){
  const valid=(n,l)=>Number.isInteger(n)&&n>=0&&n<l;
  if(!a)throw Error('缺少動作');
  if(a.type==='move'&&valid(a.id,5)){p.at=a.id;return {ok:true};}
@@ -79,18 +79,160 @@ function act(p,a){
   if(ok)p.jobs++;
   return {ok,msg:item.why};
  }
- if(a.type==='plot'&&a.id===p.at&&valid(a.id,4)&&!p.bag.includes(a.id)&&Array.isArray(a.seq)&&a.seq.length<=3&&a.seq.every(n=>valid(n,3))){
-  let ok=a.id===0?new Set(a.seq).size===3:a.seq.join()==SOLUTIONS[a.id].join();
-  if(ok)p.bag.push(a.id);
-  return {ok,msg:PLOTS[a.id][3]};
- }
- if(a.type==='cook'&&p.at===4&&Array.isArray(a.ids)&&a.ids.length<=4&&a.ids.length&&a.ids.every(i=>p.bag.includes(i))&&valid(a.method,METHODS.length)){
-  const k=match(a.ids,a.method);
-  if(k<0)return {ok:false};
-  const fresh=!p.book.includes(k);
-  if(fresh)p.book.push(k);
-  return {ok:true,k,fresh};
- }
+
  throw Error('進度已變更，請重新整理。');
 }
 if(typeof module!=='undefined')module.exports={PAIRS,pairFor,STOPS,DISH,VOTES,PLOTS,SOLUTIONS,METHODS,start,taskDue,match,act};
+
+const GOODS='coffee peanut garlic roe orange pineapple yam burdock melon dragon clam milkfish'.split(' ');
+const LABEL='咖啡 花生 蒜頭 烏魚子 柳丁 鳳梨 甘藷 牛蒡 西瓜 火龍果 文蛤 虱目魚'.split(' ');
+const REGION=i=>i<4?i:Math.floor((i-4)/2);
+const TYPES=[...METHODS,'無酒精特調','含酒精調酒'];
+const BASES=['白飯 糙米','麵線 米粉','餅皮 吐司','清湯 高湯','糖霜 鮮奶','牛奶 茶 氣泡水','氣泡水 茶 牛奶','琴酒 蘭姆酒'].map(x=>x.split(' '));
+const TECH=['快炒 拌飯','乾拌 湯麵','烘烤 冷拌','慢燉 煮湯','蒸 烤','攪拌 搖盪','攪拌 搖盪','搖盪 攪拌'].map(x=>x.split(' '));
+function upgrade(p){
+ if(p.schemaVersion===3){
+  if(!p.catalog36){
+   for(const c of p.creations){const n=DISH.findIndex(v=>v.name===featured(c.d));if(n>=18&&!p.book.includes(n))p.book.push(n)}
+   p.catalog36=true
+  }
+  return p
+ }
+ Object.assign(p,{schemaVersion:3,catalog36:true,visitedOrder:[...p.bag],inventory:{},everFound:{},stageStats:{},bonusMisses:0,tickets:0,works:0,creations:[],appearance:null,serial:0,receipts:{}});
+ for(const i of p.bag)p.inventory[GOODS[i]]=p.everFound[GOODS[i]]=2;
+ return p;
+}
+function check(condition){if(!condition)throw Error('進度或庫存已變更，請重新確認。')}
+function recipeKey(d){
+ const {items,main,type,base,tech,sweet,ice}=d;
+ check(Array.isArray(items)&&items.length>=1&&items.length<=5&&items.every(v=>Array.isArray(v)&&v.length===2&&GOODS.includes(v[0])&&[1,2,3].includes(v[1])));
+ const ids=items.map(v=>v[0]);
+ check(new Set(ids).size===ids.length&&ids.includes(main)&&Number.isInteger(type)&&BASES[type]?.includes(base)&&TECH[type].includes(tech));
+ if(type>=5)check(['直杯','矮杯','高腳杯'].includes(d.vessel??'直杯')&&[0,1,2].includes(sweet)&&[0,1,2].includes(ice));
+ return JSON.stringify([[...items].sort(),main,type,base,tech,...(type>=5?[sweet,ice]:[]),...(type>=5&&d.vessel&&d.vessel!=='直杯'?[d.vessel]:[])]);
+}
+function featured(d){
+ const ids=d.items.map(([k])=>GOODS.indexOf(k)).sort((a,b)=>a-b);
+ return DISH.find(row=>row.ids.join(',')===ids.join(',')&&row.method===d.type&&
+  (row.base||BASES[row.method][0])===d.base&&(row.tech||TECH[row.method][0])===d.tech)?.name;
+}
+function act(p,a,rng=Math.random){
+ upgrade(p);
+ const id=a?.request;
+ if(id!==undefined){
+  check(typeof id==='string'&&/^[a-z0-9-]{10,60}$/i.test(id));
+  if(Object.hasOwn(p.receipts,id))return p.receipts[id];
+ }
+ const result=applyAction(p,a,rng);
+ if(id&&result.ok)p.receipts[id]=result;
+ return result;
+}
+function applyAction(p,a,rng){
+ const add=(k,n)=>{p.inventory[k]=(p.inventory[k]||0)+n;p.everFound[k]=(p.everFound[k]||0)+n};
+ if(a.type==='look'){check([0,1,2].includes(a.look));p.appearance=a.look;return {ok:true}}
+ if(a.type==='move'){delete p.round;p.serial++}
+ if(a.type==='begin'){
+  const w=WORKS.find(w=>w.stage===a.stage);
+  check(w&&w.area===p.at);
+  startRound(p,w,rng);
+  return {ok:true};
+ }
+ if(a.type==='cancel'){check(p.round&&p.round.id===a.round);delete p.round;return {ok:true}}
+ if(a.type==='exchange'){
+  check(a.request&&p.tickets>0&&GOODS.indexOf(a.item)>=4&&p.visitedOrder.includes(REGION(GOODS.indexOf(a.item))));
+  p.tickets--;add(a.item,1);return {ok:true};
+ }
+ if(a.type==='finish'){
+  const i=p.at,round=p.round;
+  check(round&&a.round===round.id&&a.request);
+  const {stage,targets}=round,w=WORKS.find(w=>w.stage===stage);
+  check(w&&w.area===i&&Array.isArray(a.seq)&&a.seq.length===targets.length);
+  check(new Set(a.seq).size===targets.length&&a.seq.every((n,j)=>['pick','dig','sift'].includes(w.kind)?targets.includes(n):targets[j]===n));
+  delete p.round;
+  if(!p.bag.includes(i)){p.bag.push(i);p.visitedOrder.push(i)}
+  p.stageStats[stage]=(p.stageStats[stage]||0)+1;
+  if(++p.works%2===0)p.tickets++;
+  add(GOODS[i],2);
+  const r=rng(),b=p.bonusMisses>=3?(r<5/7?0:1):r<.25?0:r<.35?1:-1;
+  const bonus=b<0?-1:4+i*2+b;
+  if(b>=0){add(GOODS[bonus],1);p.bonusMisses=0}else p.bonusMisses++;
+  return {ok:true,bonus,msg:LABEL[i]+' +2，現有 '+p.inventory[GOODS[i]]+(bonus<0?'':' ・ '+LABEL[bonus]+' +1')};
+ }
+ if(a.type==='serve'){
+  check(p.at===4&&a.request&&typeof a.name==='string'&&a.name.length<=24);
+  const key=recipeKey(a.d),d=a.d;
+  check(d.items.every(([k,n])=>p.inventory[k]>=n));
+  const name=a.name.trim().replace(/[<>&"'\x00-\x1f]/g,'').slice(0,24);
+  const title=featured(d),idx=DISH.findIndex(x=>x.name===title);
+  if(idx>=0&&!p.book.includes(idx))p.book.push(idx);
+  for(const [k,n] of d.items)p.inventory[k]-=n;
+  let pos=p.creations.findIndex(c=>c.key===key);
+  if(pos<0)pos=p.creations.length;
+  const {items,main,type,base,tech}=d;
+  const sweet=type>=5?d.sweet:1,ice=type>=5?d.ice:1;
+  p.creations[pos]={key,d:{items,main,type,base,tech,sweet,ice,vessel:type>=5?(d.vessel??'直杯'):'直杯'},name,count:(p.creations[pos]?.count||0)+1,look:p.appearance};
+  return {ok:true,pos};
+ }
+ return legacy(p,a);
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{upgrade,recipeKey,featured,GOODS,BASES,TECH});
+
+// 每區四站。配對關按出貨單分貨，排序關依工序取物；索引是題目資料內的穩定識別。
+const WORKS=[
+ ['pick','採紅果','留下青果，摘下三顆熟紅果','pick',[],[4,5]],
+ ['dry','翻曬','按亮邊依序翻動竹篩','dry',[],[5]],
+ ['roast','烘豆房','從果實到一杯咖啡，依序開工','order',['採收熟果','後製成生豆','烘焙','研磨沖煮'],[4,5]],
+ ['trade','生豆集','按買家的後製要求送出批次','pair',['山路號｜日曬','小溪號｜水洗','晨露號｜蜜處理'],[5,6],['日曬批次','水洗批次','蜜處理批次']],
+ ['dig','尋莢','記住開黃花的三株，再翻開下方泥土','dig',[],[12,13]],
+ ['sift','篩花生','搖篩鬆土，再分出三粒帶殼花生','sift',[],[13,15]],
+ ['rain','避雨','看籃上批次，搬到有棚的對應區','pair',['濕莢・待乾燥','乾莢・待包裝','鮮食・待出貨'],[15,16],['乾燥棚','包裝棚','鮮食棚']],
+ ['season','兩季倉','按季別和訂單，將待乾燥莢果分批排架','pair',['春作・零食','秋作・榨油','春作・榨油','秋作・零食'],[12,13,15],['春・食用架','秋・油用架','春・油用架','秋・食用架']],
+ ['ditch','引水渠','轉動三道水閘，接通左側積水與右側出口','pipe',[],[8,9,11]],
+ ['water','管水','依田況將水門調到適合的狀態','pair',['蒜球肥大中・土乾','低窪積水','成熟待採'],[8,9],['補水','排水','停灌']],
+ ['bundle','分蒜','照訂單挑出青蒜和蒜球，分作兩種包裝','pair',['青蒜・整把','蒜球・成串','青蒜・散裝','蒜球・散裝'],[8,22],['青蒜束','蒜辮','青蒜籃','蒜頭籃']],
+ ['store','春蒜入冬','按先後整理春收蒜球，留給冬宴','order',['採收成熟蒜球','乾燥','分級檢查','入庫貯藏','冬宴取貨'],[8,10,11]],
+ ['catch','漁汛簿','把紀錄送回對應的漁撈或養殖日誌','pair',['外海・船班','魚塭・投餌','魚塭・巡水','沿海・下網'],[17,19],['漁撈・航程','養殖・飼料','養殖・水質','漁撈・漁具']],
+ ['press','整形工坊','依加工先後整理工作檯','order',['取卵','清洗去血','鹽漬','脫鹽','整形乾燥'],[18,20]],
+ ['rack','排曬架','照空位寬度，依左到右放入三盤烏魚子','rack',[],[18]],
+ ['label','讀標籤','按標籤分清原料產地與加工地','pair',['原料｜口湖','加工｜口湖','原料｜外縣','加工｜外縣'],[19,20,23],['口湖原料簿','口湖工坊簿','外地原料簿','外地工坊簿']]
+].map(([stage,name,tip,kind,items,refs,bins],i)=>({stage,name,tip,kind,items,refs,bins,area:i>>2}));
+function shuffled(n,rng){
+ const a=Array.from({length:n},(_,i)=>i);
+ for(let j=n-1;j;j--){const k=Math.floor(rng()*(j+1));[a[j],a[k]]=[a[k],a[j]]}
+ return a
+}
+function startRound(p,w,rng){
+ const count=w.items.length||(['pick','dig','sift'].includes(w.kind)?6:3);
+ const order=shuffled(count,rng),bins=shuffled(count,rng);
+ const targets=['pick','dig','sift'].includes(w.kind)?order.slice(0,3):
+  w.kind==='order'?order.map((_,i)=>order.indexOf(i)):
+  w.kind==='pair'?order.map(i=>bins.indexOf(i)):
+  w.kind==='pipe'?order.map(v=>v+1):order;
+ p.round={id:++p.serial,stage:w.stage,order,bins,targets};
+}
+const additions=[
+ ['古坑日落',[0,4],7,0,0,'柑橘皮香裡藏著烘焙尾韻。'],
+ ['山霧橙光',[0,4],6,0,0,'替同一片山坡加一點氣泡。'],
+ ['海線晚風',[8,4],6,1,0,'讓四湖紅瓤遇見古坑果香。'],
+ ['田埂上的金黃',[6,1],2,0,0,'同鄉的兩種地下收成，烤出金黃。'],
+ ['兩庄一鍋',[2,10,7],3,0,0,'蒜香、根菜和貝鮮慢慢交融。'],
+ ['漁家蒜香飯',[2,11],0,0,0,'魚塭的銀光遇見四湖蒜香。'],
+ ['鳳梨雲影',[5,0],7,1,0,'熱帶果香和山裡的烘焙香。'],
+ ['紅沙洲',[8,9],7,0,1,'把四湖兩種果子的紅色攪在一起。'],
+ ['暖橙田野',[4,6],7,1,1,'柳丁和甘藷，暖色的兩個層次。'],
+ ['粉紅浪花',[9,5],6,0,1,'龍果染紅鳳梨氣泡。'],
+ ['薯香白霧',[6,0],6,2,1,'奶霧裡加入甘藷與咖啡。'],
+ ['牛蒡花生乾拌麵',[7,1],1,0,0,'土裡的根香配上花生。'],
+ ['海口雙鮮湯',[10,11],3,1,1,'貝與魚，共用一鍋高湯。'],
+ ['蒜香金磚',[2,3,6],2,1,0,'烏魚子和地瓜放上蒜香吐司。'],
+ ['山海甜玉飯',[5,3],0,1,1,'鳳梨的酸甜襯托烏魚子的鹹。'],
+ ['龍果花生雪',[9,1],4,1,0,'花生碎與粉色奶香。'],
+ ['田海蒜香米粉',[7,10,2],1,1,1,'帶一把牛蒡去海邊煮湯麵。'],
+ ['日光蜜薯',[6,5],4,0,1,'把甘藷和鳳梨烤成一口陽光。']
+];
+for(const [name,ids,method,b,t,hint] of additions){
+ const base=BASES[method][b],tech=TECH[method][t];
+ DISH.push({name,ids:[...ids].sort((a,b)=>a-b),method,base,tech,hint,
+ recipe:ids.map(i=>LABEL[i]+'一份').join('、')+'，搭配'+base+'，以「'+tech+'」完成。'})
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{WORKS,TYPES});

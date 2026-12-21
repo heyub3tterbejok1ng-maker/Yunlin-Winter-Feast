@@ -2,7 +2,7 @@
 const http=require('node:http'), fs=require('node:fs'), path=require('node:path');
 const {randomBytes,randomInt}=require('node:crypto');
 const {DatabaseSync}=require('node:sqlite');
-const QR=require('./QR'), {start,act}=require('./public/game');
+const QR=require('./QR'), {start,act,upgrade,GOODS}=require('./public/game');
 const cloud=Boolean(process.env.RAILWAY_ENVIRONMENT_ID);
 const dir=process.env.RAILWAY_VOLUME_MOUNT_PATH||path.join(__dirname,'data');
 fs.mkdirSync(dir,{recursive:true});
@@ -13,27 +13,44 @@ const room=fs.readFileSync(file,'utf8').trim();
 if(!/^[a-f0-9]{16}$/.test(room))throw Error('請以 node server.js --new 建立新班');
 const db=new DatabaseSync(path.join(dir,'class.sqlite'));
 db.exec('CREATE TABLE IF NOT EXISTS players(room TEXT,token TEXT,state TEXT,PRIMARY KEY(room,token))');
+db.exec('CREATE TABLE IF NOT EXISTS backup_v2 AS SELECT * FROM players WHERE 0');
+const backup=db.prepare('INSERT INTO backup_v2 SELECT * FROM players WHERE room=? AND token=? AND NOT EXISTS (SELECT 1 FROM backup_v2 WHERE room=? AND token=?)');
 const all=db.prepare('SELECT state FROM players WHERE room=?');
 const get=db.prepare('SELECT state FROM players WHERE room=? AND token=?');
 const save=db.prepare('INSERT OR REPLACE INTO players VALUES(?,?,?)');
 function report(){
- const r={n:0,finished:0,dishes:{},votes:[0,0,0],roles:[0,0,0,0],foods:[0,0,0,0],badges:0,team:[0,0,0,0]};
+ const r={n:0,finished:0,dishes:{},votes:[0,0,0],roles:[0,0,0,0],portions:GOODS.map(()=>0),foods:GOODS.map(()=>0),badges:0,team:[0,0,0,0]};
  for(const row of all.all(room)){
-  const p=JSON.parse(row.state); r.n++;r.roles[p.role]++;r.badges+=p.jobs;if(p.jobs)r.team[p.role]++;
+  const p=upgrade(JSON.parse(row.state)); r.n++;r.roles[p.role]++;r.badges+=p.jobs;if(p.jobs)r.team[p.role]++;
   if(p.vote!==null)r.votes[p.vote]++;
-  if(p.book.length)r.finished++;for(const k of p.book)r.dishes[k]=(r.dishes[k]||0)+1;
-  p.bag.forEach(i=>r.foods[i]++);
+  if(p.book.length||p.creations.length)r.finished++;for(const k of p.book)r.dishes[k]=(r.dishes[k]||0)+1;
+  GOODS.forEach((k,i)=>{if(p.everFound[k]){r.foods[i]++;r.portions[i]+=p.everFound[k]}});
  }
  return r;
 }
-function enroll(){
+db.exec('CREATE TABLE IF NOT EXISTS enrollment(room TEXT, nonce TEXT, token TEXT, PRIMARY KEY(room,nonce))');
+const seatFor=db.prepare('SELECT token FROM enrollment WHERE room=? AND nonce=?');
+const saveSeat=db.prepare('INSERT INTO enrollment VALUES(?,?,?)');
+function enroll(nonce){
+ if(nonce!==undefined){
+  if(typeof nonce!=='string'||!/^[0-9a-f]{48}$/.test(nonce))throw Error('入席代碼無效');
+  const seat=seatFor.get(room,nonce);
+  if(seat)return {token:seat.token,p:upgrade(JSON.parse(get.get(room,seat.token).state))}
+ }
  const {n,roles}=report();
  if(n>=300)throw Error('本場已滿 300 個裝置，請聯絡主持人。');
  const pool=[0,1,2,3].filter(i=>roles[i]===Math.min(...roles));
- const p=start(pool[randomInt(pool.length)]),token=randomBytes(24).toString('hex');
- save.run(room,token,JSON.stringify(p));return {token,p};
+ const p=upgrade(start(pool[randomInt(pool.length)])),token=randomBytes(24).toString('hex');
+ db.exec('BEGIN IMMEDIATE');
+ try{
+  save.run(room,token,JSON.stringify(p));
+  if(nonce)saveSeat.run(room,nonce,token);
+  db.exec('COMMIT')
+ }catch(e){db.exec('ROLLBACK');throw e}
+ return {token,p};
 }
 const assets={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/game.js':'game.js','/sources.js':'sources.js','/map.webp':'map.webp','/plates.webp':'plates.webp','/walk.js':'walk.js'};
+for(const f of ['paths.js','work.js','work.css','peanut.webp','garlic.webp','fish.webp','market.webp','rear.webp','grove.webp','produce.webp','field.js','field.css','hill.webp','fruit.webp','stove.webp','cast.webp'])assets['/'+f]=f;
 const mime={html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp'};
 const cache=new Map();
 function qr(text){
@@ -49,9 +66,10 @@ const server=http.createServer(async(req,res)=>{
  }
  try{
   const url=new URL(req.url,'http://localhost'),route=url.pathname;
+  if(route==='/favicon.ico')return send(204,'','image/x-icon');
   if(req.method==='GET'&&Object.hasOwn(assets,route)){
    const f=assets[route];
-   if(!cache.has(f))cache.set(f,fs.readFileSync(path.join(__dirname,'public',f)));
+   if(!cloud||!cache.has(f))cache.set(f,fs.readFileSync(path.join(__dirname,'public',f)));
    return send(200,cache.get(f),mime[f.split('.').pop()]);
   }
   if(url.searchParams.get('room')!==room)return send(403,{error:'請掃描目前看板上的入席碼。'});
@@ -65,10 +83,11 @@ const server=http.createServer(async(req,res)=>{
   let body='';
   for await(const c of req){body+=c;if(body.length>1500)return send(413,{error:'資料太長'});}
   const {token,action}=JSON.parse(body);
-  if(!token && action?.type==='join')return send(200,enroll());
+  if(!token && action?.type==='join')return send(200,enroll(action.nonce));
   const row=typeof token==='string'&&get.get(room,token);
   if(!row)return send(401,{error:'座位已失效，請重新入席。'});
   const p=JSON.parse(row.state);
+  if(!p.catalog36){backup.run(room,token,room,token);upgrade(p);save.run(room,token,JSON.stringify(p))}
   if(action?.type==='resume')return send(200,{p});
   const info=act(p,action);save.run(room,token,JSON.stringify(p));return send(200,{p,...info});
  }catch(e){return send(400,{error:e.message?.startsWith('進度')?e.message:'動作未完成，請重新整理。'});}

@@ -1,0 +1,8 @@
+// node pack.js 只讀取 public，產物放在專案上一層。
+const fs=require('node:fs'),path=require('node:path');
+const read=f=>fs.readFileSync(path.join(__dirname,'public',f),'utf8');
+const scripts=[];
+let html=read('index.html').replace(/<script defer src="([\w.]+)"><\/script>/g,(_,f)=>{
+ scripts.push('<script>'+read(f)+'</script>');return '';
+}).replace(/<link rel="stylesheet" href="([\w.]+)">/g,(_,f)=>'<style>'+read(f).replace(/url\(([\w]+\.webp)(?:\?[^)]*)?\)/g,(_,img)=>'url(data:image/webp;base64,'+fs.readFileSync(path.join(__dirname,'public',img)).toString('base64')+')')+'</style>');
+fs.writeFileSync(path.join(__dirname,'../Yunlin3.html'),html.replace('</body>',()=>scripts.join('\n')+'</body>'));

@@ -1,0 +1,51 @@
+const {chromium}=require('playwright-core'),fs=require('fs'),assert=require('node:assert/strict');
+const path=require('node:path'),os=require('node:os'),{spawn}=require('node:child_process');
+const {pathToFileURL}=require('node:url');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'yunlin-ui-'));
+const port=22000+Math.floor(Math.random()*3000);
+const url='http://127.0.0.1:'+port;
+(async()=>{
+const browser=await chromium.launch({channel:'chrome'});
+const host=spawn(process.execPath,['server.js'],{cwd:__dirname,env:{...process.env,RAILWAY_ENVIRONMENT_ID:'',PORT:String(port),RAILWAY_VOLUME_MOUNT_PATH:root},stdio:['ignore','pipe','inherit']});
+try{
+ await new Promise((ok,no)=>{host.stdout.once('data',ok);host.once('exit',()=>no(Error('暫存主機未啟動')))});
+ process.chdir(root);console.log('暫存截圖及測試輸出',root);
+await Promise.all([[360,800],[390,844],[1440,900]].map(async ([width,height])=>{
+const mobile=width<500,page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,reducedMotion:width===1440?'no-preference':'reduce'});
+page.setDefaultTimeout(8500);
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
+const shot=s=>page.screenshot({path:width+s+'.png'}),click=(sel,i=0)=>page.locator(sel).nth(i)[mobile?'tap':'click']();
+try{
+await page.goto(width===360?pathToFileURL(path.resolve(__dirname,'../Yunlin3.html')).href:url+'/?room='+fs.readFileSync('room.txt','utf8'));
+await click('[data-do=join]');await click('#depart');await page.waitForSelector('#actor');
+const list=await page.evaluate(()=>WORKS);
+for(const [j,w] of list.entries()){
+ if(j&&j%4===0){await click('#atlas');await click('[aria-label="前往'+['古坑','元長','四湖','口湖'][w.area]+'"]');await page.waitForSelector('.zone'+w.area);await page.waitForTimeout(240);await shot('area'+w.area)}
+ if(width===360&&j%4===2){await click('#ledger');await click('[data-stop]',2)}else await click('[aria-label="'+w.name+'"]');await page.waitForSelector('.work');
+ const {targets}=await page.evaluate(()=>p.round);
+ if([2,4,5,6,8,9,12,14].includes(j))await shot('game'+j);
+ if(w.kind==='sift')for(let i=0;i<3;i++)await click('.shake');
+ for(const [k,i] of targets.entries()){
+  if(w.kind==='pipe'){for(let z=0;z<i;z++)await click('.watergate',k)}
+  else if(w.kind==='pick')await click('.ripe:enabled');
+  else if(w.kind==='dry')await click('.wet');
+  else await click({rack:'.roeTray',dig:'.patch',sift:'.patch',pair:'.bin',order:'.plank'}[w.kind],i)
+ }
+ await page.waitForSelector('.work',{state:'detached'});assert.equal(await page.evaluate(()=>p.works),j+1);
+}
+await click('#home');await click('#exchange');await shot('market');
+for(const item of ['orange','pineapple','yam','burdock','melon','dragon','clam','milkfish']){
+ await click('[data-ex='+item+']');await page.waitForFunction(()=>!working);
+}
+await click('[data-do=close]');await click('[data-add=milkfish]');await click('[data-add=coffee]');await page.selectOption('[data-option=vessel]','高腳杯');await page.fill('#custom','雨後');await shot('twelve');await click('#serve');await page.waitForSelector('#result');await shot('private');
+await click('[data-do=close]');await click('#recipe');await click('[data-do=book]');await click('[data-do="dish:18"]');await click('[data-do="use:18"]');await click('#serve');await page.waitForSelector('#result');
+await click('[data-do=close]');await click('#recipe');await click('[data-do=book]');await click('[data-do="dish:22"]');await click('[data-do="use:22"]');await page.waitForTimeout(320);await shot('soup');await click('#serve');await page.waitForSelector('#result');await shot('soupCard');await click('[data-do=close]');await click('#recipe');await click('[data-card]');await page.waitForSelector('#result');await page.pdf({path:'card-'+width+'.pdf'});await page.reload();await click('[data-do=resume]');await page.waitForSelector('#recipe');assert.deepEqual(await page.evaluate(()=>[p.creations.length,p.book.length,p.works,Object.keys(p.inventory).length]),[3,2,16,12]);assert.deepEqual(errors,[]);console.log('PASS',width)
+}catch(e){await shot('fail');console.log('FAIL',width,errors,String(e).slice(0,490));process.exitCode=1}
+}));
+const board=await browser.newPage();
+await board.goto(url+'/?room='+fs.readFileSync('room.txt','utf8')+'&board=1');
+await board.waitForSelector('#summary h2',{timeout:5000});
+assert.match(await board.locator('#summary h2').textContent(),/入席 2 人.*開飯 2 人/);
+assert(!((await board.locator('body').innerText()).includes('雨後')));
+console.log('PASS 班級統計與匿名看板');
+}finally{host.kill();await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1})

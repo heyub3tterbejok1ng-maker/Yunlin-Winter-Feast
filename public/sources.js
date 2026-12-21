@@ -138,3 +138,8 @@ const SOURCES=[
     "url": "https://agriculture.yunlin.gov.tw/News_Content.aspx?n=693&s=207359"
   }
 ];
+
+const giftStart=SOURCES.length+1;
+const origins=['https://gukeng.yunlin.gov.tw/News_Content.aspx?n=4769&s=437764','https://gukeng.yunlin.gov.tw/cp.aspx?n=4740','https://yuanchang.yunlin.gov.tw/News_Content.aspx?n=12485&s=335014','https://zuhu.yunlin.gov.tw/cp.aspx?n=5074','https://kouhu.yunlin.gov.tw/cp.aspx?n=25814'];
+origins.forEach((url,i)=>SOURCES.push({name:['古坑柳丁節','古坑地理環境','元長農產','四湖產業','口湖村'][i],url}));
+SOURCES.push({name:'口湖鄉公所・口湖特產',url:'https://kouhu.yunlin.gov.tw/cp.aspx?n=30930'});
