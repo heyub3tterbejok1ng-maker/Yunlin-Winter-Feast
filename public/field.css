@@ -190,3 +190,13 @@ dialog button.close{color:#173d36}
 @media(max-height:520px){#valley .road{font-size:13px;min-width:58px;padding:4px;min-height:32px}}
 
 #land .spot[hidden]{display:none}
+
+#ingredients button[aria-pressed=true]{background-color:#ffdc922a;box-shadow:inset 0 -3px #efc680}
+#parts button{padding:4px 7px}
+#custom{width:0;min-width:68px}
+
+#report #summary p{margin-block:5px}
+#report{padding-block:12px}
+.sample #cup{border-radius:50%;background:#fff;box-shadow:0 0 0 3px #dcb67c,0 6px 15px #210d06aa}
+#parts{gap:4px}
+@media(max-width:500px){#parts button{padding-inline:5px;font-size:13px}}

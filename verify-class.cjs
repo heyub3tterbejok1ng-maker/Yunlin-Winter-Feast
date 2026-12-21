@@ -80,14 +80,14 @@ async function scan(page){
   assert((await api(t,{type:'job',id:0,value:STOPS[p.role].jobs[0].answer})).ok);
   await api(t,{type:'exchange',item:'orange',request:request()});
   await api(t,{type:'move',id:4});
-  const d={items:[['coffee',1],['orange',1]],main:'coffee',type:6,base:i%2?'茶':'氣泡水',tech:'攪拌',ice:1,sweet:1};
+  const d={items:i%2?[['orange',1]]:[['coffee',1],['orange',1]],main:i%2?'orange':'coffee',type:6,base:i%2?'茶':'氣泡水',tech:'攪拌',ice:1,sweet:1};
   const action={type:'serve',d,name:'匿名私房飲'+i,request:request()};
   const one=await api(t,action);
   assert.deepEqual(await api(t,action),one);assert.equal(one.p.creations.length,1);assert.equal(one.p.inventory.orange,0)
  });
  const stats=await report();
  assert.equal(stats.n,40);assert.equal(stats.finished,40);assert.deepEqual(stats.roles,[10,10,10,10]);assert.deepEqual(stats.team,[10,10,10,10]);
- assert.deepEqual(stats.votes,[14,13,13]);assert.deepEqual(stats.dishes,{'19':20});assert.equal(stats.portions[0],240);assert.equal(stats.foods[0],40);assert.equal(stats.portions[3],80);assert.equal(stats.foods[4],40);
+ assert.deepEqual(stats.votes,[14,13,13]);assert.deepEqual(stats.dishes,{'15':20,'16':20});assert.equal(stats.portions[0],240);assert.equal(stats.foods[0],40);assert.equal(stats.portions[3],80);assert.equal(stats.foods[4],40);
  assert(!JSON.stringify(stats).includes('匿名私房飲'));
  await board.waitForFunction(()=>document.querySelector('#summary').innerText.includes('開飯 40 人')&&document.querySelector('#team').innerText.includes('隱藏套餐解鎖'),null,{timeout:13000});
  assert(!(await board.locator('body').innerText()).includes('匿名私房飲'));await board.screenshot({path:path.join(temp,'board.png'),fullPage:true});
@@ -119,7 +119,7 @@ async function scan(page){
  console.log('PASS lost committed exchange response retried once');
  await second.goto(classroom);await second.tap('[data-do=resume]');
  const tabs=[player,second];
- await Promise.all(tabs.map(async page=>{await page.tap('[data-add=orange]');await page.waitForSelector('[data-main=orange]',{timeout:5000});await page.fill('#custom','末班車');assert(await page.locator('#serve').isEnabled())}));
+ await Promise.all(tabs.map(async page=>{await page.tap('[data-add=orange]');await page.waitForSelector('[data-minus=orange]',{timeout:5000});await page.fill('#custom','末班車');assert(await page.locator('#serve').isEnabled())}));
  const requests=tabs.map(page=>page.waitForResponse(r=>r.url().includes('/play?')&&r.request().postDataJSON().action.type==='serve',{timeout:15000}));
  const [responses]=await Promise.all([Promise.all(requests),Promise.all(tabs.map(page=>page.tap('#serve')))]);
  const codes=responses.map(r=>r.status()).sort();

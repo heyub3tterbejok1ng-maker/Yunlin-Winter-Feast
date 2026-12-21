@@ -4,7 +4,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {spawn}=require('node:child_process');
 const {pairFor,STOPS,DISH,act,start,taskDue,SOLUTIONS,match}=require('./public/game');
 function paths(arr){return arr.length?arr.flatMap(x=>paths(arr.filter(y=>y!==x)).map(r=>[x,...r])):[[]]}
-assert.equal(DISH.length,36);
+assert.equal(DISH.length,48);
 const {WORKS}=require('./public/game');
 const {upgrade,recipeKey,featured,GOODS,BASES,TECH}=require('./public/game');
 let serial=0;
@@ -45,11 +45,14 @@ for(let role=0;role<4;role++)for(const trigger of [1,2])for(const order of paths
   if(k<18)assert.equal(match([...d.ids].reverse(),d.method),k);
   else Object.assign(a.d,{base:d.base,tech:d.tech});
   assert.equal(featured(a.d),d.name);
-  assert.equal(act(p,a).pos,k);assert(p.book.includes(k));assert.equal(act(p,{...a,request:next()}).pos,k);assert.equal(p.creations[k].count,2);
+  const row=require('./public/game').dishFor(a.d.items);
+  if(!row){assert.throws(()=>act(p,a));continue}
+  if(row.legacy!==k)continue;
+  const pos=act(p,a).pos;assert(p.book.includes(k));assert.equal(act(p,{...a,request:next()}).pos,pos);assert.equal(p.creations[pos].count,2);
  }
- assert.equal(p.book.length,36);assert.deepEqual(p.bag,order);
+ assert.equal(p.book.length,26);assert.deepEqual(p.bag,order);
 }
-console.log('4 個角色 × 2 個委託時機 × 24 種順序，共 192 種路線通過，各驗證 36 份食譜。');
+console.log('4 個角色 × 2 個委託時機 × 24 種順序，共 192 種路線通過，各驗證 48 筆歷史配方。');
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'yunlin-'));
 for(let f of ['server.js','QR','public'])fs.cpSync(path.join(__dirname,f),path.join(tmp,f),{recursive:true});
 const port=18000+Math.floor(Math.random()*5000),base='http://127.0.0.1:'+port;
@@ -82,7 +85,7 @@ async function stop(){if(child&&child.exitCode===null)await new Promise(done=>{c
   await tryIt({type:'job',id:0,value:STOPS[p.role].jobs[0].answer});
   await tryIt({type:'move',id:4});const dish=orderDish([1,0],4);await Promise.all([tryIt(dish),tryIt(dish)]);assert.equal((await tryIt({type:'resume'})).p.inventory.coffee,1);
  }
- const r=await report();assert.equal(r.finished,4);assert.equal(r.dishes[5],4);assert.deepEqual(r.team,[1,1,1,1]);
+ const r=await report();assert.equal(r.finished,4);assert.equal(r.dishes[2],4);assert.deepEqual(r.team,[1,1,1,1]);
  const personal=seats[5].token;
  const call=async action=>{const res=await post(personal,action);assert(res.ok);return res.json()};
  await call({type:'move',id:0});
@@ -90,7 +93,8 @@ async function stop(){if(child&&child.exitCode===null)await new Promise(done=>{c
  const finish={type:'finish',request:next(),round:round.id,seq:round.targets};
  await call(finish);await call({type:'move',id:4});
  const custom=orderDish([0],3);custom.name='只有自己知道';
- custom.d.items[0][1]=2;
+ assert.equal((await post(personal,{...custom,request:next(),d:{...custom.d,items:[['coffee',2]]}})).status,400);
+ await call({...custom,request:next()});
  const results=await Promise.all([post(personal,custom),post(personal,{...custom,request:next()})]);
  assert.deepEqual(results.map(x=>x.status).sort(),[200,400]);
  const stats=await report();
@@ -139,7 +143,7 @@ for(let i=0;i<2;i++)act(farmer,{type:'exchange',item:'orange',request:next()});
 assert.throws(()=>act(farmer,{type:'exchange',item:'orange',request:next()}));
 act(farmer,{type:'move',id:4});
 for(const [type,name] of [[7,'古坑日落'],[6,'山霧橙光'],[2,undefined]]){
- const a=orderDish(type===2?[0,11]:[0,4],type);a.name='手寫作品';
+ const a=orderDish(type===2?[11]:[0,4],type);a.name='手寫作品';
  assert.equal(featured(a.d),name);
  const before=JSON.stringify(farmer);assert.equal(recipeKey(a.d),recipeKey({...a.d,items:[...a.d.items].reverse()}));assert.equal(before,JSON.stringify(farmer));
  for(const n of [-1,0,4])assert.throws(()=>act(farmer,{...a,d:{...a.d,items:[['coffee',n]]}}));
@@ -212,9 +216,10 @@ const older={...start(0),schemaVersion:3,creations:[{d:citrus}],book:[4,11]};
 upgrade(older);upgrade(older);assert.deepEqual(older.book,[4,11,18]);
 console.log('四區路網與 16 關重玩、離開、錯答、回執、精選分類及杯型驗證通過。');
 
-// Prove the 36 dishes are reachable from a fresh seat, without seeding inventory.
+// Prove the 143 dishes are reachable from a fresh seat, without seeding inventory.
 {
  const state=start(0);
+ const {UNIFIED:DISH}=require("./public/game");
  const need=GOODS.map((_,i)=>DISH.filter(row=>row.ids.includes(i)).length);
  for(const [region,nav] of paths3.districts.entries()){
   act(state,{type:'move',id:region});
@@ -232,9 +237,9 @@ console.log('四區路網與 16 關重玩、離開、錯答、回執、精選分
   if(row.base)Object.assign(a.d,{base:row.base,tech:row.tech});
   act(state,a)
  }
- assert.equal(state.creations.length,36);
- assert.deepEqual(state.book,DISH.map((d,i)=>i));
- console.log('新座位只靠工作與市集兌換即可出完 36 道精選料理。')
+ assert.equal(state.creations.length,143);
+ assert.deepEqual(state.book,DISH.map(d=>d.legacy).filter(i=>i!=null));
+ console.log('新座位只靠工作與市集兌換即可出完 143 道精選料理。')
 }
 
 {
@@ -255,4 +260,58 @@ console.log('四區路網與 16 關重玩、離開、錯答、回執、精選分
  assert.equal(state.noteMask,65535);assert.equal(state.jobs,0);
  assert.equal(state.tickets,0);assert.deepEqual(state.inventory,{});
  console.log('16 題跨區限制、答錯、重答與進度獨立通過。')
+}
+
+{
+ const {illustrated:menu,filterMenu,LABEL,TYPES}=require('./public/game');
+ const files='04 28 06 27 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 29 30 31 32 33 34 35 36 37 38 39 40 41'.split(' ');
+ assert.equal(menu.length,36);
+ assert.equal(new Set(DISH.map(x=>x.name)).size,48);
+ assert.equal(new Set(menu.map(x=>x.menuId)).size,36);
+ assert.deepEqual([0,1,2,3,4].map(s=>menu.filter(m=>m.section===s).length),[8,6,9,5,8]);
+ const before={...start(1),book:Array.from({length:18},(_,i)=>i)};
+ upgrade(before);
+ for(const [j,m] of menu.entries()){
+  const row=DISH[m.index];
+  assert.equal(m.number,j+1);assert.equal(m.image,'food/'+files[j]+'.webp');
+  assert.equal(m.menuId,'yl-menu-'+String(j+1).padStart(2,'0'));
+  assert.equal(row.menuId,m.menuId);assert.equal(m.name,row.name);
+  assert.equal(m.alcoholic,j>=28&&j<32);assert.equal(m.playable,j<23);
+  assert.deepEqual(row.ids.map(i=>LABEL[i]).sort(),[...m.ingredients].sort());
+  assert.equal(m.method,row.method===7?'調酒':TYPES[row.method]);
+  if(j<18)assert.equal(before.book[j],m.index);
+  for(const ids of [row.ids,[...row.ids].reverse()]){
+   if(m.playable)assert.equal(match(ids,row.method),m.index);
+   const {d}=orderDish(ids,row.method);
+   assert.equal(featured({...d,base:row.base||d.base,tech:row.tech||d.tech}),m.name)
+  }
+ }
+ assert.equal(new Set(menu.filter(m=>m.playable).map(m=>DISH[m.index].ids.join())).size,15);
+ const numbers=(tag,...items)=>filterMenu(tag,items,true).map(m=>m.number);
+ assert.deepEqual(numbers('地圖','咖啡','花生'),[5,6,13]);
+ assert.deepEqual(numbers('全部','咖啡','花生'),[5,6,13,32]);
+ assert.deepEqual(numbers('全部','柳丁','咖啡'),[29,33]);
+ assert.deepEqual(numbers('飲品'),[5,8,29,30,31,32,33,34,35,36]);
+ console.log('36 drawings, 23 map dishes, 15 combinations, 10 drinks and legacy indexes passed')
+}
+
+{
+ const {UNIFIED,compose,dishFor,discoveries}=require('./public/game');
+ const seat=upgrade(start(2));seat.at=4;
+ for(const item of GOODS)seat.inventory[item]=200;
+ assert.equal(UNIFIED.length,143);
+ assert.equal(new Set(UNIFIED.map(r=>r.image)).size,143);
+ for(const row of UNIFIED){
+  const d=compose(row);d.items.reverse();
+  assert.equal(dishFor(d.items),row);
+  const a={type:'serve',request:next(),name:' ',d};
+  const before={...seat.inventory};
+  const result=act(seat,a);assert(result.first);act(seat,a);
+  assert.equal(seat.creations[result.pos].name,row.name);
+  for(const k of GOODS)assert.equal(seat.inventory[k],before[k]-Number(row.ingredients.includes(require('./public/game').LABEL[GOODS.indexOf(k)])))
+ }
+ assert.equal(discoveries(JSON.parse(JSON.stringify(seat))).size,143);
+ for(const ids of [[9,10],[2,2],[4,5],[]])assert.throws(()=>act(seat,orderDish(ids,0)));
+ const a=orderDish([2],0);a.d.items[0][1]=2;assert.throws(()=>act(seat,a));
+ console.log('143 組配方、重送、預設名稱、庫存與互斥通過')
 }

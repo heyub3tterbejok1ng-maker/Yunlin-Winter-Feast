@@ -52,8 +52,8 @@ const entry=pathToFileURL(path.resolve(__dirname,'public/index.html')).href;
  await page.waitForSelector('.work',{state:'detached'});
  assert.deepEqual(await page.evaluate(()=>[p.inventory.coffee,p.inventory.orange,p.tickets]),[4,2,1]);
  await click('#home');await page.waitForSelector('#cup');
- await drag(...await center('[data-add=coffee]'),...await center('#cup'));await page.waitForSelector('[data-main=coffee]');
- await click('[data-add=orange]');await page.waitForSelector('[data-main=orange]');await page.selectOption('[data-option=type]',{index:7});
+ await drag(...await center('[data-add=coffee]'),...await center('#cup'));await page.waitForSelector('[data-add=coffee][aria-pressed=true]');
+ await click('[data-add=orange]');await page.waitForSelector('[data-add=orange][aria-pressed=true]');await page.selectOption('[data-option=type]',{index:7});
  const [x,y]=await center('#cup');await drag(x,y,x+65,y);
  assert.match(await page.locator('#advice').innerText(),/沒有扣料/);
  assert.deepEqual(await page.evaluate(()=>[p.inventory.coffee,p.inventory.orange,p.creations.length]),[4,2,0]);
@@ -69,7 +69,7 @@ const entry=pathToFileURL(path.resolve(__dirname,'public/index.html')).href;
  console.log('PASS free movement, gestures, trial, two drinks, outfit');
  await page.emulateMedia({reducedMotion:'reduce'});
  for(let n=0;n<5;n++){
-  await click('[data-road="1"]');await page.waitForSelector('.zone1');assert.equal(await page.locator('#actor .leopard').count(),1);
+  await click('[data-road="1"]');await page.waitForSelector('.zone1');assert.equal(await page.locator('#actor .leopard').count(),2);
   await click('[aria-label="前往古坑"]');await page.waitForSelector('.zone0');await pause(120);assert.deepEqual(await page.evaluate(()=>frameList()),['tick'])
  }
  await click('#home');await pause(150);assert.deepEqual(await page.evaluate(()=>frameList()),[]);

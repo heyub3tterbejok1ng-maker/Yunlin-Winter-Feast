@@ -92,13 +92,13 @@ const BASES=['白飯 糙米','麵線 米粉','餅皮 吐司','清湯 高湯','�
 const TECH=['快炒 拌飯','乾拌 湯麵','烘烤 冷拌','慢燉 煮湯','蒸 烤','攪拌 搖盪','攪拌 搖盪','搖盪 攪拌'].map(x=>x.split(' '));
 function upgrade(p){
  if(p.schemaVersion===3){
-  if(!p.catalog36){
+  if(!p.menu48){
    for(const c of p.creations){const n=DISH.findIndex(v=>v.name===featured(c.d));if(n>=18&&!p.book.includes(n))p.book.push(n)}
-   p.catalog36=true
+   p.catalog36=p.menu48=true
   }
   return p
  }
- Object.assign(p,{schemaVersion:3,catalog36:true,visitedOrder:[...p.bag],inventory:{},everFound:{},stageStats:{},bonusMisses:0,tickets:0,works:0,creations:[],appearance:null,serial:0,receipts:{}});
+ Object.assign(p,{schemaVersion:3,catalog36:true,menu48:true,visitedOrder:[...p.bag],inventory:{},everFound:{},stageStats:{},bonusMisses:0,tickets:0,works:0,creations:[],appearance:null,serial:0,receipts:{}});
  for(const i of p.bag)p.inventory[GOODS[i]]=p.everFound[GOODS[i]]=2;
  return p;
 }
@@ -166,10 +166,14 @@ function applyAction(p,a,rng){
  }
  if(a.type==='serve'){
   check(p.at===4&&a.request&&typeof a.name==='string'&&a.name.length<=24);
-  const key=recipeKey(a.d),d=a.d;
+  const row=dishFor(a.d.items);check(!!row);
+  const d=compose(row);
+  if(d.type>=5)for(const k of ['sweet','ice','vessel'])d[k]=a.d[k]??d[k];
+  const key=recipeKey(d);
   check(d.items.every(([k,n])=>p.inventory[k]>=n));
-  const name=a.name.trim().replace(/[<>&"'\x00-\x1f]/g,'').slice(0,24);
-  const title=featured(d),idx=DISH.findIndex(x=>x.name===title);
+  const name=a.name.trim().replace(/[<>&"'\x00-\x1f]/g,'').trim()||row.name;
+  const first=!discoveries(p).has(row.id);
+  const idx=row.legacy??-1;
   if(idx>=0&&!p.book.includes(idx))p.book.push(idx);
   for(const [k,n] of d.items)p.inventory[k]-=n;
   let pos=p.creations.findIndex(c=>c.key===key);
@@ -177,7 +181,7 @@ function applyAction(p,a,rng){
   const {items,main,type,base,tech}=d;
   const sweet=type>=5?d.sweet:1,ice=type>=5?d.ice:1;
   p.creations[pos]={key,d:{items,main,type,base,tech,sweet,ice,vessel:type>=5?(d.vessel??'直杯'):'直杯'},name,count:(p.creations[pos]?.count||0)+1,look:p.appearance};
-  return {ok:true,pos};
+  return {ok:true,pos,first};
  }
  return legacy(p,a);
 }
@@ -263,3 +267,67 @@ const FIELD_NOTES=[
  ["7","冬宴要擺一盤烏魚子。哪一組配角同時出現在期中報告和農業部的餐桌建議？","薑片和梨子|蘿蔔和芭樂|蒜苗和蘋果片",2,"報告還提到白蘿蔔與水梨。蒜苗和蘋果片是兩份資料都提到的搭配，實際上桌可以各選所愛。",[10]]
 ].map(([page,title,choices,answer,why,refs])=>({page,title,options:choices.split('|'),answer,why,refs}));
 if(typeof module!=='undefined')module.exports.FIELD_NOTES=FIELD_NOTES;
+
+// PDF number -> persistent DISH index. Never reindex existing seats.
+const menuIndex=[null,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,36,37,38,39,40,21,22,23,41,42,18,43,44,45,19,20,46,47];
+const menuItems=typeof module==='undefined'?menuData:require('./menu.json');
+const sections=['飯食與湯品','麵食','開席小點','甜點與冰咖啡','無酒精特調與調酒'];
+const illustration=new Map();
+for(const item of menuItems){
+ const n=item.number,index=menuIndex[n],method=item.alcoholic?7:TYPES.indexOf(item.method);
+ const ids=item.ingredients.map(x=>LABEL.indexOf(x)).sort((a,b)=>a-b);
+ const section=n>=29?4:[0,1,2,0,3,3][method];
+ const base=({30:'蘭姆酒',31:'琴酒',32:'蘭姆酒',35:'氣泡水',36:'牛奶'})[n]||BASES[method][0];
+ const row=DISH[index]??={name:item.name,ids,method,base,tech:TECH[method][0],hint:item.description};
+ if(row.name!==item.name||row.method!==method||row.ids.join()!==ids.join())throw Error('菜單不符 '+n);
+ row.menuId=item.menuId;row.recipe=item.recipe;
+ illustration.set(row.menuId,{...item,index,section});
+}
+const illustrated=[...illustration.values()].sort((a,b)=>a.number-b.number);
+function filterMenu(group,selected,exact){
+ return illustrated.filter(m=>{
+  if(group==='地圖'?!m.playable:group==='飲品'?DISH[m.index].method<5:group!=='全部'&&m.group!==group)return false;
+  return !selected.length||((!exact||m.ingredients.length===selected.length)&&selected.every(x=>m.ingredients.includes(x)))
+ })
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{illustrated,filterMenu,LABEL});
+
+const singleDrink=k=>['pineapple','dragon'].includes(k)?7:k==='coffee'?5:6;
+const secretKey=d=>d.items.length===1?Math.min(5,d.type)*12+GOODS.indexOf(d.main):null;
+function discoveries(p){
+ const found=new Map();
+ for(const i of p.book){
+  const row=bySet.get(DISH[i]?.ids.join());
+  if(row)found.set(row.id,-1)
+ }
+ p.creations.forEach((c,i)=>{const row=dishFor(c.d.items);if(row)found.set(row.id,i)});
+ return found
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{singleDrink,secretKey,discoveries});
+
+ // First 15 masks are the four staples alone. Each following block adds one local harvest.
+const menuSlots=[[7,null,null],[6,null,null],[4,null,null],[10,null,null],[36,null,null],[0,null,null],[38,null,null],[3,null,null],[37,null,null],[2,null,null],[39,null,null],[1,null,null],[40,null,null],[11,null,null],[17,null,null],[null,6,"s64"],[19,null,null],[null,4,"u0"],[null,4,"u1"],[null,0,"u2"],[null,1,"u3"],[null,2,"u4"],[null,0,"u5"],[null,3,"u6"],[null,1,"u7"],[null,2,"u8"],[null,0,"u9"],[null,1,"u10"],[null,0,"u11"],[null,1,"u12"],[null,2,"u13"],[43,null,null],[24,null,null],[null,4,"u14"],[null,4,"u15"],[null,0,"u16"],[null,3,"u17"],[null,1,"u18"],[null,2,"u19"],[32,null,null],[null,1,"u20"],[null,0,"u21"],[null,1,"u22"],[null,2,"u23"],[null,3,"u24"],[null,0,"u25"],[null,1,"u26"],[null,2,"s30"],[28,null,null],[21,null,null],[null,4,"u27"],[null,2,"u28"],[null,0,"u29"],[null,1,"u30"],[null,0,"u31"],[null,1,"u32"],[null,2,"u33"],[null,3,"u34"],[null,0,"u35"],[31,null,null],[null,2,"u36"],[null,0,"u37"],[null,1,"u38"],[null,3,"s43"],[null,4,"u39"],[29,null,null],[null,2,"u40"],[null,0,"u41"],[null,1,"u42"],[null,2,"u43"],[null,3,"u44"],[null,0,"u45"],[null,1,"u46"],[null,2,"u47"],[null,0,"u48"],[null,1,"u49"],[null,2,"u50"],[null,0,"u51"],[null,3,"u52"],[null,6,"s68"],[null,4,"u53"],[null,4,"u54"],[null,5,"u55"],[null,3,"u56"],[null,0,"u57"],[null,1,"u58"],[null,2,"u59"],[null,0,"u60"],[null,1,"u61"],[null,2,"u62"],[null,0,"u63"],[null,3,"u64"],[null,1,"u65"],[null,2,"u66"],[null,0,"u67"],[44,null,null],[null,5,"u68"],[33,null,null],[null,4,"u69"],[null,2,"u70"],[null,0,"u71"],[null,1,"u72"],[null,2,"u73"],[null,0,"u74"],[null,3,"u75"],[null,1,"u76"],[null,2,"u77"],[null,0,"u78"],[null,1,"u79"],[null,0,"u80"],[null,1,"u81"],[null,3,"s46"],[null,2,"u82"],[null,0,"u83"],[null,1,"u84"],[null,2,"u85"],[null,0,"u86"],[null,3,"u87"],[null,1,"u88"],[null,2,"u89"],[null,0,"u90"],[null,1,"u91"],[null,0,"u92"],[null,1,"u93"],[null,2,"u94"],[null,3,"u95"],[null,0,"u96"],[null,0,"s11"],[null,2,"u97"],[null,0,"u98"],[null,3,"u99"],[23,null,null],[null,2,"u100"],[null,0,"u101"],[null,1,"u102"],[null,0,"u103"],[null,1,"u104"],[null,2,"u105"],[null,3,"u106"],[null,0,"u107"],[null,1,"u108"],[null,2,"u109"],[null,0,"u110"]];
+const UNIFIED=menuSlots.map(([legacy,kind,file],id)=>{
+ const mask=(id+1)%16,extra=Math.floor((id+1)/16);
+ const ids=[0,1,2,3].filter(i=>mask&(1<<i));
+ if(extra)ids.push(extra+3);
+ const row=DISH[legacy],method=row?.method??kind;
+ const original=illustration.get(row?.menuId);
+ const ingredients=ids.map(i=>LABEL[i]);
+ const flavor=['咖香','花生','蒜酥','烏魚子','橙香','金鑽鳳梨','蜜薯','牛蒡','西瓜','紅龍果','文蛤','虱目魚'];
+ const suffix=['炒飯','拌麵','酥卷','清湯','布丁','冰拿鐵','氣泡飲'];
+ const name=row?.name||ids.map(i=>flavor[i]).join('')+suffix[method];
+ const base=row?.base||BASES[method][method===4?1:0],tech=row?.tech||TECH[method][0];
+ const recipe=row?.recipe||ingredients.join('、')+'各一份。'+['備料切丁，炒香後加入白飯翻炒至粒粒分明。','麵線燙熟瀝乾，拌入備好的配料與醬汁。','切碎拌勻，捲入薄餅皮，烤至兩面金黃。','加入清湯，小火慢燉至熟透。','拌入鮮奶蛋液，過篩後隔水蒸至凝固。','將配料與鮮奶打勻，加冰後淋入咖啡。','榨汁過濾，加冰後注入氣泡水。'][method];
+ return {id,legacy,ids,name,ingredients,method,base,tech,recipe,image:original?.image||'food/'+(file||'s'+(legacy+48))+'.webp'}
+});
+const bySet=new Map(UNIFIED.map(r=>[r.ids.join(),r]));
+function dishFor(items){
+ if(!items.every(v=>Array.isArray(v)&&v.length===2&&v[1]===1))return;
+ return bySet.get(items.map(([k])=>GOODS.indexOf(k)).sort((a,b)=>a-b).join())
+}
+function compose(row){
+ const items=row.ids.map(i=>[GOODS[i],1]);
+ return {items,main:items[0][0],type:row.method,base:row.base,tech:row.tech,sweet:1,ice:1,vessel:'直杯'}
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{UNIFIED,dishFor,compose});

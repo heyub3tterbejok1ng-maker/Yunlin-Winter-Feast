@@ -21,7 +21,7 @@ function modal(title,body,eyebrow='雲林冬宴',photo=-1){
 async function api(action){
  if(solo){
   if(action.type==='join')p=upgrade(start(Math.floor(Math.random()*4)));
-  else if(action.type==='resume'){p=JSON.parse(read());if(!p.catalog36){const key=id+(p.schemaVersion?'-v3':'-v2');if(!localStorage.getItem(key))localStorage.setItem(key,read());upgrade(p)}}
+  else if(action.type==='resume'){p=JSON.parse(read());if(!p.menu48){const key=id+(p.schemaVersion?'-v3':'-v2');if(!localStorage.getItem(key))localStorage.setItem(key,read());upgrade(p)}}
   let info=['join','resume'].includes(action.type)?{}:act(p,action);
   write(JSON.stringify(p));return info;
  }
@@ -60,7 +60,7 @@ function welcome(){stopField();
  '<small>'+(solo?'個人試玩　・　進度保存在此瀏覽器':'班級入席　・　進度與投票由主機保存')+'</small>')+'</div></div>';
 }
 const has=i=>p.visitedOrder.includes(i);
-const heroHelp=()=>modal('冬至前的任務','<p>點小路或用方向鍵走動，點發亮的物件工作。每鄉四個任務都能重玩。點木牌跟著路走，或走到路盡頭就會換區。村務可收信、接委託及投票。到現場完成事件，就能拿走一種食材。</p><p>走完前兩站，灶腳會根據這兩地寄一封信，答對就能看聯名配方。每拿到一樣都可以回灶腳。試味免費，正式出餐扣庫存，換做法會有新發現。圖鑑中的問號提供線索。</p><p>收集途中會收到兩封職業委託。每完成一封，圖鑑就多透露一點配方。四個職業各有人完成委託，班級看板會公布隱藏套餐。</p><p>簡報第 12 頁參加預算投票。單人版只記錄自己的選擇。</p>'+btn('繼續探索','close','primary')+(solo?btn('重置個人試玩','reset','link'):'')+'<small>原創遊戲插畫，沒有依行政區比例繪製。任務為課堂情境，非技術操作指引。</small>','玩法說明');
+const heroHelp=()=>modal('冬至前的任務','<p>點小路或用方向鍵走動，點發亮的物件工作。每鄉四個任務都能重玩。點木牌跟著路走，或走到路盡頭就會換區。村務可收信、接委託及投票。到現場完成事件，就能拿走一種食材。</p><p>走完前兩站，灶腳會根據這兩地寄一封信，答對就能看聯名配方。每拿到一樣都可以回灶腳。四大產物可混搭，其他產物限一種，每樣一份。試味免費，正式出餐才扣料。圖鑑可按食材篩選，選好後帶到灶腳。</p><p>收集途中會收到兩封職業委託。四個職業各有人完成委託，班級看板會公布隱藏套餐。</p><p>簡報第 12 頁參加預算投票。單人版只記錄自己的選擇。</p>'+btn('繼續探索','close','primary')+(solo?btn('重置個人試玩','reset','link'):'')+'<small>原創遊戲插畫，沒有依行政區比例繪製。任務為課堂情境，非技術操作指引。</small>','玩法說明');
 function village(){
  modal('村務與來信','<p>'+goal()+'</p><div class="options">'+
  btn(taskDue(p)?'新委託！':'工作簿　'+p.jobs+'/2','jobs')+
@@ -73,7 +73,7 @@ function goal(){
  if(!p.bag.length)return '點路牌換區，到農家幫忙。想先試主菜，可以從元長開始。';
  if(pairFor(p)&&!p.pair)return '看看灶腳來信，兩個地方的故事能換一份聯名配方。';
  if(!p.book.length&&!p.creations.length)return '已收進'+p.bag.map(k=>STOPS[k].food).join('、')+'。可以回灶腳試做，也可以繼續探索。';
- return p.book.length===DISH.length?'圖鑑全開！選一張你喜歡的食譜帶回家。':p.bag.length<4?'還缺'+STOPS.filter((_,i)=>!has(i)).map(s=>s.food).join('、')+'，沿著路牌繼續找。':'四味到齊！試試不放咖啡，選「熱飯」做出三鄉金香炒飯。';
+ return discoveries(p).size===UNIFIED.length?'圖鑑全開！選一張你喜歡的食譜帶回家。':p.bag.length<4?'還缺'+STOPS.filter((_,i)=>!has(i)).map(s=>s.food).join('、')+'，沿著路牌繼續找。':'四味到齊！試試不放咖啡，搭配其他三味做出三鄉金香炒飯。';
 }
 function go(i){
  dialog.close();
@@ -83,7 +83,7 @@ function go(i){
 function crossing(retry=''){
  const [q,k]=pairFor(p),title=p.bag.slice(0,2).map(i=>PLACE[i]).join(' × ');
  if(p.pair){
-  const d=DISH[k];
+  const d=bySet.get(DISH[k].ids.join());
   return modal('灶腳送來了配方', '<p>'+q.why+'</p><div class="callout"><b>'+d.name+'</b><br>'+d.ids.map(n=>STOPS[n].food).join('＋')+'　／　'+METHODS[d.method]+'</div><p>在灶腳完成這道菜，就能把它收進圖鑑。</p>'+sources(q.sources)+btn('回灶腳試做','go:4','primary')+btn('繼續找食材','close','link'),title+'　／　聯名食譜');
  }
  modal(title,'<p>'+q.title+'</p>'+(retry?'<div class="callout">'+retry+'</div>':'')+'<div class="options">'+q.options.map((v,k)=>btn(v,'pairAns:'+k)).join('')+'</div>'+sources(q.sources),'灶腳來信　／　你走過的前兩站');
@@ -98,12 +98,8 @@ async function job(i,k){
  let d=await api({type:'job',id:i,value:k});if(!d.ok)return jobs('再想一想。'+d.msg);
  modal('第 '+p.jobs+' 枚印記','<p>'+d.msg+'</p><div class="callout">圖鑑新線索　'+(p.jobs===1?'現在能看到每道菜的做法類別。':'現在能查到每道菜需要哪些食材。')+'</div>'+btn('繼續探索','close','primary')+btn('查看圖鑑','book','link'),'委託完成');
 }
-function gallery(){
- modal('風土料理圖鑑','<p class="muted">點問號看提示。完成職業委託，會多看見做法與食材。</p><div class="shelf">'+DISH.map((d,i)=>{
- const found=p.book.includes(i);
- return btn((found?dishIcon(d):'<span class="mystery">?</span>')+'<span>'+(found?d.name:'第 '+(i+1)+' 道')+'</span>','dish:'+i,found?'found':'')}).join('')+'</div>'+btn('回灶腳試菜','go:4','primary'),'已收藏 '+p.book.length+' / '+DISH.length);
-}
-function dishIcon(d){return d.img!=null?art(d.img):'<span class="mix">'+d.ids.map(i=>produce(i)).join('')+'</span>'}
+function gallery(){openMenu()}
+function dishIcon(d){return fixedArt(d)?plate(d):d.img!=null?art(d.img):'<span class="mix">'+d.ids.map(i=>produce(i)).join('')+'</span>'}
 function dish(i){
  const d=DISH[i],ok=p.book.includes(i);
  const missing=d.ids.find(n=>!p.inventory[GOODS[n]]);
@@ -112,10 +108,10 @@ function dish(i){
  const instructions='<div class="callout">'+names+'<br>'+TYPES[d.method]+' ・ '+base+' ・ '+tech+'</div>';
  const story=d.ids.map(n=>'<p>'+PLACE[REGION(n)]+'・'+LABEL[n]+'　'+STOPS[REGION(n)].story+'</p>'+links(n)).join('');
  let html=ok?'<div class="dishPic">'+dishIcon(d)+'</div>'+instructions+'<p>'+d.recipe+'</p><small>虛擬料理，未經試煮。</small>'+story+btn('列印或另存 PDF','print','link'):
-  '<p>'+d.hint+'</p><details '+(p.jobs===2?'open':'')+'><summary>查看解鎖條件</summary>'+instructions+'按此組合正式出餐。份數與主味可自行調整。'+story+'</details>';
+  '<p>'+d.hint+'</p><details '+(p.jobs===2?'open':'')+'><summary>查看解鎖條件</summary>'+instructions+'按此組合正式出餐。每種扣一份，請用下方按鈕套用配方。'+story+'</details>';
  if(missing!==undefined){const z=REGION(missing);html+=btn('缺'+LABEL[missing]+'・去'+PLACE[z],'go:'+z,'accent');if(missing>=4)html+=btn('市集兌換','market')}
  else html+=btn('帶配方到灶腳','use:'+i,'primary');
- modal(ok?d.name:'第 '+(i+1)+' 道的線索',html+btn('回料理圖鑑','book','link'),ok?'我的收藏':'尚未解鎖');
+ modal(ok?d.name:'收藏 '+(i+1)+' 的線索',html+btn('回料理圖鑑','book','link'),ok?'我的收藏':'尚未解鎖');
 }
 function poll(){
  modal('全班只有一筆預算',p.vote===null?'<p>從'+STOPS[p.role].role+'的角度，你想先支持哪件事？每個座位一票，送出後不能修改。</p><div class="options">'+VOTES.map((s,i)=>btn(s,'confirm:'+i)).join('')+'</div>':'<p>你選了「'+VOTES[p.vote]+'」。想想這能幫到誰，又有哪些難題還在？</p>'+btn('繼續探索','close','primary'),'簡報第 12 頁　／　'+(solo?'模擬投票':'班級投票'));
@@ -133,8 +129,8 @@ async function board(){
    '<p class="wrap"><a href="'+query+'" target="_blank" rel="noopener">'+location.origin+'/'+query+'</a></p><div id="team"></div></section><section id="summary"></section></div>'
  }
  root.querySelector('#liveStatus').textContent='每 4 秒更新';
- root.querySelector('#team').innerHTML='<b>共同圖鑑　'+Object.keys(r.dishes).length+' / '+DISH.length+'</b><div class="callout">'+(missed.length?'還需要'+missed.join('、')+'各一枚印記。':'隱藏套餐解鎖！四樣食材全選，再點熱飯，讓山裡的咖啡陪海邊的炒飯上桌。')+'</div><p>'+STOPS.map((s,i)=>s.role+' '+r.roles[i]).join('　')+'</p>';
- root.querySelector('#summary').innerHTML='<h2>入席 '+r.n+' 人　開飯 '+r.finished+' 人</h2><h3>地方預算　'+tally+' 票</h3>'+VOTES.map((s,i)=>bar(s,r.votes[i],tally)).join('')+'<h3 class="inset">食材籃</h3><div class="foodTally">'+LABEL.map((food,i)=>'<div>'+bar(food+' · '+r.portions[i]+' 份 ',r.foods[i]+' 人',r.n)+'</div>').join('')+'</div><h3 class="inset">人氣料理</h3>'+ (Object.entries(r.dishes).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>'<p>'+DISH[k].name+'　'+v+' 人解鎖</p>').join('')||'等候第一道上桌。');
+ root.querySelector('#team').innerHTML='<b>共同圖鑑　'+Object.keys(r.dishes).length+' / '+UNIFIED.length+'</b><div class="callout">'+(missed.length?'還需要'+missed.join('、')+'各一枚印記。':'隱藏套餐解鎖！備齊四味，一起放入灶腳，讓山裡的咖啡陪海邊的炒飯上桌。')+'</div><p>'+STOPS.map((s,i)=>s.role+' '+r.roles[i]).join('　')+'</p>';
+ root.querySelector('#summary').innerHTML='<h2>入席 '+r.n+' 人　開飯 '+r.finished+' 人</h2><h3>地方預算　'+tally+' 票</h3>'+VOTES.map((s,i)=>bar(s,r.votes[i],tally)).join('')+'<h3 class="inset">食材籃</h3><div class="foodTally">'+LABEL.map((food,i)=>'<div>'+bar(food+' · '+r.portions[i]+' 份 ',r.foods[i]+' 人',r.n)+'</div>').join('')+'</div><h3 class="inset">人氣料理</h3>'+ (Object.entries(r.dishes).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>'<p>'+UNIFIED[k].name+'　'+v+' 人解鎖</p>').join('')||'等候第一道上桌。');
  }catch{const status=root.querySelector('#liveStatus');if(status)status.textContent='連線中斷，暫示上次統計';notify('看板尚未連線，請核對房間。稍後自動再試。')}
  setTimeout(board,4000);
 }
@@ -163,6 +159,7 @@ document.addEventListener('click',async e=>{
   if(dialog.open)notePage(a,result);
   break
  }
+ case 'menu':openMenu();break;
  case 'jobs':jobs();break;
  case 'job':await job(a,b);break;
  case 'book':gallery();break;
@@ -175,7 +172,7 @@ document.addEventListener('click',async e=>{
  case 'vote':poll();break;
  case 'confirm':modal('確定支持「'+VOTES[a]+'」？',btn('確定投票','cast:'+a,'primary')+btn('我再想想','vote','link'));break;
  case 'cast':await api({type:'vote',value:a});poll();break;
- case 'print':window.print();break;
+ case 'print':await dialog.querySelector('#result')?.ready;window.print();break;
  }
  }catch(err){notify(err instanceof TypeError?'操作未成功，請確認連線並重新整理。':err.message)}
  finally{busy=false}

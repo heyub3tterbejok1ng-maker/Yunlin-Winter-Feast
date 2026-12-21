@@ -131,6 +131,7 @@ function market(refresh){
 // Draw a serving in layers. The local atlas is shared with the pantry (including file:// builds).
 let pantryAtlas;
 function paintMeal(c,d){
+ const version=c.version;
  const ctx=c.getContext('2d');
  if(!pantryAtlas){
   const el=document.createElement('i');el.className='produce';document.body.append(el);
@@ -138,7 +139,7 @@ function paintMeal(c,d){
   pantryAtlas=new Image();pantryAtlas.src=url
  }
  if(!pantryAtlas.complete){
-  pantryAtlas.addEventListener('load',()=>{if(c.isConnected&&d.type<5)paintMeal(c,d)},{once:true})
+  pantryAtlas.addEventListener('load',()=>{if(c.isConnected&&c.version===version)paintMeal(c,d)},{once:true})
  }
  function oval(x,y,a,b,color){
   ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,Math.PI*2);ctx.fill()

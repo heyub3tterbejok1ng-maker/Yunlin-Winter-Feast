@@ -271,7 +271,7 @@ const textures='醇厚 酥脆 細碎 紮實 多汁 纖細 綿密 爽脆 清潤 �
 function title(d){
  const side=d.items.filter(([k])=>k!==d.main).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
  const name=label(d.main)+(side?'佐'+label(side[0]):'');
- return featured(d)||name+'・'+(d.type<5?d.tech+d.base:d.base+['飲','特調','調酒'][d.type-5])
+ return canonicalArt(d)?.name||featured(d)||name+'・'+(d.type<5?d.tech+d.base:d.base+['飲','特調','調酒'][d.type-5])
 }
 function notes(d){
  const scores=[0,0,0,0,0];
@@ -285,19 +285,42 @@ function notes(d){
  return label(d.main)+'的'+taste[idx(d.main)]+'先到，'+leading[0][1]+'最明顯，'+mouth+'收尾。'+(d.type>=5?['無糖','微糖','全糖'][d.sweet]+'・'+['去冰','少冰','正常冰'][d.ice]+'・'+(d.vessel||'直杯'):'')
 }
 function paint(c,d){
+ const token=c.version=(c.version||0)+1;
+ const fixed=creationArt(d);
  c.width=400;c.height=340;const g=c.getContext('2d');
+ if(fixed){
+  const img=new Image();c.dataset.menu=fixed.menuId||fixed.image;c.setAttribute('aria-label',title(d));
+  const render=()=>{
+   if(c.version!==token)return;
+   const scale=Math.min(400/img.width,340/img.height);
+   g.drawImage(img,(400-img.width*scale)/2,(340-img.height*scale)/2,img.width*scale,img.height*scale)
+  };
+  img.src=window.localPlates?.[fixed.image]||foodURL(fixed.image);c.ready=img.decode().then(render);return
+ }
+ c.ready=null;delete c.dataset.menu;c.removeAttribute('aria-label');
  const oval=(x,y,w,h,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill()};
  if(d.type<5){paintMeal(c,d);return}
  const drink=d.type>=5,stem=drink&&d.vessel==='高腳杯',short=drink&&d.vessel==='矮杯',w=drink?(stem?102:short?96:75):154,y=drink?96:193;
+ oval(207,stem?316:308,119,12,'#170a0666');
  if(stem){oval(200,308,76,13,'#fbf6dae6');g.fillStyle='#dcf4efce';g.fillRect(191,175,18,136);g.scale(1,.7)}
  if(short){g.translate(0,75);g.scale(1,.75)}
- oval(207,308,119,19,'#170a0666');
+
  g.beginPath();g.moveTo(200-w,y);g.lineTo(142,288);g.quadraticCurveTo(200,326,258,288);g.lineTo(200+w,y);g.closePath();
  const grad=g.createLinearGradient(200-w,0,200+w,0);
  ['#507787','#ecebd3','#fbf8cc','#47737b'].forEach((v,i)=>grad.addColorStop(i/3,v));g.fillStyle=grad;g.fill();g.save();g.clip();
  const parts=[...d.items].sort(([a],[b])=>Number(a===d.main)-Number(b===d.main)||a.localeCompare(b)),total=parts.reduce((s,v)=>s+v[1],0);
- let h=287;
- for(const [k,n] of parts){g.fillStyle=colors[idx(k)];const size=(287-y)*n/total;g.fillRect(0,h-size,400,size+1);h-=size}
+ if(total){
+  const liquid=g.createLinearGradient(0,y,0,308);
+  const rgb=k=>colors[idx(k)].slice(1).match(/../g).map(x=>parseInt(x,16));
+  const avg=[0,1,2].map(j=>parts.reduce((v,[k,n])=>v+rgb(k)[j]*n,0)/total);
+  const main=rgb(d.main);
+  for(let i=0;i<=5;i++){
+   const t=i/5;
+   const channels=avg.map((v,j)=>Math.round((v*(.32+.68*t)+main[j]*.68*(1-t))*(.68+.15*t)+[255,242,201][j]*.32*(1-t)));
+   liquid.addColorStop(t,'rgb('+channels.join(',')+')')
+  }
+  g.fillStyle=liquid;g.fillRect(0,y,400,220)
+ }
  const shade=g.createLinearGradient(130,0,270,0);
  for(const [v,c] of [[0,'#31150dc9'],[.1,'#ffffdf55'],[.18,'#27151233'],[.5,'#fff4a51c'],[.84,'#41200850'],[.91,'#ffffe366'],[1,'#34180789']])shade.addColorStop(v,c);
  g.fillStyle=shade;g.fillRect(0,0,400,340);
@@ -315,16 +338,17 @@ function paint(c,d){
   if(d.base==='氣泡水')for(let j=0;j<16;j++)oval(175+Math.sin(j*8)*32,130+j*9,3,3,'#fff9decc')
  }
 }
-function card(pos){
+function card(pos,first=false){
  const {d,name,count,look}=p.creations[pos];
- modal(name||title(d),'<div class="signed">'+avatar(p.role,look)+'<canvas id="result"></canvas></div><b>'+title(d)+' ・ '+TYPES[d.type]+' ・ '+d.tech+' '+d.base+'</b><p>'+notes(d)+'</p>'+d.items.map(([k,n])=>PLACE[REGION(idx(k))]+' '+label(k)+' × '+n+links(idx(k))).join('')+'<p>'+[...new Set(d.items.map(([k])=>['古坑山間的曬豆棚','元長雨前的院埕','四湖迎風的蒜畦','口湖夕照的堤岸'][REGION(idx(k))]))].join('、')+'，都成了這一桌的記憶。</p><p>虛擬作品，未經試煮。'+STOPS[p.role].role+' 製作 ・ 出餐 '+count+' 次</p>'+btn('列印 / PDF','print')+' <button id="copy">複製再做</button>',featured(d)?'精選收藏 ・ '+featured(d):'私房實驗料理');
- paint($('#result'),d);$('#copy').onclick=async()=>{dialog.close();if(p.at!==4)await api({type:'move',id:4});studio(structuredClone(d))}
+ modal(name||title(d),(first?'<p class="callout">新成就　'+title(d)+' ・ '+discoveries(p).size+' / 143</p>':'')+'<div class="signed">'+avatar(p.role,look)+'<canvas id="result"></canvas></div><b>'+title(d)+' ・ '+TYPES[d.type]+' ・ '+d.tech+' '+d.base+'</b><p>'+notes(d)+'</p>'+d.items.map(([k,n])=>PLACE[REGION(idx(k))]+' '+label(k)+' × '+n+links(idx(k))).join('')+'<p>'+[...new Set(d.items.map(([k])=>['古坑山間的曬豆棚','元長雨前的院埕','四湖迎風的蒜畦','口湖夕照的堤岸'][REGION(idx(k))]))].join('、')+'，都成了這一桌的記憶。</p><p>虛擬作品，未經試煮。'+STOPS[p.role].role+' 製作 ・ 出餐 '+count+' 次</p>'+btn('列印 / PDF','print')+' <button id="copy">複製再做</button>',featured(d)?'精選收藏 ・ '+featured(d):'私房實驗料理');
+ paint($('#result'),d);$('#copy').disabled=!dishFor(d.items);$('#copy').onclick=async()=>{dialog.close();if(p.at!==4)await api({type:'move',id:4});studio(structuredClone(d))}
 }
 function collection(){
- modal('我的私房菜 ・ '+p.creations.length,p.creations.map((c,i)=>'<p><button data-card="'+i+'">'+(c.name||title(c.d))+'　× '+c.count+'</button></p>').join('')+'<p>古坑日落　咖啡＋柳丁，琴酒搖盪<br>山霧橙光　咖啡＋柳丁，氣泡水攪拌</p>'+btn('冬宴精選 '+p.book.length+' / '+DISH.length,'book','primary'),'料理手記');
+ modal('我的私房菜 ・ '+p.creations.length,menuButton()+p.creations.map((c,i)=>'<p><button data-card="'+i+'">'+(creationArt(c.d)?'<img class="watercolor" alt="" src="'+foodURL(creationArt(c.d).image)+'">':'')+(c.name||title(c.d))+'　× '+c.count+'</button></p>').join(''), '料理手記');
  dialog.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>card(+b.dataset.card))
 }
 function produce(i){
+ if(i<4)return '<i class="produce rawFood"><img alt="" src="'+foodURL('food/'+serialNo(i)+'.webp')+'"></i>';
  return '<i class="produce" style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*50+'%"></i>'
 }
 function prepareGestures(){
@@ -378,38 +402,44 @@ function prepareGestures(){
  cup.onpointerup=cup.onpointercancel=e=>{cup.style.rotate='';if(e.type==='pointerup'&&shake?.[2]>55)$('#taste').click();shake=null};
 }
 function studio(d={type:6,base:'氣泡水',tech:'攪拌',sweet:1,ice:1,main:'',items:[]}){
- screen('<div class="kitchen3"><div class="sky"><button id="back">‹ '+PLACE[kitchenDoor]+'</button><strong>灶腳</strong><button id="town">村務</button></div><section class="counter"><div class="sample"><canvas id="cup"></canvas><div><h2 id="dishName"></h2><span id="note"></span></div></div><div class="bench"><div class="tools"><button id="stock">行囊</button><button id="exchange">地方市集</button><button id="recipe">圖鑑</button></div><div id="ingredients"></div><div id="parts"></div><div id="recipeOpts"></div><div class="tools"><input id="custom" placeholder="替作品取名" maxlength="24"><button id="taste">試味</button><button id="serve" class="sun">正式出餐</button></div><small id="advice"></small></div></section></div>');
- prepareGestures();$('#back').onclick=()=>travel(kitchenDoor);$('#town').onclick=village;$('#stock').onclick=()=>bag(draw);$('#exchange').onclick=()=>market(draw);$('#recipe').onclick=collection;
+ screen('<div class="kitchen3"><div class="sky"><button id="back">‹ '+PLACE[kitchenDoor]+'</button><strong>灶腳</strong><button id="town">村務</button></div><section class="counter"><div class="sample"><canvas id="cup"></canvas><div><h2 id="dishName"></h2><span id="note"></span></div></div><div class="bench"><div class="tools"><button id="stock">行囊</button><button id="exchange">地方市集</button><button id="recipe">圖鑑</button></div><div id="ingredients"></div><div id="parts"></div><div id="recipeOpts"></div><div class="tools"><input id="custom" aria-label="替作品取名，留空沿用菜名" placeholder="替作品取名" maxlength="24"><button id="taste">試味</button><button id="serve" class="sun">正式出餐</button></div><small id="advice"></small></div></section></div>');
+ prepareGestures();$('#back').onclick=()=>travel(kitchenDoor);$('#town').onclick=village;$('#stock').onclick=()=>bag(draw);$('#exchange').onclick=()=>market(draw);$('#recipe').onclick=openMenu;
+ let edited=false;
+ $('#custom').oninput=()=>{edited=!!$('#custom').value.trim()};
  function draw(){
-  const drink=d.type>=5;
-  $('#ingredients').innerHTML=GOODS.map((k,i)=>p.everFound[k]?'<button data-add="'+k+'">'+produce(i)+LABEL[i]+' × '+p.inventory[k]+'</button>':'').join('')||'先回古坑摘三顆紅果。';
-  $('#parts').innerHTML=d.items.map(([k,n])=>'<span><button data-main="'+k+'" aria-pressed="'+(d.main===k)+'">'+(d.main===k?'主味 ':'')+label(k)+' '+n+'</button><button aria-label="減少'+label(k)+'" data-minus="'+k+'">−</button></span>').join('');
-  function select(k,list){return '<select aria-label="'+({type:'類別',base:'基底',tech:'做法',sweet:'甜度',ice:'冰量',vessel:'杯型'})[k]+'" data-option="'+k+'">'+list.map((v,i)=>'<option '+(d[k]===v||d[k]===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'}
-  $('#recipeOpts').innerHTML=select('type',TYPES)+select('base',BASES[d.type])+select('tech',TECH[d.type])+(drink?select('sweet',['無糖','微糖','全糖'])+select('ice',['去冰','少冰','正常冰'])+select('vessel',['直杯','矮杯','高腳杯']):'');
+  const row=dishFor(d.items);
+  if(!edited)$('#custom').value=row?.name||'';
+  const x=$('#ingredients').scrollLeft;
+  $('#ingredients').innerHTML=GOODS.map((k,i)=>p.everFound[k]?'<button data-add="'+k+'" aria-pressed="'+d.items.some(v=>v[0]===k)+'">'+produce(i)+LABEL[i]+' × '+p.inventory[k]+'</button>':'').join('')||'先回古坑摘三顆紅果。';
+  $('#ingredients').scrollLeft=x;
+  $('#parts').innerHTML=d.items.map(([k])=>'<button data-minus="'+k+'">'+label(k)+' ×</button>').join('');
+  const drink=row&&d.type>=5;
+  function select(k,list){return '<select aria-label="'+({sweet:'甜度',ice:'冰量',vessel:'杯型'})[k]+'" data-option="'+k+'">'+list.map((v,i)=>'<option '+(d[k]===v||d[k]===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'}
+  $('#recipeOpts').innerHTML=drink?select('sweet',['無糖','微糖','全糖'])+select('ice',['去冰','少冰','正常冰'])+select('vessel',['直杯','矮杯','高腳杯']):'';
   const short=d.items.find(([k,n])=>n>p.inventory[k]);
-  $('#serve').disabled=!d.items.length||!!short;$('#taste').disabled=!d.items.length;
-  $('#dishName').textContent=d.main?title(d):'入夜前，調一杯';
-  $('#note').textContent=d.main?notes(d)+(drink?' 滑動杯身試味。':''):'把食材拖入杯盤，或輕點加入。';
-  $('#advice').textContent=(short?'缺少'+label(short[0])+'，回'+PLACE[REGION(idx(short[0]))]+'採集。':'試味免費 ・ 出餐扣料並收藏')+(d.type===7?' ｜ 虛擬酒精創作':'');
+  $('#serve').disabled=!row||!!short;$('#taste').disabled=!row;
+  $('#dishName').textContent=row?.name||'今天想吃什麼？';
+  $('#note').textContent=row?[TYPES[Math.min(5,d.type)],d.base,d.tech,drink?(d.type===7?'含酒精（虛擬）':'無酒精'):''].join('　'):'咖啡、花生、蒜頭、烏魚子可混搭，其他產物限一種。';
+  $('#advice').textContent=short?'缺少'+label(short[0]):'點 × 移除 ・ 試味免費 ・ 出餐每樣扣一份';
   paint($('#cup'),d)
  }
+ function mix(items){
+  const row=dishFor(items);
+  if(items.length&&!row)return notify('額外產物限一種，請先移除原有配料。');
+  d=row?compose(row):{...d,items:[],main:''};
+  draw()
+ }
  $('#recipeOpts').onchange=e=>{
-  const k=e.target.dataset.option;d[k]=['base','tech','vessel'].includes(k)?e.target.value:e.target.selectedIndex;
-  if(k==='type'){d.base=BASES[d.type][0];d.tech=TECH[d.type][0]}draw()
+  const k=e.target.dataset.option;d[k]=k==='vessel'?e.target.value:e.target.selectedIndex;draw()
  };
  $('.bench').onclick=e=>{
-  const {add,minus,main}=e.target.closest('button')?.dataset||{};if(!add&&!minus&&!main)return;
-  const item=d.items.find(([k])=>k===(add||minus));
-  if(add){
-   if(item?.[1]===3||(!item&&d.items.length>=5))return notify('每種最多三份，一道最多五種食材。');
-   if(item)item[1]++;else d.items.push([add,1]);
-   if(!lowMotion.matches)$('#cup').animate([{translate:'0 -7px'},{translate:'0 0'}],350)
-  }
-  if(minus){item[1]--;d.items=d.items.filter(v=>v[1])}
-  if(main)d.main=main;
-  if(!d.items.some(([k])=>k===d.main))d.main=d.items[0]?.[0]||'';
-  draw()
+  const {add,minus}=e.target.closest('button')?.dataset||{};
+  if(minus)mix(d.items.filter(([k])=>k!==minus));
+  if(!add)return;
+  if(d.items.some(([k])=>k===add))return notify('每種產物只放一份。');
+  mix([...d.items,[add,1]])
  };
+ if(d.items.length)d=dishFor(d.items)?{...d,...compose(dishFor(d.items)),sweet:d.sweet,ice:d.ice,vessel:d.vessel}:{...d,items:[],main:''};
  $('#taste').onclick=()=>{if(!lowMotion.matches)$('#cup').animate([{rotate:'0deg'},{rotate:'-14deg'},{rotate:'12deg'},{rotate:'0deg'}],{duration:450,iterations:2});$('#advice').textContent='試味 ・ '+notes(d)+'（沒有扣料）'};
  let pending;
  $('#serve').onclick=async()=>{
@@ -418,7 +448,7 @@ function studio(d={type:6,base:'氣泡水',tech:'攪拌',sweet:1,ice:1,main:'',i
    const name=$('#custom').value,signature=recipeKey(d)+name;
    if(pending?.signature!==signature)pending={signature,request:uid()};
    const result=await api({type:'serve',request:pending.request,d,name});
-   pending=null;draw();card(result.pos)
+   pending=null;draw();card(result.pos,result.first)
   }catch(e){notify(e.message);draw()}finally{working=false;if($('.bench'))$('.bench').inert=false}
  };
  draw()
@@ -427,3 +457,4 @@ function studio(d={type:6,base:'氣泡水',tech:'攪拌',sweet:1,ice:1,main:'',i
 function leopard(role){
  return '<i class="person leopard" role="img" aria-label="'+STOPS[role].role+'石虎" style="background-position-x:'+role*100/3+'%"></i>'
 }
+

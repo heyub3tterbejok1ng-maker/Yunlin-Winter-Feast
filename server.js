@@ -2,7 +2,7 @@
 const http=require('node:http'), fs=require('node:fs'), path=require('node:path');
 const {randomBytes,randomInt}=require('node:crypto');
 const {DatabaseSync}=require('node:sqlite');
-const QR=require('./QR'), {start,act,upgrade,GOODS}=require('./public/game');
+const QR=require('./QR'), {start,act,upgrade,GOODS,discoveries,UNIFIED}=require('./public/game');
 const cloud=Boolean(process.env.RAILWAY_ENVIRONMENT_ID);
 const dir=process.env.RAILWAY_VOLUME_MOUNT_PATH||path.join(__dirname,'data');
 fs.mkdirSync(dir,{recursive:true});
@@ -23,7 +23,7 @@ function report(){
  for(const row of all.all(room)){
   const p=upgrade(JSON.parse(row.state)); r.n++;r.roles[p.role]++;r.badges+=p.jobs;if(p.jobs)r.team[p.role]++;
   if(p.vote!==null)r.votes[p.vote]++;
-  if(p.book.length||p.creations.length)r.finished++;for(const k of p.book)r.dishes[k]=(r.dishes[k]||0)+1;
+  if(p.book.length||p.creations.length)r.finished++;for(const k of discoveries(p).keys())r.dishes[k]=(r.dishes[k]||0)+1;
   GOODS.forEach((k,i)=>{if(p.everFound[k]){r.foods[i]++;r.portions[i]+=p.everFound[k]}});
  }
  return r;
@@ -51,11 +51,14 @@ function enroll(nonce){
 }
 const assets={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/game.js':'game.js','/sources.js':'sources.js','/map.webp':'map.webp','/plates.webp':'plates.webp','/walk.js':'walk.js'};
 for(const f of ['paths.js','work.js','work.css','peanut.webp','garlic.webp','fish.webp','market.webp','rear.webp','grove.webp','produce.webp','field.js','field.css','hill.webp','fruit.webp','stove.webp','cast.webp','leopard.webp'])assets['/'+f]=f;
+for(const {image} of UNIFIED)assets["/"+image]=image;
+for(let i=0;i<84;i++)assets['/food/s'+i+'.webp']='food/s'+i+'.webp';
+for(const f of ['menu-data.js','menu.js','menu.json',...['00','01','02','03'].map(n=>'food/'+n+'.webp'),...require('./public/menu.json').map(m=>m.image)])assets['/'+f]=f;
 assets['/song.css']='song.css';
 for(const f of fs.readdirSync(path.join(__dirname,'public/fonts'))){
  if(/^noto-serif-tc-[a-z0-9-]+\.woff2$/.test(f))assets['/fonts/'+f]='fonts/'+f;
 }
-const mime={woff2:'font/woff2',html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp'};
+const mime={json:"application/json",woff2:'font/woff2',html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp'};
 const cache=new Map();
 function qr(text){
  const code=new QR(-1,1);code.addData(text);code.make();
@@ -91,7 +94,7 @@ const server=http.createServer(async(req,res)=>{
   const row=typeof token==='string'&&get.get(room,token);
   if(!row)return send(401,{error:'座位已失效，請重新入席。'});
   const p=JSON.parse(row.state);
-  if(!p.catalog36){backup.run(room,token,room,token);upgrade(p);save.run(room,token,JSON.stringify(p))}
+  if(!p.menu48){backup.run(room,token,room,token);upgrade(p);save.run(room,token,JSON.stringify(p))}
   if(action?.type==='resume')return send(200,{p});
   const info=act(p,action);save.run(room,token,JSON.stringify(p));return send(200,{p,...info});
  }catch(e){return send(400,{error:e.message?.startsWith('進度')?e.message:'動作未完成，請重新整理。'});}

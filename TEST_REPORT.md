@@ -1,3 +1,11 @@
+## 143 道冬宴（現行規則）
+
+進灶腳後點選不同食材，每樣只能放一次。咖啡、花生、蒜頭、烏魚子可自由搭配，其餘八種產物合計最多選一種，也可單獨出餐。點 × 移除。自動帶入菜名，可自行改名，留白採預設。圖鑑可依食材、類別及收藏篩選，點圖可下載或帶到灶腳。出餐手記保留歷史作品。有效食材組合歸入同一收藏，舊版不合規的作品不計入新圖鑑。
+
+熱飯 40、麵食 32、小點 33、湯品 16、甜點 11、調飲 11。沿用 32 張圖，新增 111 張。先執行 node build-menu.cjs，再執行 node pack.js，離線檔輸出至上一層 Yunlin3.html。
+
+本輪執行 node test.js、verify-browser.cjs、verify-menu.cjs、verify-secrets.cjs、verify-class.cjs 通過。390 與 1366 寬的離線 Chrome 注入測試庫存逐道出餐、核對圖片與重載，另以遊戲邏輯從空庫存採集兌換至全菜單。360、390、1440 寬測試篩選、下載與場景流程。本機暫存班級測試含 40 個客戶端、重啟、QR 與雙分頁扣料。尚未實測實體手機與正式部署。以下原有單味及 48 道規則僅供歷史參考。
+
 # 一桌雲林 3.0 ｜ 第六階段驗收
 
 2026-12-21　Windows · Node.js 24.24.0 · Chrome 158.0.8127.108 · Playwright Core
@@ -85,3 +93,14 @@ Node test.js 已驗證跨區限制、答錯和重答。Chrome verify-browser.cjs
 
 ## 院埕入口與石虎更新
 Chrome 離線選角通過 390×844、844×390、1440×900。verify-browser.cjs 首次桌面流程完成但控制台有一次 HTTP 400，未通過錯誤檢查。加入失敗路徑與操作名稱紀錄後完整重跑，360、390、1440 和看板均通過。原錯誤尚未重現，原因未確認。
+
+## 水彩菜單驗收
+
+- 原始包 verify.cjs、修改前 node test.js 通過。原始 menu.json 與 40 張 WebP 逐一比對檔案雜湊相同。完整 36 圖拼版已檢視。
+- Node 24 重跑 node test.js，192 條路線各驗 48 道。15 組四味、23 道地圖版正逆序、01–18 收藏、分類、酒精、編號對圖皆通過。另有既有庫存、防重送及暫存班級測試。
+- node pack.js、node verify-menu.cjs。360×800 離線單檔、390×844 本機 index、1440×900 暫存 Node 服務均通過。核對 40 圖解碼與 HTTP 位元組、36 道成品 Canvas 非空白、五分類、多選與空結果、15 組速查、預覽前後座位與本機儲存相同、05 下載、Esc、焦點與捲動還原。截圖見 preview/menu/。首輪發現單檔漏載連字號檔名、file 協定下載跳轉和同源讀圖限制，修正後複測通過。
+- node verify-browser.cjs 三尺寸工作、私房菜、精選、PDF、重載、看板通過。node verify-explore.cjs、node verify-class.cjs 通過觸控、舊檔、40 席、重啟與分頁衝突測試。另以 Playwright 模擬靜態子路徑，注入測試庫存，實際出餐 19、扣料、重載收藏與預覽 36 圖通過。
+- 未在真機、正式 GitHub Pages 或 Railway 執行，未試印紙本。下載逐位元組驗證抽測 05，其餘檔案以 HTTP 原圖核對。
+
+## 單味冬宴
+node test.js、node verify-secrets.cjs、node verify-browser.cjs、node verify-explore.cjs、node verify-menu.cjs、node verify-class.cjs 通過。390×844 離線 Chrome 注入測試庫存後實際走 72 組預覽、出餐、扣料、重載及圖鑑。另有桌面、手機尺寸流程及暫存 40 席測試。未驗證實體手機或正式部署。
