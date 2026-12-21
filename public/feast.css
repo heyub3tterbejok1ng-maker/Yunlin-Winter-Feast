@@ -86,7 +86,7 @@ body:has(.kitchen3) #toast{bottom:auto;top:13%;pointer-events:none}
 }
 
 .cookbook .chips button{text-wrap:balance}
-.bench #ingredients .rawFood img{border-radius:50%}
+
 @media(max-width:540px){
  .cookbook .chips button{word-break:keep-all;overflow-wrap:anywhere;letter-spacing:0}
 }
@@ -108,3 +108,55 @@ body:has(.kitchen3) #toast{bottom:auto;top:13%;pointer-events:none}
 .work[data-stage=rack] .rail span{color:#ffebbf;border-color:#d69d58}
 .work[data-stage=pick] .hands,.work[data-stage=dry] .hands{filter:drop-shadow(0 6px 7px #1c110b88)}
 @media(max-height:400px){.kitchen3 .bench #ingredients{margin:3px 0}.kitchen3 .counter{padding-bottom:3px}.kitchen3 .bench{padding:6px 9px}}
+
+/* The food sits on the kitchen table. Only the caption carries paper. */
+.kitchen3 .sample #cup{background:none;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 12px 7px #190f0ba1) drop-shadow(0 2px 2px #2a160d6e)}
+.kitchen3 .sample{gap:clamp(4px,2vw,26px);position:relative;isolation:isolate}
+.kitchen3 .sample div{background:linear-gradient(95deg,#132f29f5,#142e28da);border:0;border-left:3px solid #edc589;border-radius:2px 14px 14px 2px;box-shadow:0 8px 24px #1b0d0844;color:#ffe6ba;padding:14px 20px}
+.kitchen3 .sample h2{color:#fff6df;letter-spacing:.04em}
+.kitchen3 .bench{background:linear-gradient(140deg,#142e29f7,#192e28f7 52%,#27392cf5);border:1px solid #efca8d88;border-radius:20px;box-shadow:0 16px 36px #190d0877}
+.kitchen3 .tools:first-child button{background:transparent;border:none;box-shadow:none;color:#f3d49d}
+.kitchen3 .tools:first-child button:hover{color:white;text-decoration:underline}
+.kitchen3 .bench #ingredients{background:none;border-block:1px solid #e2c5944a;scrollbar-color:#ae956a transparent}
+.kitchen3 #ingredients button{position:relative;border:0;outline:none;box-shadow:none;background:transparent;color:#fff2d8}
+.kitchen3 #ingredients button[aria-pressed=true]{background:radial-gradient(ellipse at center,#ffdb8540,transparent 71%);color:#ffdb88;box-shadow:inset 0 -2px #f4c977}
+.kitchen3 #ingredients button:focus-visible{outline:2px solid #ffe39f}
+#ingredients .produce,.work .produce,.stalls .produce{filter:drop-shadow(0 3px 2px #27190d60)}
+#ingredients .produce{margin-inline:auto}
+.kitchen3 #parts button{background:#ffffff0c;border:1px solid #ebcd904f;color:#ffe6b3}
+.kitchen3 #advice{color:#e1d5b8;text-align:center}
+.signed canvas[data-menu]{mix-blend-mode:normal;filter:drop-shadow(0 5px 4px #492f1d32)}
+dialog .watercolor{mix-blend-mode:multiply}
+.work .sieve{border:6px solid #b57d41;box-shadow:0 0 0 2px #f3d69a,0 9px 16px #18120680,inset 0 0 0 3px #70401c,inset 0 9px 24px #71451dc4;background:repeating-linear-gradient(48deg,#70431b29 0 1px,transparent 1px 5px),repeating-linear-gradient(-48deg,#ffe9bf3b 0 1px,transparent 1px 5px),radial-gradient(#edca87,#bd8a4e)}
+.work .sieve .patch{display:grid;place-items:center;background:none;border:0;box-shadow:none}
+.work .patch .stone{background:radial-gradient(ellipse at 32% 24%,#ac9775,#79624a 55%,#493522);box-shadow:1px 3px 3px #633c2480;rotate:-16deg}
+.work .patch:nth-child(even) .produce{rotate:17deg}
+.work .patch:nth-child(3n) .produce{rotate:-24deg}
+.work .task{background:linear-gradient(120deg,#fff2d7,#f4e4c5);border:0;border-radius:8px;box-shadow:0 5px 24px #1f130e42}
+.work .task button{background:none;color:#513f2d;border:none;box-shadow:none}
+.work .benchGame{border:0}
+dialog.primer{width:min(740px,94vw);padding:0;border:1px solid #c89e64;max-height:94dvh;background:#fff5dd;color:#163f37}
+.primer article{display:grid;grid-template-columns:40% 60%;padding:0;background:var(--fibre)}
+.primer .leaf{background:linear-gradient(90deg,#eedcb6,#fff8e7 18%,#faf0d9 90%,#e1cda3);display:grid;place-content:center;padding:22px;gap:6px}
+.primer .leaf img{width:100%;max-height:32dvh;object-fit:contain;mix-blend-mode:multiply}
+.primer .pairing{display:flex;gap:6px;align-items:center;justify-content:center}
+.primer .produce{width:clamp(32px,5vw,48px);margin:0}
+.primer section{display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,4vw,36px);text-align:left;box-shadow:inset 10px 0 18px -14px #6035107a}
+.primer small{color:var(--seal);font-weight:800}
+.primer h2{font-size:clamp(21px,3vw,29px);margin:18px 0 10px}
+.primer p{margin:0;color:#4b4031;font-size:16px;line-height:1.85}
+.primer footer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:22px;padding:0;background:none}
+body .primer footer button{font-size:16px;min-height:44px;background:transparent;color:#6a513a;border:0;box-shadow:none}
+body .primer footer button:last-child{background:#123f37;color:#fff2cd;padding-inline:18px;border-radius:24px}
+@media(max-width:570px) and (orientation:portrait){
+ .primer article{display:block}.primer .leaf{background:none;padding:16px 12px 0}.primer .leaf img{height:22dvh}
+ .primer section{box-shadow:none}.primer h2{margin-top:10px}
+ .kitchen3 .sample div{padding:10px}.kitchen3 .sample{gap:4px}
+}
+@media(max-height:480px){.primer section{padding:16px}.primer footer{margin-top:10px}.primer h2{margin:6px 0}.primer p{line-height:1.55}}
+
+/* Older plates use a warm ivory paper stock. */
+.primer .leaf img,.cookbook .watercolor,[data-card] .watercolor,.stageArt{filter:brightness(1.085)}
+.primer footer{flex-wrap:nowrap}
+body .primer footer button{width:auto;flex:0 0 auto;margin:0}
+body .primer footer button:last-child{flex:1;max-width:190px}

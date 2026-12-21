@@ -30,7 +30,7 @@ console.log(root);
  const list=()=>p.locator('[data-menu]').count();
  try{
  await p.goto(url?pathToFileURL(path.resolve(url)).href:base+'/?room='+room);
- await hit('[data-do=join]');await hit('#depart');await hit('#home');await hit('#recipe');
+ await hit('[data-do=join]');await hit('#nextPage');await hit('#finishPrimer');await hit('#depart');await hit('#home');await hit('#recipe');
  const state=()=>p.evaluate(()=>JSON.stringify([p,read()]));
  const before=await state();
  await p.evaluate(async()=>{

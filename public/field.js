@@ -287,6 +287,26 @@ function notes(d){
  const mouth=d.base==='牛奶'?'滑順':d.tech==='搖盪'?'輕盈':d.tech==='慢燉'?'柔軟':textures[idx(d.main)];
  return label(d.main)+'的'+taste[idx(d.main)]+'先到，'+leading[0][1]+'最明顯，'+mouth+'收尾。'+(d.type>=5?['無糖','微糖','全糖'][d.sweet]+'・'+['去冰','少冰','正常冰'][d.ice]+'・'+(d.vessel||'直杯'):'')
 }
+// Only fade the paper connected to the outer margin, keeping white porcelain intact.
+function liftPaper(g,w,h){
+ const frame=g.getImageData(0,0,w,h),rgba=frame.data,queue=new Uint32Array(w*h),seen=new Uint8Array(w*h);
+ let head=0,tail=0;
+ function visit(i){
+  if(seen[i])return;
+  seen[i]=1;
+  const j=i*4,white=Math.min(rgba[j],rgba[j+1],rgba[j+2]);
+  if(rgba[j+3]&&white<214)return;
+  if(rgba[j+3])rgba[j+3]*=Math.max(0,(232-white)/18);
+  if(white>=229||!rgba[j+3])queue[tail++]=i;
+ }
+ visit(0);
+ while(head<tail){
+  const i=queue[head++],x=i%w;
+  if(x)visit(i-1);if(x<w-1)visit(i+1);
+  if(i>=w)visit(i-w);if(i<w*(h-1))visit(i+w)
+ }
+ g.putImageData(frame,0,0)
+}
 function paint(c,d){
  const token=c.version=(c.version||0)+1;
  const fixed=creationArt(d);
@@ -296,9 +316,14 @@ function paint(c,d){
   const render=()=>{
    if(c.version!==token)return;
    const scale=Math.min(400/img.width,340/img.height);
-   g.drawImage(img,(400-img.width*scale)/2,(340-img.height*scale)/2,img.width*scale,img.height*scale)
+   g.drawImage(img,(400-img.width*scale)/2,(340-img.height*scale)/2,img.width*scale,img.height*scale);
+   liftPaper(g,400,340)
   };
-  img.src=window.localPlates?.[fixed.image]||foodURL(fixed.image);c.ready=img.decode().then(render);return
+  c.ready=Promise.resolve(localArtReady).then(()=>{
+   if(c.version!==token)return;
+   img.src=window.localPlates?.[fixed.image]||foodURL(fixed.image);
+   return img.decode().then(render)
+  });return
  }
  c.ready=null;delete c.dataset.menu;c.removeAttribute('aria-label');
  const oval=(x,y,w,h,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill()};
@@ -351,7 +376,6 @@ function collection(){
  dialog.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>card(+b.dataset.card))
 }
 function produce(i){
- if(i<4)return '<i class="produce rawFood"><img alt="" src="'+foodURL('food/'+serialNo(i)+'.webp')+'"></i>';
  return '<i class="produce" style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*50+'%"></i>'
 }
 function prepareGestures(){

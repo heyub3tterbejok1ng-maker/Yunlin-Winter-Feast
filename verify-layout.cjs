@@ -17,9 +17,10 @@ console.log(out);
  assert(await el.evaluate(e=>{const b=e.getBoundingClientRect();return b.left>=-1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1}),width+' '+selector)
  }
  await page.goto(pathToFileURL(path.resolve('public/index.html')).href);
- await hit('[data-do=join]');await hit('#depart');await hit('#home');await page.waitForSelector('#cup');
+ await hit('[data-do=join]');await visible('#skipPrimer');await shot('primer');await hit('#nextPage');await visible('#finishPrimer');await shot('recipe-guide');await hit('#previousPage');await hit('#nextPage');await hit('#finishPrimer');await hit('#depart');await hit('#home');await page.waitForSelector('#cup');
  await page.evaluate(()=>{for(const k of GOODS)p.everFound[k]=p.inventory[k]=4;studio(compose(UNIFIED[142]))});
  await page.evaluate(()=>Promise.all([document.fonts.ready,document.querySelector('#cup').ready]));
+ assert(await page.evaluate(()=>document.querySelector('#cup').getContext('2d').getImageData(40,12,1,1).data[3]===0));
  await shot('kitchen');
  for(const s of ['#custom','#serve','#taste','#recipe','#back'])await visible(s);
  await page.evaluate(()=>studio(compose(UNIFIED[16])));
@@ -27,7 +28,7 @@ console.log(out);
  await hit('#recipe');await shot('menu');
  assert(await page.locator('.cookbook').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'menu overflow '+width);
  await hit('[data-menu="50"]');await visible('[data-cook]');await shot('detail');await hit('[data-cook]');
- await visible('#serve');assert.deepEqual(errors,[]);
+ await visible('#serve');await hit('#town');await hit('[data-do=primer]');await hit('#skipPrimer');await visible('#serve');assert.deepEqual(errors,[]);
  console.log('PASS',width,height);await page.close()
  }
  }finally{await browser.close()}

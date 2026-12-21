@@ -52,6 +52,25 @@ async function api(action){
   throw Error(d.error)
  }if(d.token){write(d.token);try{localStorage.removeItem(id+'-entry')}catch{}}p=d.p;return d;
 }
+function openPrimer(){
+ const book=document.createElement('dialog');
+ book.className='primer';book.setAttribute('aria-label','冬宴入門');
+ const pages=[
+  ['走進田裡，帶回好料','點發光的地方做任務，收集食材。<br>沿路牌到別鄉，還能找到新滋味。','food/stage-0.webp'],
+  ['回灶腳，解鎖食譜','點選食材試搭，按「正式出餐」就能收藏。<br>試試咖啡加花生，調一杯冰拿鐵。',UNIFIED[2].image]
+ ];
+ const action=(id,t)=>'<button type="button" id="'+id+'">'+t+'</button>';
+ function turn(i){
+  const [title,copy,art]=pages[i];
+  book.innerHTML='<article><div class="leaf"><img alt="" src="'+foodURL(art)+'"><div class="pairing">'+(i?produce(0)+' ＋ '+produce(1):produce(0)+produce(1)+produce(2)+produce(3))+'</div></div>'+
+   '<section aria-live="polite"><small>冬 宴 手 帖　／　0'+(i+1)+'　共兩頁</small><h2>'+title+'</h2><p>'+copy+'</p><footer>'+action(i?'previousPage':'skipPrimer',i?'上一頁':'略過')+action(i?'finishPrimer':'nextPage',i?'開始料理之旅':'下一頁　→')+'</footer></section></article>';
+  const [back,next]=book.querySelectorAll('button');
+  back.onclick=()=>i?turn(0):book.close();
+  next.onclick=()=>i?book.close():turn(1);
+  next.autofocus=true;if(book.open)next.focus()
+ }
+ turn(0);document.body.append(book);book.onclose=()=>book.remove();book.showModal()
+}
 function welcome(){stopField();
  root.innerHTML='<div class="welcome"><div class="lintel"><div class="kicker">入夜前，來辦桌</div><h1>一桌雲林<small>冬至</small></h1></div>'+
  '<div class="companions" aria-hidden="true">'+avatar(0,0)+avatar(1,2)+'</div><div class="invitation">'+
@@ -65,7 +84,7 @@ function village(){
  modal('村務與來信','<p>'+goal()+'</p><div class="options">'+
  btn(taskDue(p)?'新委託！':'工作簿　'+p.jobs+'/2','jobs')+
  (pairFor(p)?btn(p.pair?'查看聯名配方':'灶腳來信','pair'):'')+
- btn(p.vote===null?'預算投票':'我的一票','vote')+btn('地方市集','market')+btn('料理圖鑑','book')+btn('私房菜','private')+btn('玩法','help')+'</div>'+
+ btn(p.vote===null?'預算投票':'我的一票','vote')+btn('地方市集','market')+btn('料理圖鑑','book')+btn('私房菜','private')+btn('料理導覽','primer')+btn('完整玩法','help')+'</div>'+
  (solo?btn('重新開始','reset','link'):'<a target="_blank" rel="noopener" href="'+query+'&board=1">班級看板 ↗</a>'),STOPS[p.role].role+' ・ '+PLACE[p.at])
 }
 function goal(){
@@ -141,7 +160,8 @@ document.addEventListener('click',async e=>{
  busy=true;
  try{
  switch(op){
- case 'join':choose(false);break;
+ case 'join':choose(false);openPrimer();break;
+ case 'primer':dialog.close();openPrimer();break;
  case 'resume':await api({type:op});if(p.appearance==null)choose(true);else if(p.at===4)studio();else field();break;
  case 'close':dialog.close();break;
  case 'market':market();break;

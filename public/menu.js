@@ -1,7 +1,8 @@
 'use strict';
 // Local files have opaque origins. Use the original bytes in a data URL for downloads.
+let localArtReady;
 if(location.protocol==='file:'&&typeof embeddedFood==='undefined'){
- const file=document.createElement('script');file.src='menu-download.js';document.head.append(file)
+ const file=document.createElement('script');file.src='menu-download.js';localArtReady=new Promise(resolve=>{file.onload=resolve;file.onerror=resolve});document.head.append(file)
 }
 const foodURL=file=>typeof embeddedFood==='undefined'?file:embeddedFood[file];
 const illustrationFor=row=>illustration.get(row?.menuId);

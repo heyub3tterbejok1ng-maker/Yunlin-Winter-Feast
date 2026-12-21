@@ -26,7 +26,7 @@ async function verifySong(page){
 const shot=async s=>{await verifySong(page);await page.screenshot({path:width+s+'.png'})},click=(sel,i=0)=>page.locator(sel).nth(i)[mobile?'tap':'click']();
 try{
 await page.goto(width===360?pathToFileURL(path.resolve(__dirname,'../Yunlin3.html')).href:url+'/?room='+fs.readFileSync('room.txt','utf8'));
-await shot('welcome');await click('[data-do=join]');await shot('choose');await click('#depart');await page.waitForSelector('#actor');
+await shot('welcome');await click('[data-do=join]');await click('#skipPrimer');await shot('choose');await click('#depart');await page.waitForSelector('#actor');
 const list=await page.evaluate(()=>WORKS);
 for(const [j,w] of list.entries()){
  if(j&&j%4===0){await click('[aria-label="前往'+['古坑','元長','四湖','口湖'][w.area]+'"]');await page.waitForSelector('.zone'+w.area,{timeout:18000});await page.waitForTimeout(240);await shot('area'+w.area)}

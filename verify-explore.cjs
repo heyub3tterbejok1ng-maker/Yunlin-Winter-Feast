@@ -28,7 +28,7 @@ const entry=pathToFileURL(path.resolve(__dirname,'public/index.html')).href;
  const center=async s=>{const r=await page.locator(s).first().boundingBox();assert(r);return [r.x+r.width/2,r.y+r.height/2]};
  await page.goto(entry);
  await page.evaluate(()=>{Math.random=()=>.1});
- await click('[data-do=join]');await click('#depart');await page.waitForSelector('#actor');
+ await click('[data-do=join]');await click('#skipPrimer');await click('#depart');await page.waitForSelector('#actor');
  assert.deepEqual(await page.evaluate(()=>[p.role,p.appearance,p.works]),[0,0,0]);
  await page.evaluate(()=>document.fonts.ready);await pause(250);
  const old=await pos();

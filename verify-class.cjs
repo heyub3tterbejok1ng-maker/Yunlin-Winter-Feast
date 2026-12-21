@@ -48,7 +48,7 @@ async function scan(page){
  const board=await browser.newPage({viewport:{width:1440,height:900}});
  const url=await scan(board);
  const studentContext=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
- const player=await studentContext.newPage();await player.goto(url);await player.tap('[data-do=join]');await player.tap('#depart');await player.waitForSelector('#actor');
+ const player=await studentContext.newPage();await player.goto(url);await player.tap('[data-do=join]');await player.tap('#skipPrimer');await player.tap('#depart');await player.waitForSelector('#actor');
  const firstToken=await player.evaluate(()=>read());
  console.log('PASS screenshot QR -> student via',addr.startsWith('127.')?'loopback alias':'host LAN IPv4');
  // Recreate a clean test room for 40 simultaneous enrolments.

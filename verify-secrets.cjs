@@ -10,7 +10,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  tab.setDefaultTimeout(6000);
  const hit=s=>phone?tab.tap(s):tab.click(s);
  await tab.goto(pathToFileURL(path.resolve('../Yunlin3.html')).href);
- for(const s of ['[data-do=join]','#depart','#home'])await hit(s);
+ for(const s of ['[data-do=join]','#skipPrimer','#depart','#home'])await hit(s);
  await tab.waitForSelector('#cup');
  await tab.evaluate(()=>{
   for(const key of GOODS)p.inventory[key]=p.everFound[key]=100;
@@ -28,6 +28,8 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
    if(discoveries(p).has(row.id))continue;
    studio(compose(row));
    const c=document.querySelector('#cup');await c.ready;
+   const corner=c.getContext('2d').getImageData(42,10,1,1).data;
+   if(corner[3]!==0)throw Error('paper '+row.id+' '+corner[3]);
    if(c.dataset.menu!==row.image)throw Error('preview '+row.id);
    await document.querySelector('#serve').onclick();
    const result=document.querySelector('#result');await result.ready;

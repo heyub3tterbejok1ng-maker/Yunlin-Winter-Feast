@@ -29,7 +29,7 @@ async function stop(){
  const all=fn=>Promise.all(pages.map(fn));
  await all(page=>page.goto(base+'/'+query));
  await all(page=>page.tap('[data-do=join]'));
- await all(page=>page.tap('#depart'));
+ await all(page=>page.tap('#skipPrimer'));await all(page=>page.tap('#depart'));
  await all(page=>page.waitForSelector('#actor'));
  const tokens=await all(page=>page.evaluate(()=>read()));
  assert(tokens.every(Boolean));assert.equal(new Set(tokens).size,40);
