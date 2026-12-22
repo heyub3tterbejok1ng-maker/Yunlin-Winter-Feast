@@ -173,3 +173,5 @@ dialog.primer .leaf img{max-width:100%}
 
 body.explore dialog.primer button.close{color:#fff8e7;background:#123f37;font-size:26px;line-height:1;min-height:44px;width:44px;padding:0;z-index:1}
 .primer section small{padding-right:38px}
+
+.kitchen3 .sample #cup.emptyPot{background:url(pot.webp) center/contain no-repeat}

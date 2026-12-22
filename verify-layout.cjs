@@ -18,9 +18,17 @@ console.log(out);
  }
  await page.goto(pathToFileURL(path.resolve('public/index.html')).href);
  await hit('[data-do=join]');await visible('#skipPrimer');await shot('primer');await hit('#nextPage');await visible('#finishPrimer');await shot('recipe-guide');await hit('#previousPage');await hit('#nextPage');await hit('#finishPrimer');await hit('#depart');await hit('#home');await page.waitForSelector('#cup');
+ await page.waitForSelector('#cup.emptyPot');
+ await page.evaluate(async()=>{
+  const pot=new Image();
+  pot.src=getComputedStyle(document.querySelector('#cup')).backgroundImage.slice(5,-2);
+  await pot.decode()
+ });
+ await shot('pot');
  await page.evaluate(()=>{for(const k of GOODS)p.everFound[k]=p.inventory[k]=4;studio(compose(UNIFIED[142]))});
  await page.evaluate(()=>Promise.all([document.fonts.ready,document.querySelector('#cup').ready]));
  assert(await page.evaluate(()=>document.querySelector('#cup').getContext('2d').getImageData(40,12,1,1).data[3]===0));
+ assert.equal(await page.locator('#cup.emptyPot').count(),0);
  await shot('kitchen');
  for(const s of ['#custom','#serve','#taste','#recipe','#back'])await visible(s);
  await page.evaluate(()=>studio(compose(UNIFIED[16])));

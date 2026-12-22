@@ -331,8 +331,15 @@ function liftPaper(g,w,h){
 }
 function paint(c,d,locked=false){
  const token=c.version=(c.version||0)+1;
- const fixed=creationArt(d);
- c.classList.toggle('mysteryDish',locked);c.width=400;c.height=340;const g=c.getContext('2d');
+ c.classList.toggle('mysteryDish',locked);
+ c.classList.toggle('emptyPot',!d.items.length);
+ c.width=400;c.height=340;
+ if(!d.items.length){
+  c.ready=null;delete c.dataset.menu;
+  c.setAttribute('aria-label','待下料的陶鍋，點選食材或拖到鍋裡');
+  return
+ }
+ const fixed=creationArt(d),g=c.getContext('2d');
  if(fixed){
   const img=new Image();c.dataset.menu=fixed.menuId||fixed.image;c.setAttribute('aria-label',locked?'未解鎖料理剪影':title(d));
   const render=()=>{
