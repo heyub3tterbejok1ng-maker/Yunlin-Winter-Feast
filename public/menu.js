@@ -113,7 +113,7 @@ function openMenu(){
   const page=document.createElement('dialog');
   page.className='cookbook fullPlate';page.setAttribute('aria-label',m.name);
   page.innerHTML='<article><button class="close" aria-label="回到菜單">×</button><div class="kicker">'+serialNo(m.number)+'　／　'+m.group+'　・　'+m.method+'</div><h2>'+m.name+'</h2>'+plate(row)+
-  '<strong>'+m.ingredients.join(' ＋ ')+'</strong><p>'+m.description+'</p><div class="callout">'+(m.alcoholic?'含酒精 ・ 僅供虛擬創作':'不含酒精')+'<br>灶腳手藝　'+row.foundation+' ・ '+row.preparation+(m.base?'<br>'+m.base:'')+'</div><p class="clue">灶腳線索　'+row.hint+'</p><h3>做法</h3><p>'+m.recipe+'</p><small>遊戲創作食譜　常備材料不扣庫存</small>'+
+  '<strong>'+m.ingredients.join(' ＋ ')+'</strong><p>'+m.description+'</p><div class="callout">'+(m.alcoholic?'含酒精 ・ 僅供虛擬創作':'不含酒精')+'<br>灶腳手藝　'+row.foundation+' ・ '+row.preparation+(m.base?'<br>'+m.base:'')+'</div>'+cookingSheet(row)+''+
   '<button data-cook>帶到灶腳</button><a download="'+m.menuId+'.webp" href="'+(window.localPlates?.[m.image]||foodURL(m.image))+'">下載水彩插畫 WebP</a></article>';
   page.querySelector('[data-cook]').onclick=async()=>{
    page.close();panel.close();dialog.close();

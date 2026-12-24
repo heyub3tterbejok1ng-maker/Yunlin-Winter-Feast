@@ -48,7 +48,7 @@ console.log(root);
  await hit('.cookbook input');assert.equal(await list(),1);
  await hit('[data-food=文蛤]');assert.equal(await list(),1);await hit('[data-reset]');
  await hit('[data-menu="2"]');
- assert.equal(await p.locator('.fullPlate img,.fullPlate [data-cook],.fullPlate a').count(),0);
+ assert.equal(await p.locator('.fullPlate .cookingSheet,.fullPlate img,.fullPlate [data-cook],.fullPlate a').count(),0);
  assert(!(await p.locator('.fullPlate').textContent()).includes('古坑花生冰拿鐵'));
  await hit('.fullPlate .close');await hit('.cookbook .close');
  assert.equal(await state(),before);
@@ -66,6 +66,7 @@ console.log(root);
  const offset=()=>p.locator('.cookbook').first().evaluate(e=>e.scrollTop);
  const top=await offset();await shot('thumb'+n);await hit(sel);
  await p.locator('.fullPlate img').evaluate(e=>e.decode());await p.waitForTimeout(180);await shot('dish'+n);
+ const dish=require('./public/game').UNIFIED[n];assert.equal(await p.locator('.cookingSheet li').count(),dish.steps.length); for(const item of [...dish.pantry,...dish.localAmounts,...dish.steps])assert((await p.locator('.cookingSheet').textContent()).includes(item),item);
  if(n==='142'){
  const [dl]=await Promise.all([p.waitForEvent('download'),hit('.fullPlate a')]);
  assert(fs.readFileSync(await dl.path()).equals(fs.readFileSync('public/food/feast-142.webp')))

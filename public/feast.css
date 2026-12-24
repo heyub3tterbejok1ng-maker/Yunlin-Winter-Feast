@@ -175,3 +175,5 @@ body.explore dialog.primer button.close{color:#fff8e7;background:#123f37;font-si
 .primer section small{padding-right:38px}
 
 .kitchen3 .sample #cup.emptyPot{background:url(pot.webp) center/contain no-repeat}
+
+.fullPlate .cookingSheet{text-align:left;line-height:1.75;overflow-wrap:anywhere;margin:1em auto;max-width:36em;border-block:1px solid #b99058;padding:0 0 1em;color:#123f37}.fullPlate .cookingSheet h3{font-size:1.05em;margin:1em 0 .25em;color:#92421e}.fullPlate .cookingSheet p{margin:0;text-align:left}.cookingSheet ol{padding-left:1.6em;margin:.25em 0 1em}.cookingSheet li{margin-bottom:.45em}.cookingSheet li::marker{color:#92421e;font-weight:bold}

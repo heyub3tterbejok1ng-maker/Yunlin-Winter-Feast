@@ -54,7 +54,7 @@ for(const f of ['feast.css','paths.js','work.js','work.css','peanut.webp','garli
 for(let i=0;i<16;i++)assets['/food/stage-'+i+'.webp']='food/stage-'+i+'.webp';
 for(const {image,oldImage} of UNIFIED)for(const file of [image,oldImage])assets['/'+file]=file;
 for(let i=0;i<84;i++)assets['/food/s'+i+'.webp']='food/s'+i+'.webp';
-for(const f of ['recipes-data.js','menu-data.js','menu.js','menu.json',...['00','01','02','03'].map(n=>'food/'+n+'.webp'),...require('./public/menu.json').map(m=>m.image)])assets['/'+f]=f;
+for(const f of ['cooking.js','recipes-data.js','menu-data.js','menu.js','menu.json',...['00','01','02','03'].map(n=>'food/'+n+'.webp'),...require('./public/menu.json').map(m=>m.image)])assets['/'+f]=f;
 assets['/song.css']='song.css';
 for(const f of fs.readdirSync(path.join(__dirname,'public/fonts'))){
  if(/^noto-serif-tc-[a-z0-9-]+\.woff2$/.test(f))assets['/fonts/'+f]='fonts/'+f;
